@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Aftermass 8.0 | iPhone Edition</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Aftermass"><meta name="theme-color" content="#10131a">
-<style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Aftermass 8.0 | Browser Demo</title><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Aftermass"><meta name="theme-color" content="#10131a">
+<style>.demoFull{display:inline-flex;align-items:center;min-height:44px;padding:6px 10px;border:1px solid #795e48;border-radius:5px;color:#ffd6ac;text-decoration:none}.demoFull:focus-visible{outline:2px solid #e9a862;outline-offset:2px}
 :root{--safe-top:env(safe-area-inset-top,0px);--safe-end:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-start:env(safe-area-inset-left,0px)}
 #phoneZoom{position:fixed;right:calc(8px + var(--safe-end));bottom:calc(var(--footer) + 10px);z-index:2;display:flex;gap:5px}
 #phoneZoom button{min-height:44px;min-width:44px;background:#242123e8;font-size:20px;line-height:1}
@@ -177,7 +177,7 @@ body.scale72 #fieldState{display:none}
 <aside class="panel" aria-labelledby="drawerTitle">
 <div class="phead"><h2 id="drawerTitle">Scene setup</h2><button id="dismissDrawer" aria-label="Close inspector">×</button></div>
 <div class="drawer" id="drawerScene">
-<select aria-label="Scene" id="scenePick"><option value="collapseHeavy" selected>Black hole formation</option><option value="scaleSun">Solar Sandbox · 100:1</option><option value="shockDemo">Supernova shockwave</option><option value="oceanImpact">Asteroid hits ocean</option><option value="holeFlyby">Asteroid grazes black hole</option><option value="holeBound">Asteroid breaks into orbit</option><option value="capture">Pulsar meets black hole</option><option value="sandbox">Ocean world &amp; asteroid</option><optgroup label="Stars &amp; gas"><option value="collapseGas">Star ignition</option><option value="forge">Hydrogen cloud</option><option value="starlab">Star and ice moon</option><option value="binary">Two-star collision</option><option value="kilo">Heavy neutron-star merger</option><option value="kiloLight">Light neutron-star merger</option><option value="collapseLight">Neutron star formation</option><option value="collapsePulsar">Pulsar formation</option><option value="supernova">White-dwarf collision</option></optgroup><optgroup label="Impacts &amp; orbits"><option value="protoDisk">Planet nursery</option><option value="pulsarDebris">Debris around a pulsar</option><option value="strike">Pulsar hits planet</option><option value="rift">Buried pulsar</option><option value="vaporLab">Yellow star hits ice world</option><option value="asteroid">Asteroid hits planet</option><option value="orbit">Moon orbit</option><option value="warm">Earth-scale: hard hit</option><option value="theia">Earth–Theia challenge</option><option value="cold">Two worlds: gentle hit</option><option value="materials">Comet &amp; atmosphere</option></optgroup><optgroup label="Sandbox &amp; tests"><option value="empty">Blank sim</option><option value="pressure">Pressure bench</option><option value="bench">Cold rock bench</option><option value="collapse">Stretched rubble</option></optgroup></select>
+<select aria-label="Scene" id="scenePick"><option value="collapseHeavy" selected>Black hole formation</option><option value="scaleSun">Solar Sandbox · 100:1</option><option value="shockDemo">Supernova shockwave</option><option value="oceanImpact">Asteroid hits ocean</option><option value="holeBound">Asteroid breaks into orbit</option><option value="capture">Pulsar meets black hole</option><optgroup label="Stars &amp; gas"></optgroup><optgroup label="Impacts &amp; orbits"></optgroup><optgroup label="Sandbox &amp; tests"><option value="empty">Blank sim</option></optgroup></select>
 <section id="oceanSetup" hidden>
 <div id="planetBuilder">
 <div class="field"><label for="depth">Ocean</label><select id="depth"><option value="0">Dry rock</option><option value="8">Shallow</option><option value="15" selected>Standard</option><option value="23">Deep</option></select></div>
@@ -302,12 +302,12 @@ body.scale72 #fieldState{display:none}
 </div></main>
 <dialog id="titleScreen" aria-labelledby="titleName">
  <section class="titleGrid"><div>
- <span class="titleKicker">IPHONE EDITION / 8.0</span>
+ <span class="titleKicker">BROWSER DEMO / 8.0</span>
  <h2 id="titleName">AFTERMASS</h2>
- <p>Build worlds from matter. Change the starting conditions. See what survives.</p>
+ <p>Try seven scenarios and the sandbox tools. The Windows launcher has the full scene library and checks for new releases.</p>
  <div class="titleActions">
   <button type="button" id="enterSandbox" class="primary" autofocus>Play sandbox</button>
-  <button type="button" id="titleTutorial">Tutorial</button><button type="button" id="titleScale72">Solar Sandbox · 100:1</button>
+  <a class="demoFull" href="https://github.com/forty-299/Aftermass#play">Get the full Windows game</a><button type="button" id="titleTutorial">Tutorial</button><button type="button" id="titleScale72">Solar Sandbox · 100:1</button>
  </div></div>
  <svg class="titleArt" viewBox="0 0 320 265" fill="none" aria-hidden="true">
   <defs><radialGradient id="titlePlanet" cx=".32" cy=".26" r=".73"><stop stop-color="#fed6a0"/><stop offset=".26" stop-color="#e18b50"/><stop offset=".7" stop-color="#69394c"/><stop offset="1" stop-color="#242438"/></radialGradient><radialGradient id="titleGlow"><stop stop-color="#e08557" stop-opacity=".35"/><stop offset="1" stop-color="#e08557" stop-opacity="0"/></radialGradient><clipPath id="titleDisc"><circle cx="160" cy="132" r="71"/></clipPath></defs>
@@ -2827,6 +2827,7 @@ function reset(fromSlider=false){
  if(!fromSlider)cam={x:COLLAPSE_SCENES.has(kind)?0:kind==="oceanImpact"?-38:kind==="capture"?-24:kind==="collapseGas"?0:kind==="strike"?-30:12,y:0,z:NOVA_SCENES.has(kind)?1.35:kind==="oceanImpact"?1.22:kind==="protoDisk"?1.18:kind==="pulsarDebris"?1.25:kind==="holeBound"?.95:kind==="holeFlyby"?1.7:kind==="capture"?1.55:kind==="sandbox"?1.04:kind==="collapseGas"?1.84:kind==="strike"?1.16:kind==="asteroid"?1.29:1};w=create(o);if(w.scale72)fitScale72();interp();
 }
 function pick(k){
+ if(!["capture","collapseHeavy","empty","holeBound","oceanImpact","scaleSun","shockDemo"].includes(k))return;
  const resume=run||fastTo>(w?.tick??0);if(k==="shockDemo")e("shockOn").checked=true;if(k==="holeBound"){e("boundGas78").value="off";e("boundTemp80").value="standard";}
  e("speed").max=k==="holeBound"?140:250;mode=0;cv.style.cursor="grab";for(const id of ["pan","brushTool","place","velocity","objects","spinTool"])e(id).setAttribute("aria-pressed",String(id==="pan"));e("launchMode").value="still";kind=k;e("scenePick").value=k;e("angle").max=["strike","oceanImpact","capture"].includes(k)?180:k==="theia"?120:90;e("angle").min=["strike","oceanImpact","capture"].includes(k)?-180:k==="theia"?-120:-90;e("spin").value=0;e("gravity").value=100;for(const [a,v] of Object.entries(PRESETS[k]))e(a).value=v;
  fieldCache=null;clock=0;ref=0;

@@ -4,7 +4,7 @@
 
 Aftermass is a 2D space sandbox where you can smash planets together, light stars from gas, and see what happens when an asteroid gets too close to a black hole.
 
-[**Download Aftermass 7.8 for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-7.8-Windows-Lite.zip) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Play on iPhone in Safari**](https://forty-299.github.io/Aftermass/) · [**Download Aftermass 7.8 for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-7.8-Windows-Lite.zip) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 ![Actual Aftermass gameplay: cyan debris paths around a black hole](media/gas-and-capture.jpg)
 
@@ -20,7 +20,9 @@ In 7.8, open **Scene → Asteroid breaks into orbit**. Keep the starting speed t
 
 ## How to launch
 
-Extract the full Windows ZIP, then open `Aftermass Lite.exe`. The game menu shows **7.8** even if the launcher window says **7.6 Lite**. The launcher uses Microsoft WebView2; if it won’t start, open `content/Aftermass.html` from the extracted folder in your browser.
+**iPhone:** Open [Aftermass in Safari](https://forty-299.github.io/Aftermass/) and tap **Play sandbox**. No download or sign-in needed.
+
+**Windows:** Extract the full Windows ZIP, then open `Aftermass Lite.exe`. The game menu shows **7.8** even if the launcher window says **7.6 Lite**. The launcher uses Microsoft WebView2; if it won’t start, open `content/Aftermass.html` from the extracted folder in your browser.
 
 Aftermass is a playable prototype. Its particle physics are simplified for experiments and play, not scientific predictions.
 

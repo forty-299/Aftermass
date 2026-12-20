@@ -6,13 +6,17 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download the full Windows launcher**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-8.0-Windows-Launcher.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass 8.4 for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-8.4-Windows-Launcher.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
-The full game includes every current scene and tool. The browser demo has seven scenes and works on iPhone in Safari without an account.
+The full Windows game has 33 scenes and the complete toolset. The separate browser demo has seven scenes and works on iPhone in Safari without an account. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ![Actual Aftermass gameplay: cyan debris paths around a black hole](media/gas-and-capture.jpg)
 
-## Try this first: Gas and Capture
+## New in 8.4: Pulsar Orbit
+
+In the full game, try **Scene → Pulsar orbits a black hole**. At the default sideways speed, the pulsar completes a lap while the black hole captures plasma. Set the speed to zero to watch the pulsar fall in. This release also includes stronger jets with a Classic setting, black-hole lensing, and a material cutaway with close-up and inspection tools.
+
+## Try this in either edition: Gas and Capture
 
 In either edition, open **Scene → Asteroid breaks into orbit**. Keep the starting speed the same and run it twice: once with **Orbiting nitrogen → None**, then with **Same direction as asteroid**. Watch the cyan trails and compare how much debris the black hole captures.
 
@@ -26,7 +30,7 @@ In either edition, open **Scene → Asteroid breaks into orbit**. Keep the start
 
 **iPhone:** Open the browser demo and tap **Play sandbox**.
 
-**Windows:** Extract the full ZIP and open `Aftermass Launcher.exe`. It checks for released game updates on startup. You can install an update when prompted, skip it, or play offline. The Windows app uses WebView2; if the window won’t open, you can still play the bundled `content/Aftermass.html` in your browser.
+**Windows:** Extract the full ZIP and open `Aftermass Launcher.exe`. If you already have Aftermass Launcher, open it and accept the 8.4 update when prompted. You can install an update when prompted, skip it, or play offline. The Windows app uses WebView2; if the window won’t open, you can still play the bundled `content/Aftermass.html` in your browser.
 
 Aftermass is a playable prototype. Its particle physics are simplified for experiments and play, not scientific predictions.
 

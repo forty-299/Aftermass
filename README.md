@@ -6,13 +6,13 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass 8.4 for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-8.4-Windows-Launcher.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=magma) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=magma) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
-The full Windows game has 33 scenes and the complete toolset. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
+The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## New in the browser demo: Magma
+## New in Aftermass: Magma
 
-Pick **Asteroid accretion** under Quick start and press **Run**. Eighteen cold rock asteroids can form an Earth-sized body with a molten center and cooler surface. No iron is added.
+Pick **Asteroid accretion** under Quick start in the browser demo or in the **Scene** panel in the full game, then press **Run**. Eighteen cold rock asteroids can form an Earth-sized body with a molten center and cooler surface. No iron is added.
 
 ![Aftermass Magma gameplay: 18 cold asteroids at the start](media/magma-asteroids.jpg)
 
@@ -20,7 +20,7 @@ Pick **Asteroid accretion** under Quick start and press **Run**. Eighteen cold r
 
 To compare the same setup, open **Scene → Compaction heating** and switch it off. Gravity and impact heating still run; switching the setting restarts the experiment. In the default test, 452 of 990 rock grains melted after five simulated seconds with compaction heating on, versus zero with it off. The heat scale is a game index, not degrees.
 
-## New in 8.4: Pulsar Orbit
+## Pulsar Orbit
 
 In the full game, try **Scene → Pulsar orbits a black hole**. At the default sideways speed, the pulsar completes a lap while the black hole captures plasma. Set the speed to zero to watch the pulsar fall in. This release also includes stronger jets with a Classic setting, black-hole lensing, and a material cutaway with close-up and inspection tools.
 
@@ -38,7 +38,7 @@ In either edition, open **Scene → Asteroid breaks into orbit**. Keep the start
 
 **iPhone:** Open the browser demo and tap **Asteroid accretion** under Quick start.
 
-**Windows:** Extract the full ZIP and open `Aftermass Launcher.exe`. If you already have Aftermass Launcher, open it and accept the 8.4 update when prompted. You can install an update when prompted, skip it, or play offline. The Windows app uses WebView2; if the window won’t open, you can still play the bundled `content/Aftermass.html` in your browser.
+**Windows:** Extract the full ZIP into a new folder and open `Aftermass.exe`. No separate launcher or updater is needed. Keep the supporting files in the same folder. The Windows app uses WebView2; if the window won’t open, you can still play the bundled `content/Aftermass.html` in your browser.
 
 Aftermass is a playable prototype. Its particle physics are simplified for experiments and play, not scientific predictions.
 

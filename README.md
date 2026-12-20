@@ -6,7 +6,7 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass 8.4 for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-8.4-Windows-Launcher.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass 8.4 for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-8.4-Windows-Launcher.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=magma) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 33 scenes and the complete toolset. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 

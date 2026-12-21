@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=capture-tally) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=encounter-camera) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Capture Tally
+## Latest update: Encounter Camera
+
+Open **View** during **Pulsar meets black hole** to center either object without pausing, resetting, or changing zoom. Once the pulsar is swallowed, its button becomes unavailable. **Asteroid breaks into orbit** also has **Center black hole**. These shortcuts are available in both editions and in the full game's additional pulsar orbit and black-hole flyby scenes.
+
+## Capture Tally
 
 In **Asteroid breaks into orbit → Scene**, see how many of the original asteroid's grains the black hole swallowed and what percentage of its mass that represents. The tally excludes the nitrogen belt and any added material. Available in both editions; the full game also shows it in **Asteroid grazes black hole**.
 

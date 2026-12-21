@@ -356,6 +356,10 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <p class="hint"><span id="toolHelp">Drag to pan or paint. Use the wheel to zoom.</span> Space runs or pauses. R resets.</p><h3 class="sectionLabel">Material library</h3><div id="palette"><div id="groups"><button data-group="matter">Matter</button><button data-group="bodies">Bodies</button><button data-group="actions">Actions</button></div><div id="tiles"></div></div>
 </div>
 <div class="drawer" id="drawerView" hidden>
+<div id="encounterFocus" role="group" aria-label="Encounter camera" hidden>
+<div class="stack"><button id="centerHole" type="button">Center black hole</button><button id="centerPulsar" type="button">Center pulsar</button></div>
+<p class="hint">Recenter the current view without pausing, restarting or changing zoom.</p>
+</div>
 <div class="stack"><button id="fineLight" aria-pressed="true" style="grid-column:1/-1">Detailed lighting · On</button><button id="fastGraphics" aria-pressed="false">Fast graphics: Off</button><button id="sharpTerrain" aria-pressed="false" title="More detailed terrain edges and shading. Costs more rendering time.">Sharp terrain: Off</button><button id="lens80" aria-pressed="true" title="Bends background starlight; does not change gravity or add an accretion disk.">Black-hole lensing: On</button><button id="cutView80" aria-pressed="true">Material cutaway</button><p id="cutHint80" class="hint">Tap or hover in Pan mode to read the material, heat and local composition. Switch off Material cutaway for the surface.</p><button id="close80" hidden>Focus a cutaway spot</button><button id="thermal" aria-pressed="false">Temperature view</button><div id="heatKey" hidden><div class="legend"></div><div class="legendLabels"><span>0 · Cold</span><span>100 · Hot</span></div></div><button id="paths" aria-pressed="true">Orbital trails</button><button id="spaceGrid" aria-pressed="false" onclick='this.setAttribute("aria-pressed",String(this.getAttribute("aria-pressed")!=="true"))'>Grid overlay</button><button id="fitAll">Fit all bodies</button><button id="startingView" type="button" title="Restore the starting camera position and zoom without restarting the simulation.">Return to starting view</button><button id="impactMap" aria-pressed="false" hidden>Impact history</button><button id="fieldMap" aria-pressed="false">Gravity contours</button><button id="particles" aria-pressed="false">Show grains</button><button id="clean">Capture view</button><button id="snap">Save PNG</button><button id="reopenOnboard">Replay tutorial</button><button id="backToTitle">Main menu</button></div>
 <p class="hint" id="fieldState">Contours show equal gravitational potential from the current rock positions. The map doesn’t apply any force.</p>
 </div>
@@ -2981,6 +2985,13 @@ function updateRockHud(){
 function interp(){
  viewDirty=true;
  monitor();
+ const encounter=["capture","pulsarOrbit80","holeBound","holeFlyby"].includes(kind);
+ e("encounterFocus").hidden=!encounter;
+ if(encounter){
+  e("centerHole").disabled=!w.v.some(p=>p.stellarType==="blackHole");
+  e("centerPulsar").hidden=kind!=="capture"&&kind!=="pulsarOrbit80";
+  e("centerPulsar").disabled=e("centerPulsar").hidden||!w.v.some(p=>p.compact==="pulsar");
+ }
  const captureRead=(kind==="holeFlyby"||kind==="holeBound")?w.flybyRead:null;
  const tally=e("captureTally");
  if(tally.hidden===!!captureRead)tally.hidden=!captureRead;
@@ -4637,6 +4648,16 @@ e("startingView").onclick=()=>{
  drag=null;hover=null;e("probe").hidden=true;
  cam={...startingPose};interp();
 };
+function centerEncounter(onPulsar){
+ if(e("encounterFocus").hidden)return;
+ const target=onPulsar?bulk(w.v.filter(p=>p.compact==="pulsar")):w.v.find(p=>p.stellarType==="blackHole");
+ if(!target||!Number.isFinite(target.x)||!Number.isFinite(target.y))return;
+ exitFocus80();following=false;followBound77=false;
+ drag=null;hover=null;e("probe").hidden=true;
+ cam.x=target.x;cam.y=target.y;interp();
+}
+e("centerHole").onclick=()=>centerEncounter(false);
+e("centerPulsar").onclick=()=>centerEncounter(true);
 e("fitAll").onclick=()=>{followBound77=false;if(w.scale72){fitScale72();return;}e("lockSea").setAttribute("aria-pressed","false");following=false;frameSystem();interp()};
 e("follow").onclick=()=>{following=!following;if(following)frameSystem();interp()};
 e("target").onchange=interp;

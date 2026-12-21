@@ -302,7 +302,7 @@ body:is(.closed,.clean) #rockMeter{display:none}
  <p class="hint">Rock melts at 68 on the 0–100 heat scale. Radius assumes a round body. Tap a grain in Pan mode to inspect it.</p>
 </div>
 
-<div id="jetSetup80" class="field"><label for="jetStrength80">Pulsar jets</label><select id="jetStrength80"><option value="steady">Strong &amp; steady</option><option value="classic">Classic</option></select></div><div id="captureShots" class="shots" hidden aria-label="Pulsar approach presets">
+<div id="jetSetup80" class="field"><label for="jetStrength80">Pulsar jets</label><select id="jetStrength80" title="No new jet particles pauses emission. Existing particles remain. Pulsar heat, wind and gravity stay on."><option value="steady">Strong &amp; steady</option><option value="classic">Classic</option><option value="off">No new jet particles</option></select></div><div id="captureShots" class="shots" hidden aria-label="Pulsar approach presets">
 <button data-capture-aim="-40" aria-pressed="false">−40 graze</button>
 <button data-capture-aim="0" aria-pressed="false">Head-on</button>
 <button data-capture-aim="40" aria-pressed="false">+40 graze</button>
@@ -1656,7 +1656,7 @@ function measureRift(w){
 const JET_AGE=126;
 function emitAndMoveJets(w){
  const jets=w.jets??(w.jets=[]),strong=w.config.jetStrength80!=="classic";
- if(w.tick%(strong?2:6)===0){
+ if(w.config.jetStrength80!=="off"&&w.tick%(strong?2:6)===0){
   for(const p of w.v)if(p.stellarType==="pulsar"&&!p.noHeat){
    const serial=w.jetSerial??0,start=(p.id+1)*.8+w.time*1.65;
    const jitter=rng(445+serial*151)(),m=.024;

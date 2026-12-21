@@ -248,6 +248,16 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div class="phead"><h2 id="drawerTitle">Scene setup</h2><button id="dismissDrawer" aria-label="Close inspector">×</button></div>
 <div class="drawer" id="drawerScene">
 <select aria-label="Scene" id="scenePick"><option value="collapseHeavy" selected>Black hole formation</option><option value="scaleSun">Solar Sandbox · 100:1</option><option value="shockDemo">Supernova shockwave</option><option value="oceanImpact">Asteroid hits ocean</option><option value="holeBound">Asteroid breaks into orbit</option><option value="capture">Pulsar meets black hole</option><optgroup label="Stars &amp; gas"></optgroup><optgroup label="Impacts &amp; orbits"><option value="accretion">Asteroid accretion</option></optgroup><optgroup label="Sandbox &amp; tests"><option value="empty">Blank sim</option></optgroup></select>
+<div class="stack">
+<label for="advanceDuration">Simulated time to advance</label>
+<select id="advanceDuration" aria-describedby="advanceHint">
+<option value="0.2">0.2 seconds</option>
+<option value="1" selected>1 second</option>
+<option value="5">5 seconds</option>
+</select>
+<button id="advanceOne" type="button">Advance 1 simulated second</button>
+<p id="advanceHint" class="hint">The simulation pauses at the target time. Tap again to stop early.</p>
+</div>
 <section id="oceanSetup" hidden>
 <div id="planetBuilder">
 <div class="field"><label for="depth">Ocean</label><select id="depth"><option value="0">Dry rock</option><option value="8">Shallow</option><option value="15" selected>Standard</option><option value="23">Deep</option></select></div>
@@ -3021,6 +3031,7 @@ function interp(){
  e("metricLabel").textContent=w.rift?"Gas outside · ever crossed":w.nova||NOVA_SCENES.has(kind)?"Stellar transient":kind==="binary"?"Stellar collision":kind==="pressure"?"Wall still connected":kind==="theia"?"Largest bound fragment":w.hasHydrogen?"Hydrogen core":kind==="orbit"?"Moon distance":shapeMode?"Body shape (1 = round)":"Mean flow resistance";
  const m=kind==="orbit"?orbitMarkers():null;
  e("visc").textContent=w.rift?w.rift.outside+" · "+w.rift.seen.size:w.nova?w.nova.type+" · "+(100*w.nova.remnant/w.nova.m).toFixed(1)+"% retained":NOVA_SCENES.has(kind)?(w.collapse?"Core contracting":"Awaiting collision"):kind==="binary"?w.binary.signal:kind==="pressure"?Math.round(100*mainRemnant(w.v.slice(0,w.wallCount)).length/w.wallCount)+"%":kind==="theia"?(w.moon?.tracks[0]?((100*w.moon.tracks[0].ratio).toFixed(2)+"% · "+(Math.abs(w.moon.tracks[0].sweep)/(2*Math.PI)).toFixed(2)+" laps"):"—"):w.hasHydrogen?(w.star?.kind||"Cloud")+" · "+(w.star?.n||0)+" core":m?Math.round(Math.hypot(m[2]-m[0],m[3]-m[1]))+" u":shapeMode?aspect(w).toFixed(2)+"×":(100*s.visc).toFixed(0)+"%";
+ e("advanceOne").textContent=advanceLabel();
  e("jumpTen").hidden=kind!=="theia";e("jumpTen").textContent=fastTo>w.tick?"Stop jump":"+10 s";
  e("state").textContent=w.moon?.pass?"MOON CONFIRMED":run?(w.contactTick>=0?"AFTER CONTACT":"RUNNING"):(w.tick?"PAUSED":"READY");
  e("clock").textContent=w.time.toFixed(2)+" s";
@@ -4507,6 +4518,17 @@ e("riftTrace").onclick=()=>e("riftTrace").setAttribute("aria-pressed",String(e("
 };
 e("compareHeadOn").onclick=()=>{e("angle").value=0;e("spin").value=0;reset(true);};
 e("fieldMap").onclick=()=>{fieldOn=!fieldOn;fieldCache=null;e("fieldMap").setAttribute("aria-pressed",String(fieldOn));interp();};
+function advanceLabel(){
+ const d=e("advanceDuration").value;
+ return fastTo>w.tick?"Stop advancing":"Advance "+d+" simulated second"+(d==="1"?"":"s");
+}
+e("advanceDuration").onchange=()=>{e("advanceOne").textContent=advanceLabel();};
+e("advanceOne").onclick=()=>{
+ drag=null;run=false;carry=0;
+ const d=Number(e("advanceDuration").value);
+ fastTo=fastTo>w.tick?0:w.tick+Math.round((d===.2||d===5?d:1)/DT);
+ clearFrameIssue();interp();
+};
 e("jumpTen").onclick=()=>{drag=null;run=false;fastTo=fastTo>w.tick?0:w.tick+900;interp();};
  e("play").onclick=()=>{drag=null;fastTo=0;run=!run;if(run){clearFrameIssue();if(innerWidth<=740)openDrawer("none");}cv.focus({preventScroll:true});interp();};e("reset").onclick=()=>{drawFault=false;clearFrameIssue();reset();};e("step").onclick=()=>{drag=null;run=false;fastTo=0;for(let i=0;i<9;i++){step(w);traceTick();}interp();};
 function setCut80(on){

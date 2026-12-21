@@ -10,7 +10,11 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Encounter Camera
+## Latest update: Moon Challenge Tracker
+
+In the full Windows game, open **Earth–Theia challenge → Scene** to see whether a bound moon candidate qualifies, its mass relative to the largest remnant, and how far it has traveled around that remnant. A confirmation records the time and mass when the candidate completes an orbit. The challenge setup and physics are unchanged. The eight-scene browser demo does not include this challenge.
+
+## Encounter Camera
 
 Open **View** during **Pulsar meets black hole** to center either object without pausing, resetting, or changing zoom. Once the pulsar is swallowed, its button becomes unavailable. **Asteroid breaks into orbit** also has **Center black hole**. These shortcuts are available in both editions and in the full game's additional pulsar orbit and black-hole flyby scenes.
 

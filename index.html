@@ -290,15 +290,18 @@ body:is(.closed,.clean) #rockMeter{display:none}
  <div class="field"><label for="rockRings">Asteroids</label><select id="rockRings"><option value="1">6 · Rubble pile</option><option value="2" selected>18 · Planet-scale</option><option value="3">36 · Larger body</option></select></div>
  <div class="field"><label for="rockHeatMode">Compaction heating</label><select id="rockHeatMode"><option value="on">On</option><option value="off">Off · impacts still heat</option></select></div>
  <button id="advanceRock">Advance 5 seconds</button>
+ <button id="settleBeforeRelease" type="button">Settle to 10 simulated seconds</button>
+ <div class="field"><span>Largest clump</span><output id="settlingGrains">—</output></div>
  <button id="warmVolatileTest">Release warm water vapor + nitrogen</button>
  <div id="volatileRead" hidden>
+  <div class="field"><span>Rock grains at release</span><output id="releaseGrains">—</output></div>
   <div class="field"><span>Time since release</span><output id="volatileAge">0.00 s</output></div>
   <button id="advanceVolatiles" type="button">Advance to 12 s after release</button>
   <div class="field"><span>Water still nearby and bound</span><output id="boundWaterRock">—</output></div>
   <div class="field"><span>Of that: liquid / ice</span><output id="boundWaterPhase">—</output></div>
   <div class="field"><span>Nitrogen nearby and bound</span><output id="boundAirRock">—</output></div>
  </div>
- <p class="hint">Release the same 48 water and 48 nitrogen grains after the rock settles. Nothing is attached or removed. Bound means near the remnant and slower than estimated escape speed. Reset for another trial.</p>
+ <p class="hint">For a matched comparison choose an asteroid count, settle to 10 seconds, then release. Early release is still available for testing a forming clump. Both release the same 48 water and 48 nitrogen grains. Nothing is attached or removed. Bound means near the remnant and slower than estimated escape speed. Reset for another trial.</p>
 </div>
 <div id="rockRead" hidden>
  <div class="eyebrow">Largest rock body</div>
@@ -3065,8 +3068,15 @@ function updateRockHud(){
  e("rockShapeRow").hidden=!fig;
  if(fig)e("rockShape").textContent=Math.round(fig.aspect*100)+"%";
  e("volatileRead").hidden=!vol;
+ const settleEnd=Math.round(10/DT);
+ const early=w.tick<settleEnd;
+ e("settleBeforeRelease").disabled=!early||!!w.volatileTrial;
+ e("settleBeforeRelease").textContent=fastTo===settleEnd&&early?"Stop settling":early?"Settle to 10 simulated seconds":"10-second setup reached";
+ e("settlingGrains").textContent=fig?fig.n+" rock grains":w.tick?"—":"55 per starting asteroid";
  e("warmVolatileTest").disabled=!!w.volatileTrial;
+ e("warmVolatileTest").textContent=early?"Release early into forming clump":"Release warm water vapor + nitrogen";
  if(vol){
+  e("releaseGrains").textContent=w.volatileTrial.initial;
   const end=w.volatileTrial.start+Math.round(12/DT);
   const elapsed=w.tick-w.volatileTrial.start;
   e("volatileAge").textContent=(elapsed*DT).toFixed(2)+" s";
@@ -5204,6 +5214,14 @@ e("frontRock").onclick=()=>startScene2("accretion");
 e("frontOcean").onclick=()=>startScene2("oceanImpact");
 e("rockRings").onchange=e("rockHeatMode").onchange=()=>reset();
 e("warmVolatileTest").onclick=()=>{if(kind==="accretion"&&releaseWarmVolatiles(w)){bodyLoad(w);interp();viewDirty=true}};
+e("settleBeforeRelease").onclick=()=>{
+ if(kind!=="accretion"||w.volatileTrial)return;
+ const end=Math.round(10/DT);
+ if(w.tick>=end)return;
+ run=false;drag=null;carry=0;fastTo=fastTo===end?0:end;
+ interp();
+ if(fastTo&&innerWidth<=740)openDrawer("none");
+};
 e("advanceVolatiles").onclick=()=>{
  if(kind!=="accretion"||!w.volatileTrial)return;
  const end=w.volatileTrial.start+Math.round(12/DT);

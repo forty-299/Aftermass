@@ -275,6 +275,11 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <label id="boundGasRow78" class="hint" hidden>Orbiting nitrogen <select id="boundGas78"><option value="off">None</option><option value="with">Same direction as asteroid</option><option value="against">Opposite direction</option></select></label>
 <label id="boundTempRow80" class="hint" hidden>Nitrogen starting temperature <select id="boundTemp80"><option value="standard">Standard</option><option value="warm">Warmer</option></select><br><small>Changes the starting temperature only. Nitrogen can still cool and freeze.</small></label>
 <p id="boundHint77" class="hint" hidden>An intact asteroid starts sideways at the far point of its orbit. Try the same launch with and without a belt of orbiting gas. Changing a setting restarts the scene.</p>
+<div id="captureTally" role="group" aria-label="Asteroid capture tally" aria-describedby="captureTallyHint" hidden>
+<div class="field"><span>Asteroid grains swallowed</span><span id="capturedGrains">—</span></div>
+<div class="field"><span>Asteroid mass swallowed</span><span id="capturedMass">—</span></div>
+<p class="hint" id="captureTallyHint">Only the starting asteroid counts. Nitrogen and material you add are excluded. Compare at the same simulation time.</p>
+</div>
 <div id="aimRoot77"><div class="field"><label id="aimName" for="angle">Aim offset</label><output id="angleOut"></output></div><input id="angle" type="range" min="-90" max="90" step="1" value="27"></div>
 <div id="speedRoot77"><div class="field"><label id="speedName" for="speed">Approach speed</label><output id="speedOut"></output></div><input id="speed" type="range" min="0" max="250" step="1" value="180"></div>
 <div><div class="field"><label for="gravity">Gravity strength</label><output id="gravityOut">100%</output></div><input id="gravity" type="range" min="0" max="400" step="5" value="100"></div>
@@ -2976,6 +2981,15 @@ function updateRockHud(){
 function interp(){
  viewDirty=true;
  monitor();
+ const captureRead=(kind==="holeFlyby"||kind==="holeBound")?w.flybyRead:null;
+ const tally=e("captureTally");
+ if(tally.hidden===!!captureRead)tally.hidden=!captureRead;
+ if(captureRead){
+  const grains=captureRead.n+" / "+captureRead.laps.length;
+  const mass=(100*captureRead.m/captureRead.total).toFixed(1)+"%";
+  if(e("capturedGrains").textContent!==grains)e("capturedGrains").textContent=grains;
+  if(e("capturedMass").textContent!==mass)e("capturedMass").textContent=mass;
+ }
  if(kind==="oceanImpact"&&w.sea){
   const lofted=String(w.sea.lofted.size),returned=String(w.sea.returned.size);
   const a=e("oceanLofted"),b=e("oceanReturned");

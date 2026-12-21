@@ -402,9 +402,11 @@ body:is(.closed,.clean) #rockMeter{display:none}
     <button type="button" id="enterSandbox" class="primary" autofocus>Play sandbox</button>
     <button type="button" id="titleTutorial">Tutorial</button>
    </div>
+   <p><a id="frontDiscord" href="https://discord.gg/bbkHZHqJu" target="_blank" rel="noopener noreferrer" style="color:#ffd6ac">Share your results in the Aftermass Discord</a></p>
    <div class="jumpGroup" id="frontShots">
     <span>Quick start</span>
     <button id="frontRock"><i></i>Asteroid accretion</button>
+    <button id="frontOcean"><i></i>Asteroid hits ocean</button>
     <button id="frontJet" hidden><i></i>Pulsar orbit</button>
     <button id="frontNova"><i></i>Black hole formation</button>
     <button id="titleScale72"><i></i>Solar Sandbox · 100:1</button>
@@ -4989,6 +4991,7 @@ function startScene2(k){
 }
 e("titleScale72").onclick=()=>startScene2("scaleSun");
 e("frontRock").onclick=()=>startScene2("accretion");
+e("frontOcean").onclick=()=>startScene2("oceanImpact");
 e("rockRings").onchange=e("rockHeatMode").onchange=()=>reset();
 e("advanceRock").onclick=()=>{run=false;drag=null;carry=0;fastTo=fastTo>w.tick?0:w.tick+450;interp();if(innerWidth<=740)openDrawer("none");};
 e("frontJet").hidden=true;

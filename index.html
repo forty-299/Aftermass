@@ -292,6 +292,8 @@ body:is(.closed,.clean) #rockMeter{display:none}
  <button id="advanceRock">Advance 5 seconds</button>
  <button id="warmVolatileTest">Release warm water vapor + nitrogen</button>
  <div id="volatileRead" hidden>
+  <div class="field"><span>Time since release</span><output id="volatileAge">0.00 s</output></div>
+  <button id="advanceVolatiles" type="button">Advance to 12 s after release</button>
   <div class="field"><span>Water still nearby and bound</span><output id="boundWaterRock">—</output></div>
   <div class="field"><span>Of that: liquid / ice</span><output id="boundWaterPhase">—</output></div>
   <div class="field"><span>Nitrogen nearby and bound</span><output id="boundAirRock">—</output></div>
@@ -3065,6 +3067,11 @@ function updateRockHud(){
  e("volatileRead").hidden=!vol;
  e("warmVolatileTest").disabled=!!w.volatileTrial;
  if(vol){
+  const end=w.volatileTrial.start+Math.round(12/DT);
+  const elapsed=w.tick-w.volatileTrial.start;
+  e("volatileAge").textContent=(elapsed*DT).toFixed(2)+" s";
+  e("advanceVolatiles").disabled=w.tick>=end;
+  e("advanceVolatiles").textContent=w.tick>=end?(w.tick===end?"12-second checkpoint reached":"Past the 12-second checkpoint"):fastTo===end?"Stop advancing":"Advance to 12 s after release";
   e("boundWaterRock").textContent=vol.water+" / 48";
   e("boundWaterPhase").textContent=vol.liquid+" / "+vol.ice;
   e("boundAirRock").textContent=vol.nitrogen+" / 48";
@@ -5197,6 +5204,14 @@ e("frontRock").onclick=()=>startScene2("accretion");
 e("frontOcean").onclick=()=>startScene2("oceanImpact");
 e("rockRings").onchange=e("rockHeatMode").onchange=()=>reset();
 e("warmVolatileTest").onclick=()=>{if(kind==="accretion"&&releaseWarmVolatiles(w)){bodyLoad(w);interp();viewDirty=true}};
+e("advanceVolatiles").onclick=()=>{
+ if(kind!=="accretion"||!w.volatileTrial)return;
+ const end=w.volatileTrial.start+Math.round(12/DT);
+ if(w.tick>=end)return;
+ run=false;drag=null;carry=0;fastTo=fastTo===end?0:end;
+ interp();
+ if(fastTo&&innerWidth<=740)openDrawer("none");
+};
 e("advanceRock").onclick=()=>{run=false;drag=null;carry=0;fastTo=fastTo>w.tick?0:w.tick+450;interp();if(innerWidth<=740)openDrawer("none");};
 e("frontJet").hidden=true;
 e("frontNova").onclick=()=>startScene2("collapseHeavy");

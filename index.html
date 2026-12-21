@@ -262,6 +262,7 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div role="group" aria-label="Ocean impact tally" aria-describedby="oceanTallyHint">
 <div class="field"><span>First impact</span><span id="oceanFirstImpact">Not yet</span></div>
 <div class="field"><span>Elapsed since impact</span><span id="oceanSinceImpact">—</span></div>
+<label class="hint"><input type="checkbox" id="pauseOceanImpact"> Pause at first impact</label>
 <div class="field"><span>Water grains lofted</span><span id="oceanLofted">0</span></div>
 <div class="field"><span>Returned as liquid</span><span id="oceanReturned">0</span></div>
 <p class="hint" id="oceanTallyHint">Times are simulated seconds. Extra launches keep the first impact time. Reset for a fresh comparison. Counts each grain once: lofted beyond 80 units from the core, or returned within 65 as liquid. Compare shots at the same simulation time.</p>
@@ -4995,6 +4996,13 @@ cv.addEventListener("pointerleave",invalidateView);
 let drawFault=false;
 function clearFrameIssue(){e("frameIssue").hidden=true;e("frameIssue").textContent="";}
 function setFrameIssue(msg){e("frameIssue").textContent=msg;e("frameIssue").hidden=false;}
+function stepPlaybackImpact(){
+ const armed=kind==="oceanImpact"&&w.sea&&w.sea.hit==null&&e("pauseOceanImpact").checked;
+ step(w);traceTick();
+ if(!armed||w.sea.hit==null)return false;
+ run=false;carry=0;fastTo=0;interp();
+ return true;
+}
 function frame(t){
  // Keep the scheduler alive even when one update or draw fails.
  requestAnimationFrame(frame);
@@ -5002,8 +5010,8 @@ function frame(t){
  try{
  if(drag&&mode===1&&e("brushAction").value!=="spawn")dab(drag.cx,drag.cy,delta*(e("brushAction").value==="compress"?3.8:1.6));
  const deadline=performance.now()+13;
- if(fastTo>w.tick){for(let i=0;i<22&&w.tick<fastTo&&(i===0||performance.now()<deadline);i++){step(w);traceTick();}if(w.tick>=fastTo){fastTo=0;interp();}}
- if(run){carry+=delta*R("time");let n=0;while(carry>=DT&&n<5&&(!n||performance.now()<deadline)){{step(w);traceTick();}carry-=DT;n++;}if(n)carry=Math.min(carry,DT*2);}
+ if(fastTo>w.tick){for(let i=0;i<22&&w.tick<fastTo&&(i===0||performance.now()<deadline);i++){if(stepPlaybackImpact())break;}if(fastTo&&w.tick>=fastTo){fastTo=0;interp();}}
+ if(run){carry+=delta*R("time");let n=0;while(carry>=DT&&n<5&&(!n||performance.now()<deadline)){carry-=DT;n++;if(stepPlaybackImpact())break;}if(n)carry=Math.min(carry,DT*2);}
  if(drag?.placement&&!drag.velocity&&!drag.spin)placementUpdate(drag,drag.cx,drag.cy);
  }catch(err){
   console.error("Aftermass update failed:",err);run=false;drag=null;carry=fastTo=0;

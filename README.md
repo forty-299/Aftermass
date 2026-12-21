@@ -10,6 +10,12 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
+## Ocean Observatory update
+
+In both editions, open **Quick start → Asteroid hits ocean**. The scene opens paused so you can choose Direct, Graze, or Miss under **Scene** before pressing Run. The title screen now links directly to the official Discord so players can share what happened.
+
+In the full Windows game, the ocean setup highlights the matching shot preset, and **View → Playback drawing → 30 FPS limit** reduces redraws without changing physics. The full game still starts directly without a launcher.
+
 ## New in Aftermass: Magma
 
 Pick **Asteroid accretion** under Quick start in the browser demo or in the **Scene** panel in the full game, then press **Run**. Eighteen cold rock asteroids can form an Earth-sized body with a molten center and cooler surface. No iron is added.

@@ -260,9 +260,11 @@ body:is(.closed,.clean) #rockMeter{display:none}
 </div>
 <section id="oceanSetup" hidden>
 <div role="group" aria-label="Ocean impact tally" aria-describedby="oceanTallyHint">
+<div class="field"><span>First impact</span><span id="oceanFirstImpact">Not yet</span></div>
+<div class="field"><span>Elapsed since impact</span><span id="oceanSinceImpact">—</span></div>
 <div class="field"><span>Water grains lofted</span><span id="oceanLofted">0</span></div>
 <div class="field"><span>Returned as liquid</span><span id="oceanReturned">0</span></div>
-<p class="hint" id="oceanTallyHint">Counts each grain once: lofted beyond 80 units from the core, or returned within 65 as liquid. Compare shots at the same simulation time.</p>
+<p class="hint" id="oceanTallyHint">Times are simulated seconds. Extra launches keep the first impact time. Reset for a fresh comparison. Counts each grain once: lofted beyond 80 units from the core, or returned within 65 as liquid. Compare shots at the same simulation time.</p>
 </div>
 <div id="planetBuilder">
 <div class="field"><label for="depth">Ocean</label><select id="depth"><option value="0">Dry rock</option><option value="8">Shallow</option><option value="15" selected>Standard</option><option value="23">Deep</option></select></div>
@@ -2985,6 +2987,13 @@ function updateRockHud(){
 function interp(){
  viewDirty=true;
  monitor();
+ if(kind==="oceanImpact"&&w.sea){
+  const s=w.sea,hit=s.hit,first=!s.shots?"No impactor":hit==null?"Not yet":hit.toFixed(2)+" s";
+  const elapsed=hit==null?"—":Math.max(0,w.time-hit).toFixed(2)+" s";
+  const a=e("oceanFirstImpact"),b=e("oceanSinceImpact");
+  if(a.textContent!==first)a.textContent=first;
+  if(b.textContent!==elapsed)b.textContent=elapsed;
+ }
  const encounter=["capture","pulsarOrbit80","holeBound","holeFlyby"].includes(kind);
  e("encounterFocus").hidden=!encounter;
  if(encounter){

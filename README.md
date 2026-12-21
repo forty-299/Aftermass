@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=magma) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=starting-view) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Precise Playback
+## Latest update: Starting View
+
+Lost the scene while panning or zooming? Use **View → Return to starting view** to restore the original camera position and zoom without restarting or losing the live simulation. Available in the Windows game and browser demo.
+
+## Precise Playback
 
 In **Scene**, choose **0.2**, **1**, or **5 simulated seconds**, then press **Advance**. Aftermass pauses at the target time so you can inspect the same point in different runs. Available in Windows and the browser demo. Existing scenes and physics are unchanged.
 

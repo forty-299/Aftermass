@@ -259,6 +259,11 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <p id="advanceHint" class="hint">The simulation pauses at the target time. Tap again to stop early.</p>
 </div>
 <section id="oceanSetup" hidden>
+<div role="group" aria-label="Ocean impact tally" aria-describedby="oceanTallyHint">
+<div class="field"><span>Water grains lofted</span><span id="oceanLofted">0</span></div>
+<div class="field"><span>Returned as liquid</span><span id="oceanReturned">0</span></div>
+<p class="hint" id="oceanTallyHint">Counts each grain once: lofted beyond 80 units from the core, or returned within 65 as liquid. Compare shots at the same simulation time.</p>
+</div>
 <div id="planetBuilder">
 <div class="field"><label for="depth">Ocean</label><select id="depth"><option value="0">Dry rock</option><option value="8">Shallow</option><option value="15" selected>Standard</option><option value="23">Deep</option></select></div>
 <div class="field"><label for="air">Atmosphere</label><select id="air"><option value="0">None</option><option value="84">Thin</option><option value="180" selected>Standard</option><option value="300">Thick</option></select></div>
@@ -2971,6 +2976,12 @@ function updateRockHud(){
 function interp(){
  viewDirty=true;
  monitor();
+ if(kind==="oceanImpact"&&w.sea){
+  const lofted=String(w.sea.lofted.size),returned=String(w.sea.returned.size);
+  const a=e("oceanLofted"),b=e("oceanReturned");
+  if(a.textContent!==lofted)a.textContent=lofted;
+  if(b.textContent!==returned)b.textContent=returned;
+ }
  e("advanceRock").textContent=fastTo>w.tick?"Stop advancing":"Advance 5 seconds";
  traceTick();traceHud();updateHud();
  const op=e("brushAction").value,spawning=op==="spawn",pressing=op==="compress";

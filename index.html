@@ -287,16 +287,25 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div id="speedRoot77"><div class="field"><label id="speedName" for="speed">Approach speed</label><output id="speedOut"></output></div><input id="speed" type="range" min="0" max="250" step="1" value="180"></div>
 <div><div class="field"><label for="gravity">Gravity strength</label><output id="gravityOut">100%</output></div><input id="gravity" type="range" min="0" max="400" step="5" value="100"></div>
 <div id="rockSetup" hidden>
- <div class="field"><label for="rockRings">Asteroids</label><select id="rockRings"><option value="1">6 · Small</option><option value="2" selected>18 · Earth size</option><option value="3">36 · Large</option></select></div>
+ <div class="field"><label for="rockRings">Asteroids</label><select id="rockRings"><option value="1">6 · Rubble pile</option><option value="2" selected>18 · Planet-scale</option><option value="3">36 · Larger body</option></select></div>
  <div class="field"><label for="rockHeatMode">Compaction heating</label><select id="rockHeatMode"><option value="on">On</option><option value="off">Off · impacts still heat</option></select></div>
  <button id="advanceRock">Advance 5 seconds</button>
+ <button id="warmVolatileTest">Release warm water vapor + nitrogen</button>
+ <div id="volatileRead" hidden>
+  <div class="field"><span>Water still nearby and bound</span><output id="boundWaterRock">—</output></div>
+  <div class="field"><span>Of that: liquid / ice</span><output id="boundWaterPhase">—</output></div>
+  <div class="field"><span>Nitrogen nearby and bound</span><output id="boundAirRock">—</output></div>
+ </div>
+ <p class="hint">Release the same 48 water and 48 nitrogen grains after the rock settles. Nothing is attached or removed. Bound means near the remnant and slower than estimated escape speed. Reset for another trial.</p>
 </div>
 <div id="rockRead" hidden>
  <div class="eyebrow">Largest rock body</div>
  <strong id="rockLabel"></strong>
  <div id="rockTrack"><i id="rockBar"></i></div>
  <div class="field"><span>Magma / rock grains</span><output id="rockCount"></output></div>
+ <div class="field" id="firstMeltRow" hidden><span>First melt</span><output id="firstMeltTime"></output></div>
  <div class="field"><span>Iron grains</span><output id="rockIron"></output></div>
+ <div id="rockShapeRow" class="field" hidden><span>Short / long axis</span><output id="rockShape">—</output></div>
  <div class="field"><span>Estimated radius</span><output id="rockRadius"></output></div>
  <div class="field"><span>Center heat</span><output id="coreIndex"></output></div>
  <div class="field"><span>Surface heat</span><output id="rimIndex"></output></div>
@@ -1004,6 +1013,89 @@ function buryRock(w){
  }
 }
 
+// Estimate self-weight from live connected grains. This is a rheology input,
+// never a target shape. Distinct clumps do not pool their mass across space.
+function bodyLoad(w) {
+ const a=w.v.filter(p=>p.accreting&&p.mat==="rock"),g=(w.config.gravity??100)*.01;
+ for(const p of a)p.geoYield=0;
+ if(a.length<14){w.figure=null;return}
+ const bins=new Map(),side=5.35,seen=new Set();let largest=null;
+ for(const p of a){
+  const k=key(Math.floor(p.x/side),Math.floor(p.y/side));
+  let l=bins.get(k);if(!l)bins.set(k,l=[]);l.push(p);
+ }
+ for(const start of a){
+  if(seen.has(start))continue;
+  const list=[start];seen.add(start);
+  for(let i=0;i<list.length;i++){
+   const p=list[i],x=Math.floor(p.x/side),y=Math.floor(p.y/side);
+   for(let j=y-1;j<=y+1;j++)for(let k=x-1;k<=x+1;k++)for(const q of bins.get(key(k,j))||[]){
+    if(!seen.has(q)&&(q.x-p.x)**2+(q.y-p.y)**2<side*side){list.push(q);seen.add(q)}
+   }
+  }
+  if(list.length<14)continue;
+  const c=bulk(list);let xx=0,yy=0,xy=0,rmsV=0;
+  const radial=new Float32Array(24);
+  for(const p of list){
+   const m=particleMass(p),x=p.x-c.x,y=p.y-c.y,vx=p.vx-c.vx,vy=p.vy-c.vy;
+   xx+=m*x*x;yy+=m*y*y;xy+=m*x*y;rmsV+=m*(vx*vx+vy*vy);
+   const b=Math.floor((Math.atan2(y,x)+Math.PI)*24/(2*Math.PI))%24;
+   radial[b]=Math.max(radial[b],Math.hypot(x,y));
+  }
+  const radius=Math.sqrt(2*(xx+yy)/c.m),s=Math.hypot(xx-yy,2*xy);
+  const aspect=Math.sqrt(Math.max(0,(xx+yy-s)/Math.max(1e-6,xx+yy+s)));
+  const mean=radial.reduce((x,y)=>x+y,0)/24;
+  const relief=Math.sqrt(radial.reduce((x,r)=>x+(r-mean)**2,0)/24)/Math.max(1,mean);
+  const potential=495*g*c.m/Math.sqrt(radius*radius+480);
+  // In the game scale, self-weight competes with a finite rock strength.
+  // The transition is gradual; spin and angular momentum are not removed.
+  const yieldFactor=clamp((potential-3800)/3100,0,1);
+  // Hot grains already flow. In very dense bodies frictional locking
+  // from confining pressure limits the extra brittle-creep term.
+  const extraFlow=yieldFactor*(1-clamp((potential-7450)/1770,0,1));
+  for(const p of list)p.geoYield=extraFlow;
+  if(!largest||c.m>largest.m)largest={...c,radius,aspect,relief,potential,yieldFactor,flow:Math.sqrt(rmsV/c.m),n:list.length};
+ }
+ w.figure=largest;
+}
+
+// Matched warm volatile release: no atmosphere or ocean is attached to the
+// body. Particles have the same temperature/speed distribution in every run
+// and are evolved by the ordinary gravity, pressure, and phase solver.
+function releaseWarmVolatiles(w) {
+ if(w.volatileTrial)return false;
+ const rock=mainRemnant(w.v.filter(p=>p.accreting&&p.mat==="rock"));
+ if(!rock.length)return false;
+ const c=bulk(rock),bounds=rock.reduce((r,p)=>Math.max(r,Math.hypot(p.x-c.x,p.y-c.y)),0);
+ const f=rng(83051),sample=[],r0=bounds+13;
+ for(const [species,n,t,v] of [["water",48,.745,93],["nitrogen",48,.30,54]]){
+  for(let i=0;i<n;i++){
+   const a=(i+f()*.34)*Math.PI*2/n+(species==="water"?0:.07);
+   const r=r0+(species==="water"?0:15)+5*f(),dx=Math.cos(a),dy=Math.sin(a);
+   const speed=v*(.68+.64*f()),tilt=(f()-.5)*.31,ux=Math.cos(a+tilt),uy=Math.sin(a+tilt);
+   const x=c.x+r*dx,y=c.y+r*dy;
+   sample.push({id:w.v.length,g:2,x,y,px:x,py:y,ox:x,oy:y,vx:c.vx+speed*ux,vy:c.vy+speed*uy,
+    mat:"gas",phase:"gas",species,mass:PHASE[species].mass,temp:t,fluid:true,shade:f(),rad:0});
+   w.v.push(sample.at(-1));
+  }
+ }
+ w.hydro=true;w.rubbleRetainsGravity=true;
+ w.volatileTrial={sample,start:w.tick,initial:rock.length};return true;
+}
+function readVolatileTrial(w) {
+ const q=w.volatileTrial,d=w.figure;
+ if(!q||!d)return null;
+ const g=(w.config.gravity??100)*.01,t={water:0,nitrogen:0,liquid:0,ice:0,waterVapor:0};
+ for(const p of q.sample){
+  const r=Math.hypot(p.x-d.x,p.y-d.y),speed2=(p.vx-d.vx)**2+(p.vy-d.vy)**2;
+  const bound=speed2<2*495*g*d.m/Math.sqrt(r*r+480);
+  if(!bound||r>2.25*d.radius+20)continue;
+  t[p.species]++;
+  if(p.species==="water"){if(p.phase==="liquid")t.liquid++;else if(p.phase==="solid")t.ice++;else t.waterVapor++;}
+ }
+ return t;
+}
+
 function seedSections(world){
  world.materials=true;
  world.layered=true;
@@ -1399,7 +1491,7 @@ function measurePaths(w){
 }
 
 function gravity(w){
- if(w.orbits||w.hydro)return systemGravity(w);
+ if(w.orbits||w.hydro&&!w.rubbleRetainsGravity)return systemGravity(w);
  const strength=(w.config.gravity??100)/100*(w.config.preset==="forge"?12:w.binary?15:1);if(strength<=0)return;
  // Smaller, staggered gravity cells reduce the original grid bias.
  const mesh=32, shift=(w.tick%4===0?0:mesh/2);
@@ -1488,7 +1580,7 @@ function contact(w,heatPass){
      if(w.contactTick<0&&origin(p)!==origin(q)&&(p.g<2&&q.g<2||p.objectId||q.objectId)&&d<4.45){
       w.contactTick=w.tick;if(p.g<2&&q.g<2)impactHeat(w,p,q,nx,ny);
      }
-     if(!!p.compact===!!q.compact&&w.tick%40===0&&!w.loose&&!p.rubble&&!q.rubble&&p.temp<.26&&q.temp<.26&&(!w.materials||(toughness(p)>.22&&toughness(q)>.22))&&Math.max(p.creep||0,q.creep||0)<.28&&d>4.13&&d<4.48&&w.bonds.length<8700&&Math.hypot(p.vx-q.vx,p.vy-q.vy)<7){
+     if(!!p.compact===!!q.compact&&w.tick%40===0&&Math.max(p.geoYield||0,q.geoYield||0)<.58&&!w.loose&&!p.rubble&&!q.rubble&&p.temp<.26&&q.temp<.26&&(!w.materials||(toughness(p)>.22&&toughness(q)>.22))&&Math.max(p.creep||0,q.creep||0)<.28&&d>4.13&&d<4.48&&w.bonds.length<8700&&Math.hypot(p.vx-q.vx,p.vy-q.vy)<7){
       const l=pairKey(p.id,q.id);if(!w.links.has(l)){w.links.add(l);w.bonds.push({i:p.id,j:q.id,d,b:true});}
      }
      w.pairs.push([p,q,d,nx,ny,normal]);
@@ -1507,14 +1599,15 @@ function bonded(w){
   }
   const x=p.x-q.x,y=p.y-q.y,d2=x*x+y*y;
   if(d2<1e-9)continue;const d=Math.sqrt(d2);
-  const k=Math.min(toughness(p),toughness(q))*(1-.99*Math.max(p.creep||0,q.creep||0));
+  const geo=Math.min(p.geoYield||0,q.geoYield||0);
+  const k=Math.min(toughness(p),toughness(q))*(1-.99*Math.max(p.creep||0,q.creep||0))*(1-.84*geo);
   if(d>b.d*(1.20+k*.34)){b.b=false;w.links.delete(pairKey(b.i,b.j));continue;}
   const strain=(d-b.d)/b.d;
   // Loaded bonds creep instead of pulling the entire body back to its old shape.
   if(Math.abs(strain)>.022)b.d=clamp(b.d+(d-b.d)*(.075+.13*(1-k)),3.92,4.54);
   // High self-gravity plastically yields contacts in planet-scale rock, not just lava.
   const stress=Math.abs(strain);
-  if(stress>.037){b.strain=(b.strain??0)+stress*.014;if(b.strain>.075){b.b=false;w.links.delete(pairKey(b.i,b.j));continue;}}
+  if(stress>.037*(1-.70*geo)){b.strain=(b.strain??0)+stress*(.014+.06*geo);if(b.strain>.075){b.b=false;w.links.delete(pairKey(b.i,b.j));continue;}}
   const v=(d-b.d)/d*k*.062;
   if(w.layered||w.orbits||w.hydro)shiftPair(p,q,v*x,v*y);
   else{p.x-=v*x;p.y-=v*y;q.x+=v*x;q.y+=v*y;}
@@ -1961,6 +2054,7 @@ function step(w){
    p.phase=p.temp>.78?"plasma":"gas";
   }else if(p.species==="starBody")p.phase=p.temp>.78?"plasma":"gas";
  }
+ if(w.rockHeat&&w.tick%15===0)bodyLoad(w);
  if(w.tick%2===0)gravity(w);
  if(w.hasHoles)captureCompact(w);
  if(w.hasHoles)accreteMatter(w);
@@ -2000,7 +2094,8 @@ function step(w){
   const dn=gx*ux+gy*uy;
   if(dn>=-2)continue;
   const tx=gx-dn*ux,ty=gy-dn*uy,speed=Math.hypot(tx,ty);
-  const excess=speed-(-dn)*(w.loose?.02:.08)-1;
+  const geo=p.geoYield||0;
+  const excess=speed-(-dn)*(w.loose?.02:.08)*(1-.90*geo)-(1-.90*geo);
   if(excess<=0)continue;
   p.creep=Math.max(p.creep,Math.min(1,.39+excess*.14));
   const alpha=Math.min(1,excess/speed)*DT*(w.loose?20:3);
@@ -2332,7 +2427,7 @@ function spawn(w,x,y,mat,radius,amount){
   }
   if(!ok)continue;
   const id=w.v.length, f=rng(3897+id*257),angle=f()*Math.PI*2;
-  const heat=recipe?.[2]??.11,thermal=gas?(mat==="plasma"?44:16+heat*24)*(.70+.60*f()):0;
+  const heat=recipe?.[2]??.11,thermal=gas?(w.rockHeat&&["empty","sandbox","accretion"].includes(w.config.preset)?42*Math.sqrt(heat/Math.max(.05,PHASE[recipe?.[0]]?.mass??.115)):mat==="plasma"?44:16+heat*24)*(.70+.60*f()):0;
   const vy=gas?thermal*Math.sin(angle):0,vx=gas?thermal*Math.cos(angle):0;
   const p={x:px,y:py,px,py,ox:px,oy:py,vx,vy,temp:mat==="magma"?.94:(recipe?.[2]??.11),id,g:2,shade:f(),rad:0,mat:type,mass:MATERIAL[type].mass};
   if(mat==="magma")p.magmaPaint=true;
@@ -2963,6 +3058,17 @@ function updateRockHud(){
  e("rockSetup").hidden=!scene;
  e("rockRead").hidden=!w.rockHeat;
  e("rockMeter").hidden=!scene;
+ e("firstMeltRow").hidden=!scene;
+ const fig=w.figure,vol=scene&&readVolatileTrial(w);
+ e("rockShapeRow").hidden=!fig;
+ if(fig)e("rockShape").textContent=Math.round(fig.aspect*100)+"%";
+ e("volatileRead").hidden=!vol;
+ e("warmVolatileTest").disabled=!!w.volatileTrial;
+ if(vol){
+  e("boundWaterRock").textContent=vol.water+" / 48";
+  e("boundWaterPhase").textContent=vol.liquid+" / "+vol.ice;
+  e("boundAirRock").textContent=vol.nitrogen+" / 48";
+ }
  if(!w.rockHeat)return;
  const data=readRockBody(w);
  if(!data){
@@ -2972,13 +3078,15 @@ function updateRockHud(){
  const ratio=rock?Math.round(100*melt/rock):0;
  const temp=v=>v==null?'—':(100*v).toFixed(1);
  e("rockCount").textContent=melt.toLocaleString('en-US')+' / '+rock.toLocaleString('en-US');
+ e("firstMeltTime").textContent=w.firstMeltTick==null?"Not yet":(w.firstMeltTick*DT).toFixed(2)+" s";
  e("rockIron").textContent=iron.toLocaleString('en-US');
  e("coreIndex").textContent=temp(center);
  e("rimIndex").textContent=temp(surface);
  e("rockRadius").textContent=radius.toFixed(2)+' R⊕';
  e("rockBar").style.width=ratio+'%';
  const joined=n>w.v.length*.75;
- const label=hot&&cN&&hot/cN>.5?'Molten center':melt?'Partial melting':joined?'Compacting rock':'Gathering rock';
+ const shape=fig&&fig.yieldFactor>.55?"Gravity-shaped body":joined?"Rubble pile":"Gathering rock";
+ const label=shape+(hot&&cN&&hot/cN>.5?" · Molten center":melt?" · Partial melting":"");
  e('rockLabel').textContent=label;
  e("rockMeter").textContent=label+'   ·   '+ratio+'% magma   ·   '+iron+' iron';
  e("rockMeter").classList.toggle("hot",!!melt);
@@ -5088,6 +5196,7 @@ e("titleScale72").onclick=()=>startScene2("scaleSun");
 e("frontRock").onclick=()=>startScene2("accretion");
 e("frontOcean").onclick=()=>startScene2("oceanImpact");
 e("rockRings").onchange=e("rockHeatMode").onchange=()=>reset();
+e("warmVolatileTest").onclick=()=>{if(kind==="accretion"&&releaseWarmVolatiles(w)){bodyLoad(w);interp();viewDirty=true}};
 e("advanceRock").onclick=()=>{run=false;drag=null;carry=0;fastTo=fastTo>w.tick?0:w.tick+450;interp();if(innerWidth<=740)openDrawer("none");};
 e("frontJet").hidden=true;
 e("frontNova").onclick=()=>startScene2("collapseHeavy");

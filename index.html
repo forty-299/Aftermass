@@ -346,7 +346,7 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <p class="hint"><span id="toolHelp">Drag to pan or paint. Use the wheel to zoom.</span> Space runs or pauses. R resets.</p><h3 class="sectionLabel">Material library</h3><div id="palette"><div id="groups"><button data-group="matter">Matter</button><button data-group="bodies">Bodies</button><button data-group="actions">Actions</button></div><div id="tiles"></div></div>
 </div>
 <div class="drawer" id="drawerView" hidden>
-<div class="stack"><button id="fineLight" aria-pressed="true" style="grid-column:1/-1">Detailed lighting · On</button><button id="fastGraphics" aria-pressed="false">Fast graphics: Off</button><button id="sharpTerrain" aria-pressed="false" title="More detailed terrain edges and shading. Costs more rendering time.">Sharp terrain: Off</button><button id="lens80" aria-pressed="true" title="Bends background starlight; does not change gravity or add an accretion disk.">Black-hole lensing: On</button><button id="cutView80" aria-pressed="true">Material cutaway</button><p id="cutHint80" class="hint">Tap or hover in Pan mode to read the material, heat and local composition. Switch off Material cutaway for the surface.</p><button id="close80" hidden>Focus a cutaway spot</button><button id="thermal" aria-pressed="false">Temperature view</button><div id="heatKey" hidden><div class="legend"></div><div class="legendLabels"><span>0 · Cold</span><span>100 · Hot</span></div></div><button id="paths" aria-pressed="true">Orbital trails</button><button id="spaceGrid" aria-pressed="false" onclick='this.setAttribute("aria-pressed",String(this.getAttribute("aria-pressed")!=="true"))'>Grid overlay</button><button id="fitAll">Fit all bodies</button><button id="impactMap" aria-pressed="false" hidden>Impact history</button><button id="fieldMap" aria-pressed="false">Gravity contours</button><button id="particles" aria-pressed="false">Show grains</button><button id="clean">Capture view</button><button id="snap">Save PNG</button><button id="reopenOnboard">Replay tutorial</button><button id="backToTitle">Main menu</button></div>
+<div class="stack"><button id="fineLight" aria-pressed="true" style="grid-column:1/-1">Detailed lighting · On</button><button id="fastGraphics" aria-pressed="false">Fast graphics: Off</button><button id="sharpTerrain" aria-pressed="false" title="More detailed terrain edges and shading. Costs more rendering time.">Sharp terrain: Off</button><button id="lens80" aria-pressed="true" title="Bends background starlight; does not change gravity or add an accretion disk.">Black-hole lensing: On</button><button id="cutView80" aria-pressed="true">Material cutaway</button><p id="cutHint80" class="hint">Tap or hover in Pan mode to read the material, heat and local composition. Switch off Material cutaway for the surface.</p><button id="close80" hidden>Focus a cutaway spot</button><button id="thermal" aria-pressed="false">Temperature view</button><div id="heatKey" hidden><div class="legend"></div><div class="legendLabels"><span>0 · Cold</span><span>100 · Hot</span></div></div><button id="paths" aria-pressed="true">Orbital trails</button><button id="spaceGrid" aria-pressed="false" onclick='this.setAttribute("aria-pressed",String(this.getAttribute("aria-pressed")!=="true"))'>Grid overlay</button><button id="fitAll">Fit all bodies</button><button id="startingView" type="button" title="Restore the starting camera position and zoom without restarting the simulation.">Return to starting view</button><button id="impactMap" aria-pressed="false" hidden>Impact history</button><button id="fieldMap" aria-pressed="false">Gravity contours</button><button id="particles" aria-pressed="false">Show grains</button><button id="clean">Capture view</button><button id="snap">Save PNG</button><button id="reopenOnboard">Replay tutorial</button><button id="backToTitle">Main menu</button></div>
 <p class="hint" id="fieldState">Contours show equal gravitational potential from the current rock positions. The map doesn’t apply any force.</p>
 </div>
 <div id="drawerData" class="drawer" hidden><h3 class="sectionLabel">Live simulation</h3>
@@ -3129,6 +3129,7 @@ function interp(){
   e("status").textContent=hit?"First swept impact at "+hit.first.toFixed(3)+" s. Heat counts direct impacts only.":"Change the aim offset to test a graze or miss. Turn off radiation and jets to isolate contact.";
  }
 }
+let startingPose=null;
 function reset(fromSlider=false){
  compressResult63="";
  trace=null;
@@ -3143,7 +3144,7 @@ function reset(fromSlider=false){
   b.setAttribute("aria-pressed",String(kind==="capture"&&o.angle===Number(b.dataset.captureAim)&&o.speed===PRESETS.capture.speed&&o.gravity===PRESETS.capture.gravity));
  if(!fromSlider)cam={x:COLLAPSE_SCENES.has(kind)?0:kind==="oceanImpact"?-38:kind==="capture"?-24:kind==="pulsarOrbit80"?0:kind==="collapseGas"?0:kind==="strike"?-30:12,y:0,z:NOVA_SCENES.has(kind)?1.35:kind==="oceanImpact"?1.22:kind==="protoDisk"?1.18:kind==="pulsarDebris"?1.25:kind==="holeBound"?.95:kind==="holeFlyby"?1.7:kind==="capture"?1.55:kind==="pulsarOrbit80"?1.55:kind==="sandbox"?1.04:kind==="collapseGas"?1.84:kind==="strike"?1.16:kind==="asteroid"?1.29:1};if(!fromSlider&&kind==='accretion')cam={x:0,y:0,z:[1,2.27,1.38,.98][o.rings]};
  if(!fromSlider&&kind==='theia')cam={x:-5,y:19,z:1.43};if(kind==='theia'&&e("scenePick").value==='interior')o.preset="interior";
- w=create(o);if(w.scale72)fitScale72();interp();
+ w=create(o);if(w.scale72)fitScale72();if(!fromSlider||!startingPose)startingPose={...cam};interp();
 }
 function pick(k){
  if(!["accretion", "collapseHeavy", "scaleSun", "shockDemo", "oceanImpact", "holeBound", "empty", "capture"].includes(k))return;
@@ -4602,6 +4603,15 @@ e("thermal").onclick=()=>{
  setCut80(!thermal&&preferCut);e("heatKey").hidden=!thermal;e("thermal").setAttribute("aria-pressed",String(thermal));
 };
 e("paths").onclick=()=>e("paths").setAttribute("aria-pressed",String(e("paths").getAttribute("aria-pressed")!=="true"));
+e("startingView").onclick=()=>{
+ if(!startingPose)return;
+ // Cancel camera locks, not simulation time, tools or scene settings.
+ exitFocus80();following=false;followBound77=false;
+ if(w.disk)w.disk.follow=false;
+ e("lockSea").setAttribute("aria-pressed","false");
+ drag=null;hover=null;e("probe").hidden=true;
+ cam={...startingPose};interp();
+};
 e("fitAll").onclick=()=>{followBound77=false;if(w.scale72){fitScale72();return;}e("lockSea").setAttribute("aria-pressed","false");following=false;frameSystem();interp()};
 e("follow").onclick=()=>{following=!following;if(following)frameSystem();interp()};
 e("target").onchange=interp;

@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=encounter-camera) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=ocean-impact-clock) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Moon Challenge Tracker
+## Latest update: Ocean Impact Clock
+
+Open **Asteroid hits ocean → Scene** to see when the first impact occurred and how many simulated seconds have passed since it. A miss shows no recorded impact. Reset to compare a clean run; launching another impactor in the same world keeps the first timestamp. Available in Windows and the browser demo. Physics are unchanged.
+
+## Moon Challenge Tracker
 
 In the full Windows game, open **Earth–Theia challenge → Scene** to see whether a bound moon candidate qualifies, its mass relative to the largest remnant, and how far it has traveled around that remnant. A confirmation records the time and mass when the candidate completes an orbit. The challenge setup and physics are unchanged. The eight-scene browser demo does not include this challenge.
 

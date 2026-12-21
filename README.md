@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=ocean-tally) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=capture-tally) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Ocean Tally
+## Latest update: Capture Tally
+
+In **Asteroid breaks into orbit → Scene**, see how many of the original asteroid's grains the black hole swallowed and what percentage of its mass that represents. The tally excludes the nitrogen belt and any added material. Available in both editions; the full game also shows it in **Asteroid grazes black hole**.
+
+## Ocean Tally
 
 In **Asteroid hits ocean → Scene**, the live tally shows how many water grains rose beyond 80 game units from the core and how many later returned within 65 as liquid. Each grain counts once per column. Try **Direct**, **Graze**, and **Miss** with **Advance 5 simulated seconds** to compare the same point in each run. Available in the full game and browser demo.
 

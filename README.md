@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=natural-planet-formation) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=volatile-checkpoint) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Natural Planet Formation
+## Latest update: 12-second Retention Checkpoint
+
+In **Asteroid accretion → Scene**, release warm water vapor and nitrogen, then choose **Advance to 12 s after release**. The game pauses exactly 12 simulated seconds after launch so you can compare different asteroid counts at the same age. The elapsed time remains visible. This changes playback, not physics.
+
+## Natural Planet Formation
 
 In **Asteroid accretion**, small clumps stay irregular. Heavier bodies can give way under their own weight and round out from live grains, with no target shape. Change the asteroid count in **Scene** and watch the axis ratio approach 100% as the body becomes rounder.
 

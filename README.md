@@ -10,6 +10,10 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
+## Latest update: Precise Playback
+
+In **Scene**, choose **0.2**, **1**, or **5 simulated seconds**, then press **Advance**. Aftermass pauses at the target time so you can inspect the same point in different runs. Available in Windows and the browser demo. Existing scenes and physics are unchanged.
+
 ## Ocean Observatory update
 
 In both editions, open **Quick start → Asteroid hits ocean**. The scene opens paused so you can choose Direct, Graze, or Miss under **Scene** before pressing Run. The title screen now links directly to the official Discord so players can share what happened.

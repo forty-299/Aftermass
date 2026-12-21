@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=pulsar-jet-switch) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=pause-at-impact) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Pulsar Jet Switch
+## Latest update: Pause at Impact
+
+In **Asteroid hits ocean → Scene**, turn on **Pause at first impact**. Run or Advance will stop on the first simulation step that records a collision. Press Run again to continue from that frame. A miss does not trigger the pause. Reset to try another shot. Available in Windows and the browser demo; off by default.
+
+## Pulsar Jet Switch
 
 In **Pulsar meets black hole**, set **Scene → Pulsar jets → No new jet particles** to stop emission without resetting the encounter. Previously emitted particles keep flying and can still be captured. Pulsar gravity, heating and the separate wind force stay active. Choose **Strong & steady** or **Classic** to resume. Available in the Windows game and browser demo.
 

@@ -6,11 +6,17 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=pause-at-impact) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=natural-planet-formation) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Pause at Impact
+## Latest update: Natural Planet Formation
+
+In **Asteroid accretion**, small clumps stay irregular. Heavier bodies can give way under their own weight and round out from live grains, with no target shape. Change the asteroid count in **Scene** and watch the axis ratio approach 100% as the body becomes rounder.
+
+Once the rock settles, choose **Release warm water vapor + nitrogen** to compare the same 48 grains of each material. After 12 simulated seconds in the stock test, six asteroids kept 1 liquid water grain nearby and bound and no nitrogen. Eighteen kept 28 liquid grains and 1 nitrogen grain. Thirty-six kept 47 liquid grains and 25 nitrogen grains. These are game readouts of nearby particles below estimated escape speed, not permanent atmospheres or a universal size cutoff.
+
+## Pause at Impact
 
 In **Asteroid hits ocean → Scene**, turn on **Pause at first impact**. Run or Advance will stop on the first simulation step that records a collision. Press Run again to continue from that frame. A miss does not trigger the pause. Reset to try another shot. Available in Windows and the browser demo; off by default.
 
@@ -60,7 +66,7 @@ Pick **Asteroid accretion** under Quick start in the browser demo or in the **Sc
 
 ![Aftermass Magma gameplay: molten rock interior and cooler exterior after five simulated seconds](media/magma-cutaway.jpg)
 
-To compare the same setup, open **Scene → Compaction heating** and switch it off. Gravity and impact heating still run; switching the setting restarts the experiment. In the default test, 452 of 990 rock grains melted after five simulated seconds with compaction heating on, versus zero with it off. The heat scale is a game index, not degrees.
+To compare the same setup, open **Scene → Compaction heating** and switch it off. Gravity and impact heating still run; switching the setting restarts the experiment. In the earlier Magma release, 452 of 990 rock grains melted after five simulated seconds with compaction heating on, versus zero with it off. The heat scale is a game index, not degrees.
 
 ## Pulsar Orbit
 

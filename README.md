@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=ocean-impact-clock) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=pulsar-jet-switch) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Ocean Impact Clock
+## Latest update: Pulsar Jet Switch
+
+In **Pulsar meets black hole**, set **Scene → Pulsar jets → No new jet particles** to stop emission without resetting the encounter. Previously emitted particles keep flying and can still be captured. Pulsar gravity, heating and the separate wind force stay active. Choose **Strong & steady** or **Classic** to resume. Available in the Windows game and browser demo.
+
+## Ocean Impact Clock
 
 Open **Asteroid hits ocean → Scene** to see when the first impact occurred and how many simulated seconds have passed since it. A miss shows no recorded impact. Reset to compare a clean run; launching another impactor in the same world keeps the first timestamp. Available in Windows and the browser demo. Physics are unchanged.
 

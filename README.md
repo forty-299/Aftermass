@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=asteroid-motion) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=ocean-impactor-size) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Asteroid Motion
+## Latest update: Ocean Impactor Size
+
+In **Asteroid hits ocean → Scene**, choose a small, standard or large impactor. The solver builds the selected rock, iron or comet body with approximately half, standard or double its original grain count, at the same grain spacing and material properties. The first impactor's actual grain count and simulation mass are displayed. Compare direct, grazing or missed shots with the existing water tally and impact clock. Reset starts a new comparison; Standard preserves the original body. Available in Windows and the browser demo.
+
+## Asteroid Motion
 
 In **Asteroid accretion → Scene**, set **Initial sideways motion** to Still, Gentle (40 u/s) or Fast (100 u/s). This resets the scene with the same starting asteroid positions and adds tangential velocity to the asteroid centers, not artificial spin or a scripted orbit. Watch whether the bodies combine, orbit or scatter under the normal solver. The copied retention result includes the starting motion. Available in Windows and the browser demo.
 

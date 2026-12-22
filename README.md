@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=longer-retention) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=bound-tracer) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Longer Retention
+## Latest update: Bound Tracer
+
+In **Asteroid accretion → Scene**, release the warm sample and turn on **Highlight bound water and nitrogen**. Blue circles mark nearby bound water in any phase and gold diamonds mark nearby bound nitrogen. Escaping material is not outlined. The marker test is the same one used in the live count; the overlay does not change physics and is hidden in capture mode. Available in Windows and the browser demo.
+
+## Longer Retention
 
 In **Asteroid accretion → Scene**, run the usual 12-second checkpoint and then select **Continue to 24 s after release**. Compare both readouts on the same body without resetting. Either checkpoint can be copied with its own measurement time. This lets you test whether water and nitrogen remain bound beyond the first checkpoint; physics are unchanged. Available in Windows and the browser demo.
 

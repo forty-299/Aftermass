@@ -266,12 +266,14 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div class="field"><span>Water grains lofted</span><span id="oceanLofted">0</span></div>
 <div class="field"><span>Returned as liquid</span><span id="oceanReturned">0</span></div>
 <div class="field"><span>Original sea: ice / liquid / vapor / removed</span><output id="oceanPhasesNow">—</output></div>
+<div class="field"><span>Original air: gas / liquid / solid / plasma / removed</span><output id="airPhasesNow">—</output></div>
 <p class="hint" id="oceanTallyHint">Times are simulated seconds. Extra launches keep the first impact time. Reset for a fresh comparison. Counts each grain once: lofted beyond 80 units from the core, or returned within 65 as liquid. Compare shots at the same simulation time.</p>
 </div>
 <div id="planetBuilder">
 <div class="field"><label for="depth">Ocean</label><select id="depth"><option value="0">Dry rock</option><option value="8">Shallow</option><option value="15" selected>Standard</option><option value="23">Deep</option></select></div>
 <div class="field"><label for="oceanState">Ocean state</label><select id="oceanState"><option value="frozen">Frozen sea</option><option value="liquid" selected>Liquid · original</option><option value="warm">Near boiling</option></select></div>
 <div class="field"><label for="air">Atmosphere</label><select id="air"><option value="0">None</option><option value="84">Thin</option><option value="180" selected>Standard</option><option value="300">Thick</option></select></div>
+<div class="field"><label for="airHeat">Atmosphere heat</label><select id="airHeat"><option value=".12">Supercooled gas</option><option value=".435" selected>Standard</option><option value=".75">Hot gas</option></select></div>
 <div class="field"><label for="mixGas">Gas</label><select id="mixGas"><option value="nitrogen">Nitrogen</option><option value="mixed">N₂ + CO₂</option><option value="argon">Argon</option><option value="co2">CO₂</option></select></div>
 </div>
 <div class="field"><label for="projectile">Impactor</label><select id="projectile"><option value="asteroid">Rock asteroid</option><option value="iron">Iron asteroid</option><option value="comet">Icy comet</option><option value="none">None</option></select></div>
@@ -603,7 +605,7 @@ function wetWorld(options){
   const f=(i+.5)/load,r=66+Math.sqrt(load/180)*(14*f+19*f*f),a=i*2.39996323;
   const k=species==="mixed"?(i%5?"nitrogen":"co2"):species;
   const v=8+rand()*13,t=rand()*2*Math.PI;
-  body.push({x:r*Math.cos(a),y:r*Math.sin(a),vx:v*Math.cos(t),vy:v*Math.sin(t),temp:.435,mat:"gas",phase:"gas",mass:PHASE[k].mass,species:k,airGrain:true,fluid:true});
+  body.push({x:r*Math.cos(a),y:r*Math.sin(a),vx:v*Math.cos(t),vy:v*Math.sin(t),temp:Number(options.airHeat??.435),mat:"gas",phase:"gas",mass:PHASE[k].mass,species:k,airGrain:true,fluid:true});
  }
  if(load)setVelocity(body.slice(-load),0,0);
  return body;
@@ -626,7 +628,15 @@ function measureOcean(w){
   if(r2>80*80){z.high++;z.lofted.add(p)}
   else if(r2<65*65&&z.lofted.has(p)&&p.phase==="liquid")z.returned.add(p);
  }
- for(const p of z.air)if((p.x-h.x)**2+(p.y-h.y)**2>120**2)z.far++;
+ z.airGas=z.airLiquid=z.airSolid=z.airPlasma=z.removedAir=0;
+ for(const p of z.air){
+  if(w.v[p.id]!==p){z.removedAir++;continue;}
+  if(p.phase==="liquid")z.airLiquid++;
+  else if(p.phase==="solid")z.airSolid++;
+  else if(p.phase==="plasma")z.airPlasma++;
+  else z.airGas++;
+  if((p.x-h.x)**2+(p.y-h.y)**2>120**2)z.far++;
+ }
  z.peak=Math.max(z.steam,z.peak);z.peakAir=Math.max(z.peakAir,z.far);
 }
 function sampleImpact(w){
@@ -2892,7 +2902,7 @@ function seaHud(){
  const parent=place?e("buildHere"):e("oceanSetup");
  if(e("planetBuilder").parentElement!==parent)parent.prepend(e("planetBuilder"));
  e("buildHere").hidden=!place;e("oceanSetup").hidden=!lab;
- e("mixGas").disabled=!R("air");e("oceanState").disabled=!R("depth");
+ e("mixGas").disabled=!R("air");e("airHeat").disabled=!R("air");e("oceanState").disabled=!R("depth");
  e("moreShots").hidden=!lab;
  e("again").disabled=e("projectile").value==="none";
  e("oceanRead").hidden=!s||w.naturalCloud||kind==="strike"||!!w.orbits?.length;
@@ -3237,6 +3247,8 @@ function interp(){
   if(b.textContent!==returned)b.textContent=returned;
   const z=w.sea, count=e("oceanPhasesNow"), phases=z.ice+" / "+z.liquid+" / "+z.steam+" / "+z.removedWater;
   if(count.textContent!==phases)count.textContent=phases;
+  const air=e("airPhasesNow"), airPhases=[z.airGas,z.airLiquid,z.airSolid,z.airPlasma,z.removedAir].join(" / ");
+  if(air.textContent!==airPhases)air.textContent=airPhases;
  }
  e("advanceRock").textContent=fastTo>w.tick?"Stop advancing":"Advance 5 seconds";
  traceTick();traceHud();updateHud();
@@ -3403,7 +3415,7 @@ function reset(fromSlider=false){
  compressResult63="";
  trace=null;
  following=false;hover=null;run=false;carry=0;drag=null;placementNote="";track=[];lastTrail=-1;fastTo=0;
- const o={preset:kind,rings:R("rockRings"),rockSweep:R("rockSweep"),compactionHeat:e("rockHeatMode").value!=="off",jetStrength80:e("jetStrength80").value,boundGas78:e("boundGas78").value,boundLoad:R("boundLoad"),boundTemp80:e("boundTemp80").value,shockOn:kind!=="shockDemo"||e("shockOn").checked,depth:R("depth"),oceanState:e("oceanState").value,air:R("air"),mixGas:e("mixGas").value,projectile:e("projectile").value,oceanImpactorSize:R("oceanImpactorSize"),oceanImpactorHeat:e("oceanImpactorHeat").value,source:e("source").value,diskGas:e("diskGas").value,diskHeat:e("diskHeat").value,debrisSource:e("debrisSource").value,riftSource:e("riftSource").value,riftDepth:e("riftDepth").value,cloudMass:e("cloudMass").value,cloudRadius:e("cloudRadius").value,wallDepth:e("wallDepth").value,spin:R("spin"),angle:R("angle"),speed:R("speed"),gravity:R("gravity"),impactor:e("impactor").value,atmosphere:e("atmosphere").checked};
+ const o={preset:kind,rings:R("rockRings"),rockSweep:R("rockSweep"),compactionHeat:e("rockHeatMode").value!=="off",jetStrength80:e("jetStrength80").value,boundGas78:e("boundGas78").value,boundLoad:R("boundLoad"),boundTemp80:e("boundTemp80").value,shockOn:kind!=="shockDemo"||e("shockOn").checked,depth:R("depth"),oceanState:e("oceanState").value,air:R("air"),airHeat:R("airHeat"),mixGas:e("mixGas").value,projectile:e("projectile").value,oceanImpactorSize:R("oceanImpactorSize"),oceanImpactorHeat:e("oceanImpactorHeat").value,source:e("source").value,diskGas:e("diskGas").value,diskHeat:e("diskHeat").value,debrisSource:e("debrisSource").value,riftSource:e("riftSource").value,riftDepth:e("riftDepth").value,cloudMass:e("cloudMass").value,cloudRadius:e("cloudRadius").value,wallDepth:e("wallDepth").value,spin:R("spin"),angle:R("angle"),speed:R("speed"),gravity:R("gravity"),impactor:e("impactor").value,atmosphere:e("atmosphere").checked};
  const isBound77=kind==="holeBound";followBound77=isBound77;
  e("aimRoot77").hidden=isBound77||kind==="pulsarOrbit80";e("boundHint77").hidden=!isBound77;e("boundGasRow78").hidden=!isBound77;e("boundLoadRow").hidden=e("boundTempRow80").hidden=!isBound77||o.boundGas78==="off";
  e("speed").max=isBound77?140:250;
@@ -3418,7 +3430,7 @@ function reset(fromSlider=false){
 function pick(k){
  if(!["accretion", "collapseHeavy", "scaleSun", "shockDemo", "oceanImpact", "holeBound", "empty", "capture"].includes(k))return;
  const requested=k;
- if(k==="oceanImpact"){e("oceanState").value="liquid";e("oceanImpactorSize").value="1";e("oceanImpactorHeat").value="cold";}
+ if(k==="oceanImpact"){e("airHeat").value=".435";e("oceanState").value="liquid";e("oceanImpactorSize").value="1";e("oceanImpactorHeat").value="cold";}
  if(k==="accretion"){
   e("rockRings").value="2";e("rockSweep").value="0";e("rockHeatMode").value="on";preferCut=true;
   if(grains)e("particles").click();
@@ -4966,9 +4978,9 @@ e("scenePick").onchange=()=>{
  if(innerWidth<=740&&kind!=="empty"&&kind!=="forge")openDrawer("none");
  e("drawerTools").scrollTop=0;cv.focus({preventScroll:true});
 };
-for(const id of ["depth","oceanState","air","mixGas","projectile","oceanImpactorSize","oceanImpactorHeat"])e(id).onchange=()=>{
+for(const id of ["depth","oceanState","air","airHeat","mixGas","projectile","oceanImpactorSize","oceanImpactorHeat"])e(id).onchange=()=>{
  if(kind==="oceanImpact"&&document.body.dataset.drawer==="scene"){reset(true);return}
- w.config.depth=R("depth");w.config.oceanState=e("oceanState").value;w.config.air=R("air");w.config.mixGas=e("mixGas").value;interp();
+ w.config.depth=R("depth");w.config.oceanState=e("oceanState").value;w.config.air=R("air");w.config.airHeat=R("airHeat");w.config.mixGas=e("mixGas").value;interp();
 };
 for(const b of document.querySelectorAll("[data-shot]"))b.onclick=()=>{
  if(e("projectile").value==="none")e("projectile").value="asteroid";

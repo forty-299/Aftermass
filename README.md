@@ -10,7 +10,11 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Atmosphere Heat
+## Latest update: Theia Mass
+
+In the full Windows game, **Earth–Theia challenge → Scene** now offers light (70 grains, 4.8% of starting combined mass), classic (140, 9.1%) and heavy (210, 13.1%) impactors. The same Earth has 1,396 grains. Theia's size comes from the number of real grains at the original spacing, not a painted radius. At the same relative collision speed the starting bulk velocity accounts for the new mass ratio. Moon qualification applies the existing 90% impactor-remnant limit to the chosen starting mass; a mixed bound fragment still needs over 1% of the main remnant's mass and a full orbit. No moon is guaranteed or spawned. The limited browser demo remains unchanged.
+
+## Atmosphere Heat
 
 In **Asteroid hits ocean → Scene**, choose supercooled, standard or hot gas for the planet's initial atmosphere. The same air grains start with identical positions, velocities, mass and gas species; only their initial heat changes. Condensation, evaporation and escape follow the existing simulation. At five simulated seconds with the same direct impact, 6 of the 180 starting nitrogen grains were liquid in the supercooled trial versus none in the standard and hot trials. The readout separates the original air into gas, liquid, solid, plasma and removed grains, even after black-hole capture. Available in Windows and browser demo.
 
@@ -110,7 +114,7 @@ Open **Asteroid hits ocean → Scene** to see when the first impact occurred and
 
 ## Moon Challenge Tracker
 
-In the full Windows game, open **Earth–Theia challenge → Scene** to see whether a bound moon candidate qualifies, its mass relative to the largest remnant, and how far it has traveled around that remnant. A confirmation records the time and mass when the candidate completes an orbit. The challenge setup and physics are unchanged. The eight-scene browser demo does not include this challenge.
+In the full Windows game, open **Earth–Theia challenge → Scene** to see whether a bound moon candidate qualifies, its mass relative to the largest remnant, and how far it has traveled around that remnant. A confirmation records the time and mass when the candidate completes an orbit. The eight-scene browser demo does not include this challenge.
 
 ## Encounter Camera
 

@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=ocean-impactor-size) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=faster-spawning) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Ocean Impactor Size
+## Latest update: Faster Spawning
+
+Repeated asteroid and planet placement and scene resets reuse a bounded cache of initial grain coordinates instead of generating and sorting the same lattice for every object. Bodies still get fresh independent particles, bonds, temperatures and velocities. No force, shape, grain count or rendering quality changes. Available in Windows and browser demo.
+
+## Ocean Impactor Size
 
 In **Asteroid hits ocean → Scene**, choose a small, standard or large impactor. The solver builds the selected rock, iron or comet body with approximately half, standard or double its original grain count, at the same grain spacing and material properties. The first impactor's actual grain count and simulation mass are displayed. Compare direct, grazing or missed shots with the existing water tally and impact clock. Reset starts a new comparison; Standard preserves the original body. Available in Windows and the browser demo.
 

@@ -303,6 +303,8 @@ body:is(.closed,.clean) #rockMeter{display:none}
   <div class="field"><span>Water still nearby and bound</span><output id="boundWaterRock">—</output></div>
   <div class="field"><span>Of that: liquid / ice</span><output id="boundWaterPhase">—</output></div>
   <div class="field"><span>Nitrogen nearby and bound</span><output id="boundAirRock">—</output></div>
+  <label class="hint"><input id="showBoundVolatiles" type="checkbox"> Highlight bound water and nitrogen</label>
+  <p class="hint" id="boundVolatileKey" hidden>Blue circles: water in any phase. Gold diamonds: nitrogen.</p>
   <button id="copyRetention" type="button" disabled>Copy 12-second result</button>
   <div id="retentionReport" hidden>
    <label for="retentionText">Copied checkpoint result</label>
@@ -1097,14 +1099,16 @@ function releaseWarmVolatiles(w, launchPercent=100) {
  w.hydro=true;w.rubbleRetainsGravity=true;
  w.volatileTrial={sample,start:w.tick,initial:rock.length,launchPercent};return true;
 }
+function volatileNearbyBound(p,d,g){
+ const r=Math.hypot(p.x-d.x,p.y-d.y),speed2=(p.vx-d.vx)**2+(p.vy-d.vy)**2;
+ return speed2<2*495*g*d.m/Math.sqrt(r*r+480)&&r<=2.25*d.radius+20;
+}
 function readVolatileTrial(w) {
  const q=w.volatileTrial,d=w.figure;
  if(!q||!d)return null;
  const g=(w.config.gravity??100)*.01,t={water:0,nitrogen:0,liquid:0,ice:0,waterVapor:0};
  for(const p of q.sample){
-  const r=Math.hypot(p.x-d.x,p.y-d.y),speed2=(p.vx-d.vx)**2+(p.vy-d.vy)**2;
-  const bound=speed2<2*495*g*d.m/Math.sqrt(r*r+480);
-  if(!bound||r>2.25*d.radius+20)continue;
+  if(!volatileNearbyBound(p,d,g))continue;
   t[p.species]++;
   if(p.species==="water"){if(p.phase==="liquid")t.liquid++;else if(p.phase==="solid")t.ice++;else t.waterVapor++;}
  }
@@ -4224,6 +4228,23 @@ function hydrogenLight60(p){
  const rgb=spectrum57(.88+(t-.88)*.75,"hydrogen");
  return {ion,emission,rgb:rgb.map((v,i)=>mix(VAPOR_TONES.hydrogen[i],v,emission))};
 }
+function drawBoundVolatiles(){
+ const q=w.volatileTrial,d=w.figure;
+ if(!q||!d||!e("showBoundVolatiles").checked||document.body.classList.contains("clean"))return;
+ const grav=(w.config.gravity??100)*.01;
+ const r=clamp(2.6+sc()*.6,3,6);
+ g.save();g.lineWidth=1.5;
+ for(const p of q.sample){
+  if(!volatileNearbyBound(p,d,grav))continue;
+  const [x,y]=P(p.x,p.y);
+  if(x<-r||y<-r||x>W+r||y>H+r)continue;
+  g.beginPath();
+  if(p.species==="water"){g.strokeStyle="#65eaff";g.arc(x,y,r,0,Math.PI*2);}
+  else{g.strokeStyle="#ffcb64";g.moveTo(x,y-r);g.lineTo(x+r,y);g.lineTo(x,y+r);g.lineTo(x-r,y);g.closePath();}
+  g.stroke();
+ }
+ g.restore();
+}
 function drawGas(){
  const lit=light2.active()&&!grains;
  const pix=lit?Math.max(1.75,Math.ceil(W/720),Math.ceil(H/500)):fastGraphics?Math.max(8,Math.ceil(W/145),Math.ceil(H/110)):Math.max(5,Math.ceil(W/218),Math.ceil(H/170)), sw=Math.ceil(W/pix),sh=Math.ceil(H/pix);
@@ -4621,6 +4642,7 @@ function render(){
   g.beginPath();g.arc(x,y,radius,0,Math.PI*2);g.fill();
  }
  if(kind==="theia")drawMoonLab();
+ if(kind==="accretion")drawBoundVolatiles();
  if(trace?.p&&!document.body.classList.contains("clean")&&!document.body.classList.contains("closed")){
   const [x,y]=P(trace.p.x,trace.p.y);if(x>=0&&y>=0&&x<W&&y<H){
    g.save();g.strokeStyle="#b1fff1";g.lineWidth=1.6;g.beginPath();g.arc(x,y,8,0,2*Math.PI);g.stroke();g.restore();
@@ -4686,7 +4708,7 @@ function openDrawer(name){
 for(const b of document.querySelectorAll("button[data-drawer]"))b.onclick=()=>openDrawer(document.body.dataset.drawer===b.dataset.drawer?"none":b.dataset.drawer);
 e("dismissDrawer").onclick=()=>{const before=document.body.dataset.drawer;openDrawer("none");document.querySelector('button[data-drawer="'+before+'"]')?.focus();};
 function captureMode(on){
- document.body.classList.toggle("clean",on);
+ document.body.classList.toggle("clean",on);viewDirty=true;
  e("panelToggle").textContent=on?"Exit capture":"Hide UI";
  e("panelToggle").setAttribute("aria-expanded",String(!on));
 }
@@ -5246,6 +5268,11 @@ e("settleBeforeRelease").onclick=()=>{
  run=false;drag=null;carry=0;fastTo=fastTo===end?0:end;
  interp();
  if(fastTo&&innerWidth<=740)openDrawer("none");
+};
+e("showBoundVolatiles").onchange=()=>{
+ e("boundVolatileKey").hidden=!e("showBoundVolatiles").checked;
+ if(e("showBoundVolatiles").checked&&innerWidth<=740)openDrawer("none");
+ viewDirty=true;
 };
 e("copyRetention").onclick=async()=>{
  const q=w.volatileTrial;

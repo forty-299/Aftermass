@@ -292,6 +292,7 @@ body:is(.closed,.clean) #rockMeter{display:none}
  <button id="advanceRock">Advance 5 seconds</button>
  <button id="settleBeforeRelease" type="button">Settle to 10 simulated seconds</button>
  <div class="field"><span>Largest clump</span><output id="settlingGrains">—</output></div>
+ <button id="clumpCloseUp" type="button" disabled>Zoom to largest rock clump</button>
  <button id="warmVolatileTest">Release warm water vapor + nitrogen</button>
  <div id="volatileRead" hidden>
   <div class="field"><span>Rock grains at release</span><output id="releaseGrains">—</output></div>
@@ -1065,7 +1066,7 @@ function bodyLoad(w) {
   // from confining pressure limits the extra brittle-creep term.
   const extraFlow=yieldFactor*(1-clamp((potential-7450)/1770,0,1));
   for(const p of list)p.geoYield=extraFlow;
-  if(!largest||c.m>largest.m)largest={...c,radius,aspect,relief,potential,yieldFactor,flow:Math.sqrt(rmsV/c.m),n:list.length};
+  if(!largest||c.m>largest.m)largest={...c,radius,aspect,relief,extent:Math.max(...radial),potential,yieldFactor,flow:Math.sqrt(rmsV/c.m),n:list.length};
  }
  w.figure=largest;
 }
@@ -3086,6 +3087,7 @@ function updateRockHud(){
  const early=w.tick<settleEnd;
  e("settleBeforeRelease").disabled=!early||!!w.volatileTrial;
  e("settleBeforeRelease").textContent=fastTo===settleEnd&&early?"Stop settling":early?"Settle to 10 simulated seconds":"10-second setup reached";
+ e("clumpCloseUp").disabled=!scene||!fig||!(fig.radius>0);
  e("settlingGrains").textContent=fig?fig.n+" rock grains":w.tick?"—":"55 per starting asteroid";
  e("warmVolatileTest").disabled=!!w.volatileTrial;
  e("warmVolatileTest").textContent=early?"Release early into forming clump":"Release warm water vapor + nitrogen";
@@ -5260,6 +5262,16 @@ e("copyRetention").onclick=async()=>{
  }catch{
   if(w===world&&box.value===result){box.focus();box.select();}
  }
+};
+e("clumpCloseUp").onclick=()=>{
+ const target=w.figure;
+ if(kind!=="accretion"||!target||!(target.radius>0))return;
+ exitFocus80();following=false;followBound77=false;
+ drag=null;hover=null;e("probe").hidden=true;
+ openDrawer("none");cv.focus({preventScroll:true});
+ const base=Math.min(W/650,H/470);
+ cam={x:target.x,y:target.y,z:clamp(Math.min(W,H)*.29/(base*(target.extent+8)),.12,5)};
+ viewDirty=true;interp();
 };
 e("advanceVolatiles").onclick=()=>{
  if(kind!=="accretion"||!w.volatileTrial)return;

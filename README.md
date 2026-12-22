@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=volatile-temperature) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=nitrogen-belt) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Volatile Temperature
+## Latest update: Nitrogen Belt
+
+In **Asteroid breaks into orbit → Scene**, choose co-rotating or counter-rotating nitrogen, then a thin (72), standard (144) or dense (288) belt. The belt contains actual independently moving gas grains at the same orbital-speed calculation and starting temperature, not a rendered or scripted ring. Compare the number and mass of starting asteroid grains captured by the black hole, and track how much of the initial nitrogen belt is liquid or solid. Nitrogen is excluded from the asteroid tally. Standard preserves the original belt. Available in Windows and browser demo.
+
+## Volatile Temperature
 
 In **Asteroid accretion → Scene**, vary the initial release temperature of water vapor and nitrogen independently of launch speed. Select Near boiling, Standard or Very hot, then release the same 96 gas grains around a settled clump. They cool, condense, escape or remain bound using the existing physics. Standard preserves the original setup. The copied comparison result includes both starting heat indices, which are simulation units, not degrees. Available in Windows and browser demo.
 

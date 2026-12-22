@@ -10,7 +10,11 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Theia Mass
+## Latest update: Moon Trial Record
+
+In the full Windows game's **Earth–Theia challenge → Scene**, the trial record now preserves the largest qualifying moon candidate's mass relative to the main remnant, and the greatest observed net orbital sweep, with their simulation times. It remains readable if the fragment is later lost. The live candidate and confirmed-moon requirements are unchanged; a temporary fragment is not a confirmed moon. Reset starts a fresh record. The limited browser demo remains unchanged.
+
+## Theia Mass
 
 In the full Windows game, **Earth–Theia challenge → Scene** now offers light (70 grains, 4.8% of starting combined mass), classic (140, 9.1%) and heavy (210, 13.1%) impactors. The same Earth has 1,396 grains. Theia's size comes from the number of real grains at the original spacing, not a painted radius. At the same relative collision speed the starting bulk velocity accounts for the new mass ratio. Moon qualification applies the existing 90% impactor-remnant limit to the chosen starting mass; a mixed bound fragment still needs over 1% of the main remnant's mass and a full orbit. No moon is guaranteed or spawned. The limited browser demo remains unchanged.
 

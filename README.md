@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=rock-cutaway-rendering) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=cold-gas-rendering) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Rock Cutaway Rendering
+## Latest update: Cold Gas Rendering
+
+Non-emitting gas uses a smaller optical blending path, and gas buffers clear only the previously occupied area unless it is large. Stellar plasma, jets and nova ejecta keep the existing renderer. No gas behavior, temperature, velocity or particle geometry changes. Available in both Windows and the browser demo.
+
+## Rock Cutaway Rendering
 
 Detailed terrain rendering uses a shorter material blending path for pure accreting-rock cutaways. Mixed bodies continue to use the original path. The same particle geometry, lighting, shading and physics are retained. Available in Windows and the browser demo.
 

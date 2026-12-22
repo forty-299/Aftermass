@@ -137,7 +137,7 @@ body.scale72 #fieldState{display:none}
 #scaleSetup72{display:grid;gap:8px}
 #scaleSetup72 .stack{grid-template-columns:1fr 1fr}
 #scaleSetup72 button{text-align:center}
-#aimRoot77[hidden],#boundHint77[hidden],#boundGasRow78[hidden],#boundTempRow80[hidden]{display:none!important}:root{--ink:#edf1f7;--muted:#a7b3c6;--quiet:#8696ad;--line:#273345;--surface:#0d141f;--raised:#182334;--accent:#ffb56b;--accent-ink:#1b120b;--teal:#90dcd9}
+#aimRoot77[hidden],#boundHint77[hidden],#boundGasRow78[hidden],#boundTempRow80[hidden],#boundLoadRow[hidden]{display:none!important}:root{--ink:#edf1f7;--muted:#a7b3c6;--quiet:#8696ad;--line:#273345;--surface:#0d141f;--raised:#182334;--accent:#ffb56b;--accent-ink:#1b120b;--teal:#90dcd9}
 body{background:#030813;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button,select{border-radius:7px}
 button:hover,select:hover{background:#233247;border-color:#3a5570}
@@ -278,11 +278,13 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div class="shots"><button data-shot="0">Direct</button><button data-shot="64">Graze</button><button data-shot="155">Miss</button></div>
 </section>
 <label id="boundGasRow78" class="hint" hidden>Orbiting nitrogen <select id="boundGas78"><option value="off">None</option><option value="with">Same direction as asteroid</option><option value="against">Opposite direction</option></select></label>
+<label id="boundLoadRow" class="hint" hidden>Nitrogen belt amount <select id="boundLoad"><option value="72">Thin · 72 grains</option><option value="144" selected>Standard · 144 grains</option><option value="288">Dense · 288 grains</option></select></label>
 <label id="boundTempRow80" class="hint" hidden>Nitrogen starting temperature <select id="boundTemp80"><option value="standard">Standard</option><option value="warm">Warmer</option></select><br><small>Changes the starting temperature only. Nitrogen can still cool and freeze.</small></label>
 <p id="boundHint77" class="hint" hidden>An intact asteroid starts sideways at the far point of its orbit. Try the same launch with and without a belt of orbiting gas. Changing a setting restarts the scene.</p>
 <div id="captureTally" role="group" aria-label="Asteroid capture tally" aria-describedby="captureTallyHint" hidden>
 <div class="field"><span>Asteroid grains swallowed</span><span id="capturedGrains">—</span></div>
 <div class="field"><span>Asteroid mass swallowed</span><span id="capturedMass">—</span></div>
+<div class="field" id="beltCondensedRow" hidden><span>Belt nitrogen condensed</span><span id="beltCondensed">—</span></div>
 <p class="hint" id="captureTallyHint">Only the starting asteroid counts. Nitrogen and material you add are excluded. Compare at the same simulation time.</p>
 </div>
 <div id="aimRoot77"><div class="field"><label id="aimName" for="angle">Aim offset</label><output id="angleOut"></output></div><input id="angle" type="range" min="-90" max="90" step="1" value="27"></div>
@@ -1223,8 +1225,11 @@ function create(config){
   if(config.preset==="holeBound"&&["with","against"].includes(config.boundGas78)){
    const random=rng(40),h=w.v[0],direction=config.boundGas78==="with"?1:-1;
    w.startNitrogen79=new Set();
-   for(let i=0;i<144;i++){
-    const r=62+(i%6)*12+random()*2,t=2*Math.PI*Math.floor(i/6)/24+random()*.04+(i%6)*.043;
+   const amount=[72,144,288].includes(config.boundLoad)?config.boundLoad:144;
+   for(let j=0;j<(amount===288?288:144);j++){
+    const i=j%144;
+    const r=62+(i%6)*12+random()*2,t=2*Math.PI*Math.floor(i/6)/24+random()*.04+(i%6)*.043+(j>=144?Math.PI/24:0);
+    if(amount===72&&Math.floor(i/6)%2)continue;
     const v=direction*Math.sqrt(495*h.mass*r*r/((r*r+480)**1.5));
     const x=r*Math.cos(t),y=r*Math.sin(t);
     w.v.push({id:w.v.length,g:3,x,y,px:x,py:y,ox:x,oy:y,vx:-v*Math.sin(t),vy:v*Math.cos(t),
@@ -3197,6 +3202,7 @@ function interp(){
  const captureRead=(kind==="holeFlyby"||kind==="holeBound")?w.flybyRead:null;
  const tally=e("captureTally");
  if(tally.hidden===!!captureRead)tally.hidden=!captureRead;
+ e("beltCondensedRow").hidden=!captureRead||!w.startNitrogen79;
  if(captureRead){
   const grains=captureRead.n+" / "+captureRead.laps.length;
   const mass=(100*captureRead.m/captureRead.total).toFixed(1)+"%";
@@ -3339,7 +3345,9 @@ function interp(){
    const states={gas:0,liquid:0,solid:0,plasma:0};
    for(const p of w.v)if(w.startNitrogen79.has(p)&&p.phase in states)states[p.phase]++;
    const left=states.gas+states.liquid+states.solid+states.plasma;
-   nitrogen=" Starting nitrogen belt: "+states.gas+" gas · "+states.liquid+" liquid droplets · "+states.solid+" frozen"+(states.plasma?" · "+states.plasma+" plasma":"")+" · "+(w.startNitrogen79.size-left)+" removed from scene.";
+   const condensed=(states.liquid+states.solid)+" / "+w.startNitrogen79.size;
+   if(e("beltCondensed").textContent!==condensed)e("beltCondensed").textContent=condensed;
+   nitrogen=" Starting nitrogen belt ("+w.startNitrogen79.size+" grains): "+states.gas+" gas · "+states.liquid+" liquid droplets · "+states.solid+" frozen"+(states.plasma?" · "+states.plasma+" plasma":"")+" · "+(w.startNitrogen79.size-left)+" removed from scene.";
   }
   e("status").textContent="Original asteroid: "+mass(a.m)+" / "+mass(a.total)+" mass units captured ("+a.n+" grains). "+
    (w.v.includes(a.hole)?"Black hole mass: "+mass(particleMass(a.hole))+" game units. ":"Original black hole merged. ")+
@@ -3372,9 +3380,9 @@ function reset(fromSlider=false){
  compressResult63="";
  trace=null;
  following=false;hover=null;run=false;carry=0;drag=null;placementNote="";track=[];lastTrail=-1;fastTo=0;
- const o={preset:kind,rings:R("rockRings"),rockSweep:R("rockSweep"),compactionHeat:e("rockHeatMode").value!=="off",jetStrength80:e("jetStrength80").value,boundGas78:e("boundGas78").value,boundTemp80:e("boundTemp80").value,shockOn:kind!=="shockDemo"||e("shockOn").checked,depth:R("depth"),air:R("air"),mixGas:e("mixGas").value,projectile:e("projectile").value,oceanImpactorSize:R("oceanImpactorSize"),source:e("source").value,diskGas:e("diskGas").value,diskHeat:e("diskHeat").value,debrisSource:e("debrisSource").value,riftSource:e("riftSource").value,riftDepth:e("riftDepth").value,cloudMass:e("cloudMass").value,cloudRadius:e("cloudRadius").value,wallDepth:e("wallDepth").value,spin:R("spin"),angle:R("angle"),speed:R("speed"),gravity:R("gravity"),impactor:e("impactor").value,atmosphere:e("atmosphere").checked};
+ const o={preset:kind,rings:R("rockRings"),rockSweep:R("rockSweep"),compactionHeat:e("rockHeatMode").value!=="off",jetStrength80:e("jetStrength80").value,boundGas78:e("boundGas78").value,boundLoad:R("boundLoad"),boundTemp80:e("boundTemp80").value,shockOn:kind!=="shockDemo"||e("shockOn").checked,depth:R("depth"),air:R("air"),mixGas:e("mixGas").value,projectile:e("projectile").value,oceanImpactorSize:R("oceanImpactorSize"),source:e("source").value,diskGas:e("diskGas").value,diskHeat:e("diskHeat").value,debrisSource:e("debrisSource").value,riftSource:e("riftSource").value,riftDepth:e("riftDepth").value,cloudMass:e("cloudMass").value,cloudRadius:e("cloudRadius").value,wallDepth:e("wallDepth").value,spin:R("spin"),angle:R("angle"),speed:R("speed"),gravity:R("gravity"),impactor:e("impactor").value,atmosphere:e("atmosphere").checked};
  const isBound77=kind==="holeBound";followBound77=isBound77;
- e("aimRoot77").hidden=isBound77||kind==="pulsarOrbit80";e("boundHint77").hidden=!isBound77;e("boundGasRow78").hidden=!isBound77;e("boundTempRow80").hidden=!isBound77||o.boundGas78==="off";
+ e("aimRoot77").hidden=isBound77||kind==="pulsarOrbit80";e("boundHint77").hidden=!isBound77;e("boundGasRow78").hidden=!isBound77;e("boundLoadRow").hidden=e("boundTempRow80").hidden=!isBound77||o.boundGas78==="off";
  e("speed").max=isBound77?140:250;
  e("gravityOut").textContent=o.gravity+"%";e("angleOut").textContent=kind==="warm"?Math.round(o.angle*kmPerUnit).toLocaleString("en-US")+" km":o.angle+" u";e("speedOut").textContent=isBound77?o.speed+"% of reference orbit":o.speed+" u/s";
  e("jetSetup80").hidden=kind==="accretion"||kind==="theia"||kind==="scaleSun"||kind==="protoDisk";e("captureShots").hidden=kind!=="capture";if(kind==="pulsarOrbit80")e("speedName").textContent="Sideways speed";e("scaleSetup72").hidden=kind!=="scaleSun";document.body.classList.toggle("scale72",kind==="scaleSun");e("shockSetup").hidden=kind!=="shockDemo";
@@ -3400,7 +3408,7 @@ function pick(k){
   e("particles").textContent="Show grains";e("particles").setAttribute("aria-pressed","false");
   preferCut=true;if(w)setCut80(true);
  }
- const resume=run||fastTo>(w?.tick??0);if(k==="shockDemo")e("shockOn").checked=true;if(k==="holeBound"){e("boundGas78").value="off";e("boundTemp80").value="standard";}
+ const resume=run||fastTo>(w?.tick??0);if(k==="shockDemo")e("shockOn").checked=true;if(k==="holeBound"){e("boundGas78").value="off";e("boundLoad").value="144";e("boundTemp80").value="standard";}
  e("speed").max=k==="holeBound"?140:250;mode=0;cv.style.cursor="grab";for(const id of ["pan","brushTool","place","velocity","objects","spinTool"])e(id).setAttribute("aria-pressed",String(id==="pan"));e("launchMode").value="still";kind=k;e("scenePick").value=requested;e("angle").max=["strike","oceanImpact","capture"].includes(k)?180:k==="theia"?120:90;e("angle").min=["strike","oceanImpact","capture"].includes(k)?-180:k==="theia"?-120:-90;e("spin").value=0;e("gravity").value=100;for(const [a,v] of Object.entries(PRESETS[requested]))e(a).value=v;
  fieldCache=null;clock=0;ref=0;
  e("lockSea").setAttribute("aria-pressed","true");
@@ -4960,7 +4968,7 @@ e("lockSea").onclick=()=>e("lockSea").setAttribute("aria-pressed",String(e("lock
 for(const [id,mass] of [["lightRun",1200],["heavyRun",5000]])e(id).onclick=()=>{
  e("cloudMass").value=mass;reset(true);run=true;if(innerWidth<=740)openDrawer("none");interp();
 };
-for(const id of ["source","debrisSource","boundGas78","boundTemp80","diskGas","diskHeat","angle","speed","spin","gravity","impactor","atmosphere","wallDepth","cloudMass","cloudRadius","riftDepth","riftSource"])e(id).oninput=()=>{if(id==="gravity"&&w.scale72){w.config.gravity=R(id);e("gravityOut").textContent=R(id)+"%";interp();}else reset(true);};
+for(const id of ["source","debrisSource","boundGas78","boundLoad","boundTemp80","diskGas","diskHeat","angle","speed","spin","gravity","impactor","atmosphere","wallDepth","cloudMass","cloudRadius","riftDepth","riftSource"])e(id).oninput=()=>{if(id==="gravity"&&w.scale72){w.config.gravity=R(id);e("gravityOut").textContent=R(id)+"%";interp();}else reset(true);};
 e("gravity").oninput=()=>{
  if(!["empty","sandbox","collapseGas","oceanImpact","scaleSun"].includes(kind)&&!w.orbits)return reset(true);
  w.config.gravity=R("gravity");fieldCache=null;e("gravityOut").textContent=w.config.gravity+"%";interp();

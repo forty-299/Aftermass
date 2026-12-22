@@ -3446,9 +3446,10 @@ const light2=(()=>{
  // always comes from the current particle positions and the density field.
  const surfaces=make(1,1),ctx=surfaces.getContext('2d');
  let pool=null;
- function buffers(sw,sh){
+ function buffers(sw,sh,rockOnly=false){
   if(pool&&pool.sw>=sw&&pool.sh>=sh&&pool.sw*pool.sh<sw*sh*3){
-   for(const arr of pool.channels)arr.fill(0,0,pool.sw*sh);
+   if(rockOnly){for(const i of [0,1,5])pool.channels[i].fill(0,0,pool.sw*sh);}
+   else for(const arr of pool.channels)arr.fill(0,0,pool.sw*sh);
    pool.im.data.fill(0,0,pool.sw*sh*4);return pool;
   }
   const x=surfaces.width=Math.ceil(sw/32)*32,y=surfaces.height=Math.ceil(sh/32)*32;
@@ -3495,7 +3496,9 @@ const light2=(()=>{
   left=Math.floor(Math.max(left,0))-2;top=Math.floor(Math.max(top,0))-2;
   const width=Math.ceil(Math.min(right,W*ss))-left+3,height=Math.ceil(Math.min(bottom,H*ss))-top+3;
   if(width<1||height<1)return true;
-  const {sw,channels:[den,heat,u,v,types,tone,iron,ice,shell,inner,originDepth,aggregate],im}=buffers(width,height);
+  // A pure-rock cutaway only uses density, temperature and grain tone.
+  const rockOnly=cutView80&&pts.every(({p})=>p.accreting&&p.mat==="rock");
+  const {sw,channels:[den,heat,u,v,types,tone,iron,ice,shell,inner,originDepth,aggregate],im}=buffers(width,height,rockOnly);
   const raw=im.data;
   g.save();g.globalCompositeOperation='lighter';
   for(const pt of pts){
@@ -3511,6 +3514,16 @@ const light2=(()=>{
    const ironCenter=isInner||(p.layer==='Outer core'&&p.originDepth<(p.g===1?.235:.26));
    if(f.coat&&p.rad>f.r*.83&&temp<.45)dot(softBlue,x/ss,y/ss,sp*23,.052);
    if(temp>.44&&(!cutView80||p.mat!=="iron"))dot(softHot,x/ss,y/ss,sp*26,.12*sat((temp-.44)/.4));
+   if(rockOnly){
+    for(let yy=y0;yy<=y1;yy++){
+     const b=yy-cy,base=1-b*b*support;
+     for(let xx=x0,k=yy*sw+x0;xx<=x1;xx++,k++){
+      const a=xx-cx;let h=base-a*a*support;if(h<=0)continue;
+      h=h*h*h;den[k]+=h;heat[k]+=temp*h;tone[k]+=grain*h;
+     }
+    }
+    continue;
+   }
    for(let yy=y0;yy<=y1;yy++){
     const b=yy-cy,my=qy+c*b,mx=qx+s*b,base=1-b*b*support;
     for(let xx=x0,k=yy*sw+x0;xx<=x1;xx++,k++){
@@ -3538,6 +3551,11 @@ const light2=(()=>{
     const rho=den[k];if(rho<.49)continue;
     const div=1/rho,temp=heat[k]*div,dx=(den[k+1]-den[k-1]),dy=(den[k+sw]-den[k-sw]);
     const edge=sat((1.53-rho)*.95),grad=(dx*.67+dy*.74)/Math.sqrt(.006+dx*dx+dy*dy);
+    if(rockOnly){
+     const j=k*4,px=(x+left)/z-xOff/sp,py=(y+top)/z-yOff/sp;
+     aggregatePixel(raw,j,px,py,temp,tone[k]*div-.5,grad,edge);
+     raw[j+3]=255*sat((rho-.49)*4.8);continue;
+    }
     const a=u[k]*div,b=v[k]*div,tag=types[k]*div,earth=tag>.49,metal=iron[k]*div,frost=ice[k]*div;
     if(cutView80){
      const j=k*4;

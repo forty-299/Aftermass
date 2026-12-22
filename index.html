@@ -273,6 +273,8 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div class="field"><label for="mixGas">Gas</label><select id="mixGas"><option value="nitrogen">Nitrogen</option><option value="mixed">N₂ + CO₂</option><option value="argon">Argon</option><option value="co2">CO₂</option></select></div>
 </div>
 <div class="field"><label for="projectile">Impactor</label><select id="projectile"><option value="asteroid">Rock asteroid</option><option value="iron">Iron asteroid</option><option value="comet">Icy comet</option><option value="none">None</option></select></div>
+<div class="field"><label for="oceanImpactorSize">Impactor size</label><select id="oceanImpactorSize"><option value="0.5">Small · half grains</option><option value="1" selected>Standard</option><option value="2">Large · twice grains</option></select></div>
+<p id="oceanMassRead" class="hint">Starting impactor: —</p>
 <div class="shots"><button data-shot="0">Direct</button><button data-shot="64">Graze</button><button data-shot="155">Miss</button></div>
 </section>
 <label id="boundGasRow78" class="hint" hidden>Orbiting nitrogen <select id="boundGas78"><option value="off">None</option><option value="with">Same direction as asteroid</option><option value="against">Opposite direction</option></select></label>
@@ -607,9 +609,11 @@ function sampleImpact(w){
 function incoming(w,type,angle,speed){
  const z=w.sea;if(!z||type==="none")return 0;
  const h=bulk(z.core),start=w.v.length;
- if(!placeObject(w,type,h.x-180,h.y+angle))return 0;
+ const scale=[.5,1,2].includes(w.config.oceanImpactorSize)?w.config.oceanImpactorSize:1;
+ if(!placeObject(w,type,h.x-180,h.y+angle,false,scale))return 0;
  const body=w.v.slice(start);setVelocity(body,h.vx+speed,h.vy);
  for(const p of body)p.incoming=true;
+ if(!z.shots)z.initialImpactor={n:body.length,m:bulk(body).m};
  z.shots=(z.shots||0)+1;
  return body.length;
 }
@@ -2563,7 +2567,7 @@ function solarTemplate71(key){
  }
  return out;
 }
-function objectTemplate(name,manual=false){
+function objectTemplate(name,manual=false,grainScale=1){
  const o=OBJECTS[name], result=[];
  if(!o)return result;
  if(SOLAR71[name])return solarTemplate71(name);
@@ -2593,7 +2597,7 @@ function objectTemplate(name,manual=false){
   }
   return result;
  }
- const body=sampleDisk(o.n,name==="asteroid"?1.48:name==="comet"?1.64:name==="iron"?1.27:name==="rubble"?1.3:1);
+ const body=sampleDisk(Math.max(1,Math.round(o.n*grainScale)),name==="asteroid"?1.48:name==="comet"?1.64:name==="iron"?1.27:name==="rubble"?1.3:1);
  for(const [i,[u,v]] of body.entries()){
   const r=Math.hypot(u,v), f=rng(358+i*521), loose=name==="rubble";
   const x=u*(loose?1.28:1)+(loose?(f()-.5)*1.2:0),y=v*(loose?1.28:1)+(loose?(f()-.5)*1.2:0);
@@ -2619,9 +2623,9 @@ function objectTemplate(name,manual=false){
  }
  return result;
 }
-function placeObject(w,name,x,y,manual=false){
- const scaled=manual||!!SOLAR71[name],size=spawnRadius71(name,scaled);
- const src=name==="world"?wetWorld(w.config):objectTemplate(name,scaled);if(!src.length||!Number.isFinite(x+y))return 0;
+function placeObject(w,name,x,y,manual=false,grainScale=1){
+ const scaled=manual||!!SOLAR71[name],size=spawnRadius71(name,scaled)*Math.sqrt(grainScale);
+ const src=name==="world"?wetWorld(w.config):objectTemplate(name,scaled,grainScale);if(!src.length||!Number.isFinite(x+y))return 0;
  const spec=STELLAR[name];
  if(scaled)for(const group of orbitGroups(w)){
   const tag=group.tag??group.ps[0]?.solarBody;
@@ -3149,6 +3153,8 @@ function interp(){
  if(kind==="oceanImpact"&&w.sea){
   const s=w.sea,hit=s.hit,first=!s.shots?"No impactor":hit==null?"Not yet":hit.toFixed(2)+" s";
   const elapsed=hit==null?"—":Math.max(0,w.time-hit).toFixed(2)+" s";
+  const shotInfo=w.sea?.initialImpactor;
+  e("oceanMassRead").textContent=shotInfo?"First impactor: "+shotInfo.n+" grains · mass "+shotInfo.m.toFixed(1)+" sim units":"First impactor: none";
   const a=e("oceanFirstImpact"),b=e("oceanSinceImpact");
   if(a.textContent!==first)a.textContent=first;
   if(b.textContent!==elapsed)b.textContent=elapsed;
@@ -3338,7 +3344,7 @@ function reset(fromSlider=false){
  compressResult63="";
  trace=null;
  following=false;hover=null;run=false;carry=0;drag=null;placementNote="";track=[];lastTrail=-1;fastTo=0;
- const o={preset:kind,rings:R("rockRings"),rockSweep:R("rockSweep"),compactionHeat:e("rockHeatMode").value!=="off",jetStrength80:e("jetStrength80").value,boundGas78:e("boundGas78").value,boundTemp80:e("boundTemp80").value,shockOn:kind!=="shockDemo"||e("shockOn").checked,depth:R("depth"),air:R("air"),mixGas:e("mixGas").value,projectile:e("projectile").value,source:e("source").value,diskGas:e("diskGas").value,diskHeat:e("diskHeat").value,debrisSource:e("debrisSource").value,riftSource:e("riftSource").value,riftDepth:e("riftDepth").value,cloudMass:e("cloudMass").value,cloudRadius:e("cloudRadius").value,wallDepth:e("wallDepth").value,spin:R("spin"),angle:R("angle"),speed:R("speed"),gravity:R("gravity"),impactor:e("impactor").value,atmosphere:e("atmosphere").checked};
+ const o={preset:kind,rings:R("rockRings"),rockSweep:R("rockSweep"),compactionHeat:e("rockHeatMode").value!=="off",jetStrength80:e("jetStrength80").value,boundGas78:e("boundGas78").value,boundTemp80:e("boundTemp80").value,shockOn:kind!=="shockDemo"||e("shockOn").checked,depth:R("depth"),air:R("air"),mixGas:e("mixGas").value,projectile:e("projectile").value,oceanImpactorSize:R("oceanImpactorSize"),source:e("source").value,diskGas:e("diskGas").value,diskHeat:e("diskHeat").value,debrisSource:e("debrisSource").value,riftSource:e("riftSource").value,riftDepth:e("riftDepth").value,cloudMass:e("cloudMass").value,cloudRadius:e("cloudRadius").value,wallDepth:e("wallDepth").value,spin:R("spin"),angle:R("angle"),speed:R("speed"),gravity:R("gravity"),impactor:e("impactor").value,atmosphere:e("atmosphere").checked};
  const isBound77=kind==="holeBound";followBound77=isBound77;
  e("aimRoot77").hidden=isBound77||kind==="pulsarOrbit80";e("boundHint77").hidden=!isBound77;e("boundGasRow78").hidden=!isBound77;e("boundTempRow80").hidden=!isBound77||o.boundGas78==="off";
  e("speed").max=isBound77?140:250;
@@ -3353,6 +3359,7 @@ function reset(fromSlider=false){
 function pick(k){
  if(!["accretion", "collapseHeavy", "scaleSun", "shockDemo", "oceanImpact", "holeBound", "empty", "capture"].includes(k))return;
  const requested=k;
+ if(k==="oceanImpact")e("oceanImpactorSize").value="1";
  if(k==="accretion"){
   e("rockRings").value="2";e("rockSweep").value="0";e("rockHeatMode").value="on";preferCut=true;
   if(grains)e("particles").click();
@@ -4900,7 +4907,7 @@ e("scenePick").onchange=()=>{
  if(innerWidth<=740&&kind!=="empty"&&kind!=="forge")openDrawer("none");
  e("drawerTools").scrollTop=0;cv.focus({preventScroll:true});
 };
-for(const id of ["depth","air","mixGas","projectile"])e(id).onchange=()=>{
+for(const id of ["depth","air","mixGas","projectile","oceanImpactorSize"])e(id).onchange=()=>{
  if(kind==="oceanImpact"&&document.body.dataset.drawer==="scene"){reset(true);return}
  w.config.depth=R("depth");w.config.air=R("air");w.config.mixGas=e("mixGas").value;interp();
 };

@@ -299,12 +299,13 @@ body:is(.closed,.clean) #rockMeter{display:none}
   <div class="field"><span>Rock grains at release</span><output id="releaseGrains">—</output></div>
   <div class="field"><span>Time since release</span><output id="volatileAge">0.00 s</output></div>
   <button id="advanceVolatiles" type="button">Advance to 12 s after release</button>
+  <button id="advanceVolatilesLate" type="button" disabled>Continue to 24 s after release</button>
   <div class="field"><span>Water still nearby and bound</span><output id="boundWaterRock">—</output></div>
   <div class="field"><span>Of that: liquid / ice</span><output id="boundWaterPhase">—</output></div>
   <div class="field"><span>Nitrogen nearby and bound</span><output id="boundAirRock">—</output></div>
   <button id="copyRetention" type="button" disabled>Copy 12-second result</button>
   <div id="retentionReport" hidden>
-   <label for="retentionText">12-second trial result</label>
+   <label for="retentionText">Copied checkpoint result</label>
    <textarea id="retentionText" rows="5" readonly style="display:block;width:100%;box-sizing:border-box;resize:vertical;font:inherit"></textarea>
    <p class="hint" id="retentionCopyStatus" role="status"></p>
   </div>
@@ -3097,7 +3098,11 @@ function updateRockHud(){
  if(vol){
   e("releaseGrains").textContent=w.volatileTrial.initial;
   const end=w.volatileTrial.start+Math.round(12/DT);
-  e("copyRetention").disabled=w.tick!==end||run||!!fastTo;
+  const late=w.volatileTrial.start+Math.round(24/DT);
+  e("copyRetention").disabled=(w.tick!==end&&w.tick!==late)||run||!!fastTo;
+  e("copyRetention").textContent=w.tick===late?"Copy 24-second result":"Copy 12-second result";
+  e("advanceVolatilesLate").disabled=w.tick<end||w.tick>=late;
+  e("advanceVolatilesLate").textContent=w.tick>=late?(w.tick===late?"24-second checkpoint reached":"Past the 24-second checkpoint"):fastTo===late?"Stop advancing":"Continue to 24 s after release";
   const elapsed=w.tick-w.volatileTrial.start;
   e("volatileAge").textContent=(elapsed*DT).toFixed(2)+" s";
   e("advanceVolatiles").disabled=w.tick>=end;
@@ -5244,7 +5249,9 @@ e("settleBeforeRelease").onclick=()=>{
 };
 e("copyRetention").onclick=async()=>{
  const q=w.volatileTrial;
- if(kind!=="accretion"||!q||w.tick!==q.start+Math.round(12/DT)||run||fastTo)return;
+ if(kind!=="accretion"||!q||run||fastTo)return;
+ const elapsed=w.tick-q.start;
+ if(elapsed!==Math.round(12/DT)&&elapsed!==Math.round(24/DT))return;
  const stats=readVolatileTrial(w);
  if(!stats)return;
  const box=e("retentionText"),status=e("retentionCopyStatus"),world=w;
@@ -5252,7 +5259,7 @@ e("copyRetention").onclick=async()=>{
  const result=[
   "Aftermass · Asteroid accretion",
   label+" starting asteroids | "+q.initial+" rock grains in largest clump at release",
-  "Released at "+(q.start*DT).toFixed(2)+" s | measured 12.00 s later | release speed "+q.launchPercent+"%",
+  "Released at "+(q.start*DT).toFixed(2)+" s | measured "+(elapsed*DT).toFixed(2)+" s later | release speed "+q.launchPercent+"%",
   "Nearby and bound: "+stats.water+"/48 water ("+stats.liquid+" liquid, "+stats.ice+" ice, "+stats.waterVapor+" vapor); "+stats.nitrogen+"/48 nitrogen.",
   "Gravity at measurement: "+(w.config.gravity??100)+"%. Compaction heating: "+(e("rockHeatMode").value==="off"?"off":"on")+"."
  ].join("\n");
@@ -5282,6 +5289,14 @@ e("advanceVolatiles").onclick=()=>{
  if(w.tick>=end)return;
  run=false;drag=null;carry=0;fastTo=fastTo===end?0:end;
  interp();
+ if(fastTo&&innerWidth<=740)openDrawer("none");
+};
+e("advanceVolatilesLate").onclick=()=>{
+ const q=w.volatileTrial;
+ if(kind!=="accretion"||!q||w.tick<q.start+Math.round(12/DT))return;
+ const end=q.start+Math.round(24/DT);
+ if(w.tick>=end)return;
+ run=false;drag=null;carry=0;fastTo=fastTo===end?0:end;interp();
  if(fastTo&&innerWidth<=740)openDrawer("none");
 };
 e("advanceRock").onclick=()=>{run=false;drag=null;carry=0;fastTo=fastTo>w.tick?0:w.tick+450;interp();if(innerWidth<=740)openDrawer("none");};

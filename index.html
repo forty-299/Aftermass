@@ -297,7 +297,9 @@ body:is(.closed,.clean) #rockMeter{display:none}
  <div class="field"><span>Largest clump</span><output id="settlingGrains">—</output></div>
  <button id="clumpCloseUp" type="button" disabled>Zoom to largest rock clump</button>
  <div class="field"><label for="volatileLaunchSpeed">Vapor &amp; nitrogen release speed</label><select id="volatileLaunchSpeed"><option value="50">50% · Gentle</option><option value="100" selected>100% · Standard</option><option value="200">200% · Fast</option></select></div>
- <button id="warmVolatileTest">Release warm water vapor + nitrogen</button>
+ <div class="field"><label for="volatileTemperature">Vapor release temperature</label><select id="volatileTemperature"><option value="cool">Near boiling (cooler)</option><option value="standard" selected>Standard</option><option value="hot">Very hot</option></select></div>
+ <p class="hint">Only the initial heat indices change. All 96 grains start as gas with the same positions and launch speeds.</p>
+ <button id="warmVolatileTest">Release water vapor + nitrogen</button>
  <div id="volatileRead" hidden>
   <div class="field"><span>Rock grains at release</span><output id="releaseGrains">—</output></div>
   <div class="field"><span>Time since release</span><output id="volatileAge">0.00 s</output></div>
@@ -1102,14 +1104,16 @@ function bodyLoad(w) {
 // Matched warm volatile release: no atmosphere or ocean is attached to the
 // body. Particles have the same temperature/speed distribution in every run
 // and are evolved by the ordinary gravity, pressure, and phase solver.
-function releaseWarmVolatiles(w, launchPercent=100) {
+function releaseWarmVolatiles(w, launchPercent=100, temperature="standard") {
  if(w.volatileTrial)return false;
  const rock=mainRemnant(w.v.filter(p=>p.accreting&&p.mat==="rock"));
  if(!rock.length)return false;
  launchPercent=[50,100,200].includes(launchPercent)?launchPercent:100;
  const c=bulk(rock),bounds=rock.reduce((r,p)=>Math.max(r,Math.hypot(p.x-c.x,p.y-c.y)),0);
+ temperature=["cool","standard","hot"].includes(temperature)?temperature:"standard";
+ const temps={cool:[.705,.24],standard:[.745,.30],hot:[.95,.65]}[temperature];
  const f=rng(83051),sample=[],r0=bounds+13;
- for(const [species,n,t,v] of [["water",48,.745,93],["nitrogen",48,.30,54]]){
+ for(const [species,n,t,v] of [["water",48,temps[0],93],["nitrogen",48,temps[1],54]]){
   for(let i=0;i<n;i++){
    const a=(i+f()*.34)*Math.PI*2/n+(species==="water"?0:.07);
    const r=r0+(species==="water"?0:15)+5*f(),dx=Math.cos(a),dy=Math.sin(a);
@@ -1121,7 +1125,7 @@ function releaseWarmVolatiles(w, launchPercent=100) {
   }
  }
  w.hydro=true;w.rubbleRetainsGravity=true;
- w.volatileTrial={sample,start:w.tick,initial:rock.length,launchPercent};return true;
+ w.volatileTrial={sample,start:w.tick,initial:rock.length,launchPercent,temperature,temps};return true;
 }
 function volatileNearbyBound(p,d,g){
  const r=Math.hypot(p.x-d.x,p.y-d.y),speed2=(p.vx-d.vx)**2+(p.vy-d.vy)**2;
@@ -3129,8 +3133,8 @@ function updateRockHud(){
  e("clumpCloseUp").disabled=!scene||!fig||!(fig.radius>0);
  e("settlingGrains").textContent=fig?fig.n+" rock grains":w.tick?"—":"55 per starting asteroid";
  e("warmVolatileTest").disabled=!!w.volatileTrial;
- e("volatileLaunchSpeed").disabled=!!w.volatileTrial;
- e("warmVolatileTest").textContent=early?"Release early into forming clump":"Release warm water vapor + nitrogen";
+ e("volatileLaunchSpeed").disabled=e("volatileTemperature").disabled=!!w.volatileTrial;
+ e("warmVolatileTest").textContent=early?"Release early into forming clump":"Release water vapor + nitrogen";
  if(vol){
   e("releaseGrains").textContent=w.volatileTrial.initial;
   const end=w.volatileTrial.start+Math.round(12/DT);
@@ -5339,7 +5343,7 @@ e("titleScale72").onclick=()=>startScene2("scaleSun");
 e("frontRock").onclick=()=>startScene2("accretion");
 e("frontOcean").onclick=()=>startScene2("oceanImpact");
 e("rockRings").onchange=e("rockSweep").onchange=e("rockHeatMode").onchange=()=>reset();
-e("warmVolatileTest").onclick=()=>{if(kind==="accretion"&&releaseWarmVolatiles(w,R("volatileLaunchSpeed"))){bodyLoad(w);interp();viewDirty=true}};
+e("warmVolatileTest").onclick=()=>{if(kind==="accretion"&&releaseWarmVolatiles(w,R("volatileLaunchSpeed"),e("volatileTemperature").value)){bodyLoad(w);interp();viewDirty=true}};
 e("settleBeforeRelease").onclick=()=>{
  if(kind!=="accretion"||w.volatileTrial)return;
  const end=Math.round(10/DT);
@@ -5366,6 +5370,7 @@ e("copyRetention").onclick=async()=>{
   "Aftermass · Asteroid accretion",
   label+" starting asteroids | initial sideways motion "+(w.config.rockSweep??0)+" u/s | "+q.initial+" rock grains in largest clump at release",
   "Released at "+(q.start*DT).toFixed(2)+" s | measured "+(elapsed*DT).toFixed(2)+" s later | release speed "+q.launchPercent+"%",
+  "Release heat: "+(q.temperature??"standard")+" | water "+(100*(q.temps?.[0]??.745)).toFixed(1)+" / nitrogen "+(100*(q.temps?.[1]??.30)).toFixed(1)+" (simulated heat indices)",
   "Nearby and bound: "+stats.water+"/48 water ("+stats.liquid+" liquid, "+stats.ice+" ice, "+stats.waterVapor+" vapor); "+stats.nitrogen+"/48 nitrogen.",
   "Gravity at measurement: "+(w.config.gravity??100)+"%. Compaction heating: "+(e("rockHeatMode").value==="off"?"off":"on")+"."
  ].join("\n");

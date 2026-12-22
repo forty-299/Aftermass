@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=share-trial-results) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=clump-close-up) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Share Trial Results
+## Latest update: Clump Close-Up
+
+In **Asteroid accretion → Scene**, select **Zoom to largest rock clump** once a clump has formed. The camera frames the live rock body instead of zooming to the scattered debris. It works while running or paused and does not change simulation time or physics. Use **View → Return to starting view** to zoom back out. Available in Windows and the browser demo.
+
+## Share Trial Results
 
 In **Asteroid accretion → Scene**, release the warm sample and advance to the 12-second checkpoint. **Copy 12-second result** gives you a plain-text summary of your setup and the water and nitrogen that stayed nearby and bound. If clipboard access is blocked, the text remains selectable. Nothing posts automatically. Available in Windows and the demo.
 

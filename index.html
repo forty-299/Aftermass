@@ -300,6 +300,12 @@ body:is(.closed,.clean) #rockMeter{display:none}
   <div class="field"><span>Water still nearby and bound</span><output id="boundWaterRock">—</output></div>
   <div class="field"><span>Of that: liquid / ice</span><output id="boundWaterPhase">—</output></div>
   <div class="field"><span>Nitrogen nearby and bound</span><output id="boundAirRock">—</output></div>
+  <button id="copyRetention" type="button" disabled>Copy 12-second result</button>
+  <div id="retentionReport" hidden>
+   <label for="retentionText">12-second trial result</label>
+   <textarea id="retentionText" rows="5" readonly style="display:block;width:100%;box-sizing:border-box;resize:vertical;font:inherit"></textarea>
+   <p class="hint" id="retentionCopyStatus" role="status"></p>
+  </div>
  </div>
  <p class="hint">For a matched comparison choose an asteroid count, settle to 10 seconds, then release. Early release is still available for testing a forming clump. Both release the same 48 water and 48 nitrogen grains. Nothing is attached or removed. Bound means near the remnant and slower than estimated escape speed. Reset for another trial.</p>
 </div>
@@ -3058,6 +3064,7 @@ function readRockBody(world){
  }
  return {n,rock,melt,iron,radius:Math.sqrt(re2)/BIG_INITIAL_RADIUS,center:cN?center/cN:null,surface:sN?surface/sN:null,hot,cN};
 }
+let retentionReportWorld=null;
 function updateRockHud(){
  const scene=kind==="accretion";
  e("rockSetup").hidden=!scene;
@@ -3068,6 +3075,13 @@ function updateRockHud(){
  e("rockShapeRow").hidden=!fig;
  if(fig)e("rockShape").textContent=Math.round(fig.aspect*100)+"%";
  e("volatileRead").hidden=!vol;
+ if(retentionReportWorld!==w){
+  retentionReportWorld=null;
+  e("retentionReport").hidden=true;
+  e("retentionText").value="";
+  e("retentionCopyStatus").textContent="";
+ }
+ e("copyRetention").disabled=true;
  const settleEnd=Math.round(10/DT);
  const early=w.tick<settleEnd;
  e("settleBeforeRelease").disabled=!early||!!w.volatileTrial;
@@ -3078,6 +3092,7 @@ function updateRockHud(){
  if(vol){
   e("releaseGrains").textContent=w.volatileTrial.initial;
   const end=w.volatileTrial.start+Math.round(12/DT);
+  e("copyRetention").disabled=w.tick!==end||run||!!fastTo;
   const elapsed=w.tick-w.volatileTrial.start;
   e("volatileAge").textContent=(elapsed*DT).toFixed(2)+" s";
   e("advanceVolatiles").disabled=w.tick>=end;
@@ -5221,6 +5236,30 @@ e("settleBeforeRelease").onclick=()=>{
  run=false;drag=null;carry=0;fastTo=fastTo===end?0:end;
  interp();
  if(fastTo&&innerWidth<=740)openDrawer("none");
+};
+e("copyRetention").onclick=async()=>{
+ const q=w.volatileTrial;
+ if(kind!=="accretion"||!q||w.tick!==q.start+Math.round(12/DT)||run||fastTo)return;
+ const stats=readVolatileTrial(w);
+ if(!stats)return;
+ const box=e("retentionText"),status=e("retentionCopyStatus"),world=w;
+ const label={1:6,2:18,3:36}[e("rockRings").value];
+ const result=[
+  "Aftermass · Asteroid accretion",
+  label+" starting asteroids | "+q.initial+" rock grains in largest clump at release",
+  "Released at "+(q.start*DT).toFixed(2)+" s | measured 12.00 s later",
+  "Nearby and bound: "+stats.water+"/48 water ("+stats.liquid+" liquid, "+stats.ice+" ice, "+stats.waterVapor+" vapor); "+stats.nitrogen+"/48 nitrogen.",
+  "Gravity at measurement: "+(w.config.gravity??100)+"%. Compaction heating: "+(e("rockHeatMode").value==="off"?"off":"on")+"."
+ ].join("\n");
+ retentionReportWorld=w;
+ e("retentionReport").hidden=false;
+ box.value=result;status.textContent="Select the result to copy it manually.";
+ try{
+  await navigator.clipboard.writeText(result);
+  if(w===world&&box.value===result)status.textContent="Copied.";
+ }catch{
+  if(w===world&&box.value===result){box.focus();box.select();}
+ }
 };
 e("advanceVolatiles").onclick=()=>{
  if(kind!=="accretion"||!w.volatileTrial)return;

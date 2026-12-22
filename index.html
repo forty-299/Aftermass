@@ -3734,6 +3734,22 @@ const light2=(()=>{
   if(up>down||left>right)return;
   const id=(p.id||0)*37,off=id*3.6+(p.novaAge||0)*72;
   const grain=outflow||jet;
+  // Non-emitting cold gas has five nonzero optical fields.
+  // Leave the original textured/ionized outflow path intact.
+  if(!grain&&ci===0&&cs===0&&blue===0){
+   const temp=p.temp;
+   for(let j=up;j<=down;j++){
+    const sy=j+.5-centerY,by=sy*ay,bx=sy*ax;
+    for(let i=left,k=(j*sw+left)*8;i<=right;i++,k+=8){
+     const sx=i+.5-centerX,along=(sx*ax+by)*il,across=(bx-sx*ay)*ir;
+     const d=across*across+along*along;
+     if(d>=1)continue;
+     const q=(1-d)*(1-d)*amp;
+     v[k]+=q;v[k+1]+=q*cr;v[k+2]+=q*cg;v[k+3]+=q*cb;v[k+5]+=q*temp;
+    }
+   }
+   return;
+  }
   for(let j=up;j<=down;j++){
    const sy=j+.5-centerY;
    for(let i=left,k=(j*sw+left)*8;i<=right;i++,k+=8){
@@ -4270,7 +4286,16 @@ function drawGas(){
   mist.width=sw;mist.height=sh;
   gasField={sw,sh,v:new Float32Array(sw*sh*8),im:mg.createImageData(sw,sh)};
  }
- const {v,im}=gasField;v.fill(0);
+ const {v,im}=gasField;
+ // Only the previous frame's covered rectangle can contain data.
+ // Use a contiguous clear for large fields and short row clears otherwise.
+ const oldRect=gasField.dirty;
+ if(oldRect){
+  const [l,t,r,b]=oldRect;
+  if((r-l+1)*(b-t+1)>sw*sh*.55)v.fill(0);
+  else for(let y=t;y<=b;y++)v.fill(0,(y*sw+l)*8,(y*sw+r+1)*8);
+ }
+ gasField.dirty=null;
  let x0=sw,y0=sh,x1=-1,y1=-1;
  const kScale=sc();
  for(const p of w.jets?.length?w.v.concat(w.jets):w.v){
@@ -4310,6 +4335,7 @@ function drawGas(){
  const d=im.data;
  // Include a transparent margin so texture filtering does not extend a cut edge.
  if(x0<=x1&&y0<=y1){
+ gasField.dirty=[x0,y0,x1,y1];
  x0=Math.max(0,x0-1);y0=Math.max(0,y0-1);x1=Math.min(sw-1,x1+1);y1=Math.min(sh-1,y1+1);
  for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
   const j=(y*sw+x)*4,i=(y*sw+x)*8,density=v[i];if(!density){d[j+3]=0;continue;}

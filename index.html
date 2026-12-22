@@ -274,7 +274,9 @@ body:is(.closed,.clean) #rockMeter{display:none}
 </div>
 <div class="field"><label for="projectile">Impactor</label><select id="projectile"><option value="asteroid">Rock asteroid</option><option value="iron">Iron asteroid</option><option value="comet">Icy comet</option><option value="none">None</option></select></div>
 <div class="field"><label for="oceanImpactorSize">Impactor size</label><select id="oceanImpactorSize"><option value="0.5">Small · half grains</option><option value="1" selected>Standard</option><option value="2">Large · twice grains</option></select></div>
+<div class="field" id="oceanHeatRow"><label for="oceanImpactorHeat">Impactor heat</label><select id="oceanImpactorHeat"><option value="cold" selected>Cold · original</option><option value="warm">Warm solid</option><option value="molten">Molten</option></select></div>
 <p id="oceanMassRead" class="hint">Starting impactor: —</p>
+<p class="hint" id="oceanHeatRead">Heat changes the starting grain temperature only. Icy comets retain their original ice.</p>
 <div class="shots"><button data-shot="0">Direct</button><button data-shot="64">Graze</button><button data-shot="155">Miss</button></div>
 </section>
 <label id="boundGasRow78" class="hint" hidden>Orbiting nitrogen <select id="boundGas78"><option value="off">None</option><option value="with">Same direction as asteroid</option><option value="against">Opposite direction</option></select></label>
@@ -634,8 +636,14 @@ function incoming(w,type,angle,speed){
  const scale=[.5,1,2].includes(w.config.oceanImpactorSize)?w.config.oceanImpactorSize:1;
  if(!placeObject(w,type,h.x-180,h.y+angle,false,scale))return 0;
  const body=w.v.slice(start);setVelocity(body,h.vx+speed,h.vy);
- for(const p of body)p.incoming=true;
+ const heat=type==="asteroid"||type==="iron"?w.config.oceanImpactorHeat:"cold";
+ for(const p of body){
+  p.incoming=true;
+  if(heat==="warm")p.temp=MATERIAL[p.mat].melt*.75;
+  else if(heat==="molten")p.temp=Math.min(.98,MATERIAL[p.mat].melt+.14);
+ }
  if(!z.shots)z.initialImpactor={n:body.length,m:bulk(body).m};
+ if(!z.shots)z.initialHeat=body.reduce((n,p)=>n+p.temp,0)/body.length;
  z.shots=(z.shots||0)+1;
  return body.length;
 }
@@ -3193,6 +3201,9 @@ function interp(){
   const s=w.sea,hit=s.hit,first=!s.shots?"No impactor":hit==null?"Not yet":hit.toFixed(2)+" s";
   const elapsed=hit==null?"—":Math.max(0,w.time-hit).toFixed(2)+" s";
   const shotInfo=w.sea?.initialImpactor;
+  const editable=["asteroid","iron"].includes(e("projectile").value);
+  e("oceanHeatRow").hidden=!editable;
+  e("oceanHeatRead").textContent=shotInfo?"First impactor heat: "+s.initialHeat.toFixed(3)+" (simulation units, not degrees). Only rock and iron use the heat setting.":"No impactor. Choose rock or iron for a heat trial.";
   e("oceanMassRead").textContent=shotInfo?"First impactor: "+shotInfo.n+" grains · mass "+shotInfo.m.toFixed(1)+" sim units":"First impactor: none";
   const a=e("oceanFirstImpact"),b=e("oceanSinceImpact");
   if(a.textContent!==first)a.textContent=first;
@@ -3386,7 +3397,7 @@ function reset(fromSlider=false){
  compressResult63="";
  trace=null;
  following=false;hover=null;run=false;carry=0;drag=null;placementNote="";track=[];lastTrail=-1;fastTo=0;
- const o={preset:kind,rings:R("rockRings"),rockSweep:R("rockSweep"),compactionHeat:e("rockHeatMode").value!=="off",jetStrength80:e("jetStrength80").value,boundGas78:e("boundGas78").value,boundLoad:R("boundLoad"),boundTemp80:e("boundTemp80").value,shockOn:kind!=="shockDemo"||e("shockOn").checked,depth:R("depth"),air:R("air"),mixGas:e("mixGas").value,projectile:e("projectile").value,oceanImpactorSize:R("oceanImpactorSize"),source:e("source").value,diskGas:e("diskGas").value,diskHeat:e("diskHeat").value,debrisSource:e("debrisSource").value,riftSource:e("riftSource").value,riftDepth:e("riftDepth").value,cloudMass:e("cloudMass").value,cloudRadius:e("cloudRadius").value,wallDepth:e("wallDepth").value,spin:R("spin"),angle:R("angle"),speed:R("speed"),gravity:R("gravity"),impactor:e("impactor").value,atmosphere:e("atmosphere").checked};
+ const o={preset:kind,rings:R("rockRings"),rockSweep:R("rockSweep"),compactionHeat:e("rockHeatMode").value!=="off",jetStrength80:e("jetStrength80").value,boundGas78:e("boundGas78").value,boundLoad:R("boundLoad"),boundTemp80:e("boundTemp80").value,shockOn:kind!=="shockDemo"||e("shockOn").checked,depth:R("depth"),air:R("air"),mixGas:e("mixGas").value,projectile:e("projectile").value,oceanImpactorSize:R("oceanImpactorSize"),oceanImpactorHeat:e("oceanImpactorHeat").value,source:e("source").value,diskGas:e("diskGas").value,diskHeat:e("diskHeat").value,debrisSource:e("debrisSource").value,riftSource:e("riftSource").value,riftDepth:e("riftDepth").value,cloudMass:e("cloudMass").value,cloudRadius:e("cloudRadius").value,wallDepth:e("wallDepth").value,spin:R("spin"),angle:R("angle"),speed:R("speed"),gravity:R("gravity"),impactor:e("impactor").value,atmosphere:e("atmosphere").checked};
  const isBound77=kind==="holeBound";followBound77=isBound77;
  e("aimRoot77").hidden=isBound77||kind==="pulsarOrbit80";e("boundHint77").hidden=!isBound77;e("boundGasRow78").hidden=!isBound77;e("boundLoadRow").hidden=e("boundTempRow80").hidden=!isBound77||o.boundGas78==="off";
  e("speed").max=isBound77?140:250;
@@ -3401,7 +3412,7 @@ function reset(fromSlider=false){
 function pick(k){
  if(!["accretion", "collapseHeavy", "scaleSun", "shockDemo", "oceanImpact", "holeBound", "empty", "capture"].includes(k))return;
  const requested=k;
- if(k==="oceanImpact")e("oceanImpactorSize").value="1";
+ if(k==="oceanImpact"){e("oceanImpactorSize").value="1";e("oceanImpactorHeat").value="cold";}
  if(k==="accretion"){
   e("rockRings").value="2";e("rockSweep").value="0";e("rockHeatMode").value="on";preferCut=true;
   if(grains)e("particles").click();
@@ -4949,7 +4960,7 @@ e("scenePick").onchange=()=>{
  if(innerWidth<=740&&kind!=="empty"&&kind!=="forge")openDrawer("none");
  e("drawerTools").scrollTop=0;cv.focus({preventScroll:true});
 };
-for(const id of ["depth","air","mixGas","projectile","oceanImpactorSize"])e(id).onchange=()=>{
+for(const id of ["depth","air","mixGas","projectile","oceanImpactorSize","oceanImpactorHeat"])e(id).onchange=()=>{
  if(kind==="oceanImpact"&&document.body.dataset.drawer==="scene"){reset(true);return}
  w.config.depth=R("depth");w.config.air=R("air");w.config.mixGas=e("mixGas").value;interp();
 };

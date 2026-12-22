@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=retained-matter) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=impactor-heat) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Retained Matter
+## Latest update: Impactor Heat
+
+In **Asteroid hits ocean → Scene**, choose a cold, warm solid or molten rock or iron impactor. The starting heat changes actual particle temperatures; mass, position and launch speed are unchanged. The existing solver determines whether the impactor holds together, cools, melts or heats the ocean. The original cold setup is still the default; comets stay icy. The first impactor's starting heat is shown in simulation units. In matched direct hits at five simulated seconds, the cold, warm and molten rock cases left 3, 14 and 23 original ocean water grains as vapor, respectively. Available in Windows and browser demo.
+
+## Retained Matter
 
 The asteroid accretion experiment now counts only released water and nitrogen that still exist in the simulation. A black hole swallowing those grains cannot leave them falsely marked as bound. The live readout and copied checkpoint separately report original released particles removed from the scene; if the rock clump disappears, the bound count becomes zero rather than hiding the result. No material is created or deleted by the readout. Available in Windows and browser demo.
 

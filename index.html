@@ -293,6 +293,7 @@ body:is(.closed,.clean) #rockMeter{display:none}
  <button id="settleBeforeRelease" type="button">Settle to 10 simulated seconds</button>
  <div class="field"><span>Largest clump</span><output id="settlingGrains">—</output></div>
  <button id="clumpCloseUp" type="button" disabled>Zoom to largest rock clump</button>
+ <div class="field"><label for="volatileLaunchSpeed">Vapor &amp; nitrogen release speed</label><select id="volatileLaunchSpeed"><option value="50">50% · Gentle</option><option value="100" selected>100% · Standard</option><option value="200">200% · Fast</option></select></div>
  <button id="warmVolatileTest">Release warm water vapor + nitrogen</button>
  <div id="volatileRead" hidden>
   <div class="field"><span>Rock grains at release</span><output id="releaseGrains">—</output></div>
@@ -1074,17 +1075,18 @@ function bodyLoad(w) {
 // Matched warm volatile release: no atmosphere or ocean is attached to the
 // body. Particles have the same temperature/speed distribution in every run
 // and are evolved by the ordinary gravity, pressure, and phase solver.
-function releaseWarmVolatiles(w) {
+function releaseWarmVolatiles(w, launchPercent=100) {
  if(w.volatileTrial)return false;
  const rock=mainRemnant(w.v.filter(p=>p.accreting&&p.mat==="rock"));
  if(!rock.length)return false;
+ launchPercent=[50,100,200].includes(launchPercent)?launchPercent:100;
  const c=bulk(rock),bounds=rock.reduce((r,p)=>Math.max(r,Math.hypot(p.x-c.x,p.y-c.y)),0);
  const f=rng(83051),sample=[],r0=bounds+13;
  for(const [species,n,t,v] of [["water",48,.745,93],["nitrogen",48,.30,54]]){
   for(let i=0;i<n;i++){
    const a=(i+f()*.34)*Math.PI*2/n+(species==="water"?0:.07);
    const r=r0+(species==="water"?0:15)+5*f(),dx=Math.cos(a),dy=Math.sin(a);
-   const speed=v*(.68+.64*f()),tilt=(f()-.5)*.31,ux=Math.cos(a+tilt),uy=Math.sin(a+tilt);
+   const speed=v*(.68+.64*f())*(launchPercent/100),tilt=(f()-.5)*.31,ux=Math.cos(a+tilt),uy=Math.sin(a+tilt);
    const x=c.x+r*dx,y=c.y+r*dy;
    sample.push({id:w.v.length,g:2,x,y,px:x,py:y,ox:x,oy:y,vx:c.vx+speed*ux,vy:c.vy+speed*uy,
     mat:"gas",phase:"gas",species,mass:PHASE[species].mass,temp:t,fluid:true,shade:f(),rad:0});
@@ -1092,7 +1094,7 @@ function releaseWarmVolatiles(w) {
   }
  }
  w.hydro=true;w.rubbleRetainsGravity=true;
- w.volatileTrial={sample,start:w.tick,initial:rock.length};return true;
+ w.volatileTrial={sample,start:w.tick,initial:rock.length,launchPercent};return true;
 }
 function readVolatileTrial(w) {
  const q=w.volatileTrial,d=w.figure;
@@ -3090,6 +3092,7 @@ function updateRockHud(){
  e("clumpCloseUp").disabled=!scene||!fig||!(fig.radius>0);
  e("settlingGrains").textContent=fig?fig.n+" rock grains":w.tick?"—":"55 per starting asteroid";
  e("warmVolatileTest").disabled=!!w.volatileTrial;
+ e("volatileLaunchSpeed").disabled=!!w.volatileTrial;
  e("warmVolatileTest").textContent=early?"Release early into forming clump":"Release warm water vapor + nitrogen";
  if(vol){
   e("releaseGrains").textContent=w.volatileTrial.initial;
@@ -5230,7 +5233,7 @@ e("titleScale72").onclick=()=>startScene2("scaleSun");
 e("frontRock").onclick=()=>startScene2("accretion");
 e("frontOcean").onclick=()=>startScene2("oceanImpact");
 e("rockRings").onchange=e("rockHeatMode").onchange=()=>reset();
-e("warmVolatileTest").onclick=()=>{if(kind==="accretion"&&releaseWarmVolatiles(w)){bodyLoad(w);interp();viewDirty=true}};
+e("warmVolatileTest").onclick=()=>{if(kind==="accretion"&&releaseWarmVolatiles(w,R("volatileLaunchSpeed"))){bodyLoad(w);interp();viewDirty=true}};
 e("settleBeforeRelease").onclick=()=>{
  if(kind!=="accretion"||w.volatileTrial)return;
  const end=Math.round(10/DT);
@@ -5249,7 +5252,7 @@ e("copyRetention").onclick=async()=>{
  const result=[
   "Aftermass · Asteroid accretion",
   label+" starting asteroids | "+q.initial+" rock grains in largest clump at release",
-  "Released at "+(q.start*DT).toFixed(2)+" s | measured 12.00 s later",
+  "Released at "+(q.start*DT).toFixed(2)+" s | measured 12.00 s later | release speed "+q.launchPercent+"%",
   "Nearby and bound: "+stats.water+"/48 water ("+stats.liquid+" liquid, "+stats.ice+" ice, "+stats.waterVapor+" vapor); "+stats.nitrogen+"/48 nitrogen.",
   "Gravity at measurement: "+(w.config.gravity??100)+"%. Compaction heating: "+(e("rockHeatMode").value==="off"?"off":"on")+"."
  ].join("\n");

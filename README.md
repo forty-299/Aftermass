@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=gravity-cells) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=volatile-temperature) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Gravity Cells
+## Latest update: Volatile Temperature
+
+In **Asteroid accretion → Scene**, vary the initial release temperature of water vapor and nitrogen independently of launch speed. Select Near boiling, Standard or Very hot, then release the same 96 gas grains around a settled clump. They cool, condense, escape or remain bound using the existing physics. Standard preserves the original setup. The copied comparison result includes both starting heat indices, which are simulation units, not degrees. Available in Windows and browser demo.
+
+## Gravity Cells
 
 The shared-world gravity pass keeps cell coordinates and mass coefficients in contiguous double-precision scratch storage. It keeps the same forces, smoothing, caps and calculation order, without reducing particle counts. The separate grouped-body solver is unchanged. Available in Windows and browser demo.
 

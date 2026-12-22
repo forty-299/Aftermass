@@ -310,6 +310,8 @@ body:is(.closed,.clean) #rockMeter{display:none}
   <div class="field"><span>Water still nearby and bound</span><output id="boundWaterRock">—</output></div>
   <div class="field"><span>Of that: liquid / ice</span><output id="boundWaterPhase">—</output></div>
   <div class="field"><span>Nitrogen nearby and bound</span><output id="boundAirRock">—</output></div>
+  <div class="field"><span>Released water / nitrogen removed</span><output id="removedVolatiles">—</output></div>
+  <p class="hint">Swallowed or removed grains are excluded from the bound count.</p>
   <label class="hint"><input id="showBoundVolatiles" type="checkbox"> Highlight bound water and nitrogen</label>
   <p class="hint" id="boundVolatileKey" hidden>Blue circles: water in any phase. Gold diamonds: nitrogen.</p>
   <button id="copyRetention" type="button" disabled>Copy 12-second result</button>
@@ -1135,10 +1137,13 @@ function volatileNearbyBound(p,d,g){
 }
 function readVolatileTrial(w) {
  const q=w.volatileTrial,d=w.figure;
- if(!q||!d)return null;
- const g=(w.config.gravity??100)*.01,t={water:0,nitrogen:0,liquid:0,ice:0,waterVapor:0};
+ if(!q)return null;
+ const g=(w.config.gravity??100)*.01,t={water:0,nitrogen:0,liquid:0,ice:0,waterVapor:0,removedWater:0,removedNitrogen:0};
  for(const p of q.sample){
-  if(!volatileNearbyBound(p,d,g))continue;
+  // Accretion compacts IDs in w.v. A stale reference can have an old
+  // or reused ID; object identity confirms the original grain is live.
+  if(w.v[p.id]!==p){if(p.species==="water")t.removedWater++;else if(p.species==="nitrogen")t.removedNitrogen++;continue;}
+  if(!d||!volatileNearbyBound(p,d,g))continue;
   t[p.species]++;
   if(p.species==="water"){if(p.phase==="liquid")t.liquid++;else if(p.phase==="solid")t.ice++;else t.waterVapor++;}
  }
@@ -3155,6 +3160,7 @@ function updateRockHud(){
   e("boundWaterRock").textContent=vol.water+" / 48";
   e("boundWaterPhase").textContent=vol.liquid+" / "+vol.ice;
   e("boundAirRock").textContent=vol.nitrogen+" / 48";
+  e("removedVolatiles").textContent=vol.removedWater+" / "+vol.removedNitrogen;
  }
  if(!w.rockHeat)return;
  const data=readRockBody(w);
@@ -4316,7 +4322,7 @@ function drawBoundVolatiles(){
  const r=clamp(2.6+sc()*.6,3,6);
  g.save();g.lineWidth=1.5;
  for(const p of q.sample){
-  if(!volatileNearbyBound(p,d,grav))continue;
+  if(w.v[p.id]!==p||!volatileNearbyBound(p,d,grav))continue;
   const [x,y]=P(p.x,p.y);
   if(x<-r||y<-r||x>W+r||y>H+r)continue;
   g.beginPath();
@@ -5380,6 +5386,7 @@ e("copyRetention").onclick=async()=>{
   "Released at "+(q.start*DT).toFixed(2)+" s | measured "+(elapsed*DT).toFixed(2)+" s later | release speed "+q.launchPercent+"%",
   "Release heat: "+(q.temperature??"standard")+" | water "+(100*(q.temps?.[0]??.745)).toFixed(1)+" / nitrogen "+(100*(q.temps?.[1]??.30)).toFixed(1)+" (simulated heat indices)",
   "Nearby and bound: "+stats.water+"/48 water ("+stats.liquid+" liquid, "+stats.ice+" ice, "+stats.waterVapor+" vapor); "+stats.nitrogen+"/48 nitrogen.",
+  "Removed from simulation: "+stats.removedWater+" water, "+stats.removedNitrogen+" nitrogen.",
   "Gravity at measurement: "+(w.config.gravity??100)+"%. Compaction heating: "+(e("rockHeatMode").value==="off"?"off":"on")+"."
  ].join("\n");
  retentionReportWorld=w;

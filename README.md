@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=nitrogen-belt) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=larger-accretion) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Nitrogen Belt
+## Latest update: Larger Accretion
+
+In **Asteroid accretion → Scene**, a new 60-asteroid cloud starts with 3,300 separate rock grains in 60 independent bodies. The opening camera zooms to fit the wider cloud. No spherical planet or iron core is inserted; gravitational gathering, collisions and heating still determine the shape. The existing 6, 18 and 36 options are unchanged. Large clouds may run slower. Available in Windows and browser demo.
+
+## Nitrogen Belt
 
 In **Asteroid breaks into orbit → Scene**, choose co-rotating or counter-rotating nitrogen, then a thin (72), standard (144) or dense (288) belt. The belt contains actual independently moving gas grains at the same orbital-speed calculation and starting temperature, not a rendered or scripted ring. Compare the number and mass of starting asteroid grains captured by the black hole, and track how much of the initial nitrogen belt is liquid or solid. Nitrogen is excluded from the asteroid tally. Standard preserves the original belt. Available in Windows and browser demo.
 

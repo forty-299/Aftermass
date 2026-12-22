@@ -288,6 +288,7 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div><div class="field"><label for="gravity">Gravity strength</label><output id="gravityOut">100%</output></div><input id="gravity" type="range" min="0" max="400" step="5" value="100"></div>
 <div id="rockSetup" hidden>
  <div class="field"><label for="rockRings">Asteroids</label><select id="rockRings"><option value="1">6 · Rubble pile</option><option value="2" selected>18 · Planet-scale</option><option value="3">36 · Larger body</option></select></div>
+ <div class="field"><label for="rockSweep">Initial sideways motion</label><select id="rockSweep"><option value="0" selected>0 · Still</option><option value="40">40 u/s · Gentle</option><option value="100">100 u/s · Fast</option></select></div>
  <div class="field"><label for="rockHeatMode">Compaction heating</label><select id="rockHeatMode"><option value="on">On</option><option value="off">Off · impacts still heat</option></select></div>
  <button id="advanceRock">Advance 5 seconds</button>
  <button id="settleBeforeRelease" type="button">Settle to 10 simulated seconds</button>
@@ -960,12 +961,15 @@ function diskDraw(w){
 // sandbox path. The annuli only control initial placement. No seed core.
 function rubbleSeed(w,rings=2){
  const count=clamp(Math.round(rings)||2,1,3);
+ const sweep=[0,40,100].includes(w.config.rockSweep)?w.config.rockSweep:0;
  for(let j=1;j<=count;j++){
   const n=6*j,offset=j*1.313;
   for(let i=0;i<n;i++){
    const angle=offset+2*Math.PI*i/n;
    const r=61*j+2.8*Math.cos(4*angle);
+   const first=w.v.length;
    if(!placeObject(w,"asteroid",r*Math.cos(angle),r*Math.sin(angle),true))throw Error('Asteroid spacing');
+   if(sweep)for(let k=first;k<w.v.length;k++){w.v[k].vx-=sweep*Math.sin(angle);w.v[k].vy+=sweep*Math.cos(angle);}
   }
  }
  return w;
@@ -3334,7 +3338,7 @@ function reset(fromSlider=false){
  compressResult63="";
  trace=null;
  following=false;hover=null;run=false;carry=0;drag=null;placementNote="";track=[];lastTrail=-1;fastTo=0;
- const o={preset:kind,rings:R("rockRings"),compactionHeat:e("rockHeatMode").value!=="off",jetStrength80:e("jetStrength80").value,boundGas78:e("boundGas78").value,boundTemp80:e("boundTemp80").value,shockOn:kind!=="shockDemo"||e("shockOn").checked,depth:R("depth"),air:R("air"),mixGas:e("mixGas").value,projectile:e("projectile").value,source:e("source").value,diskGas:e("diskGas").value,diskHeat:e("diskHeat").value,debrisSource:e("debrisSource").value,riftSource:e("riftSource").value,riftDepth:e("riftDepth").value,cloudMass:e("cloudMass").value,cloudRadius:e("cloudRadius").value,wallDepth:e("wallDepth").value,spin:R("spin"),angle:R("angle"),speed:R("speed"),gravity:R("gravity"),impactor:e("impactor").value,atmosphere:e("atmosphere").checked};
+ const o={preset:kind,rings:R("rockRings"),rockSweep:R("rockSweep"),compactionHeat:e("rockHeatMode").value!=="off",jetStrength80:e("jetStrength80").value,boundGas78:e("boundGas78").value,boundTemp80:e("boundTemp80").value,shockOn:kind!=="shockDemo"||e("shockOn").checked,depth:R("depth"),air:R("air"),mixGas:e("mixGas").value,projectile:e("projectile").value,source:e("source").value,diskGas:e("diskGas").value,diskHeat:e("diskHeat").value,debrisSource:e("debrisSource").value,riftSource:e("riftSource").value,riftDepth:e("riftDepth").value,cloudMass:e("cloudMass").value,cloudRadius:e("cloudRadius").value,wallDepth:e("wallDepth").value,spin:R("spin"),angle:R("angle"),speed:R("speed"),gravity:R("gravity"),impactor:e("impactor").value,atmosphere:e("atmosphere").checked};
  const isBound77=kind==="holeBound";followBound77=isBound77;
  e("aimRoot77").hidden=isBound77||kind==="pulsarOrbit80";e("boundHint77").hidden=!isBound77;e("boundGasRow78").hidden=!isBound77;e("boundTempRow80").hidden=!isBound77||o.boundGas78==="off";
  e("speed").max=isBound77?140:250;
@@ -3350,7 +3354,7 @@ function pick(k){
  if(!["accretion", "collapseHeavy", "scaleSun", "shockDemo", "oceanImpact", "holeBound", "empty", "capture"].includes(k))return;
  const requested=k;
  if(k==="accretion"){
-  e("rockRings").value="2";e("rockHeatMode").value="on";preferCut=true;
+  e("rockRings").value="2";e("rockSweep").value="0";e("rockHeatMode").value="on";preferCut=true;
   if(grains)e("particles").click();
   if(thermal)e("thermal").click();
   setCut80(true);
@@ -5303,7 +5307,7 @@ function startScene2(k){
 e("titleScale72").onclick=()=>startScene2("scaleSun");
 e("frontRock").onclick=()=>startScene2("accretion");
 e("frontOcean").onclick=()=>startScene2("oceanImpact");
-e("rockRings").onchange=e("rockHeatMode").onchange=()=>reset();
+e("rockRings").onchange=e("rockSweep").onchange=e("rockHeatMode").onchange=()=>reset();
 e("warmVolatileTest").onclick=()=>{if(kind==="accretion"&&releaseWarmVolatiles(w,R("volatileLaunchSpeed"))){bodyLoad(w);interp();viewDirty=true}};
 e("settleBeforeRelease").onclick=()=>{
  if(kind!=="accretion"||w.volatileTrial)return;
@@ -5329,7 +5333,7 @@ e("copyRetention").onclick=async()=>{
  const label={1:6,2:18,3:36}[e("rockRings").value];
  const result=[
   "Aftermass · Asteroid accretion",
-  label+" starting asteroids | "+q.initial+" rock grains in largest clump at release",
+  label+" starting asteroids | initial sideways motion "+(w.config.rockSweep??0)+" u/s | "+q.initial+" rock grains in largest clump at release",
   "Released at "+(q.start*DT).toFixed(2)+" s | measured "+(elapsed*DT).toFixed(2)+" s later | release speed "+q.launchPercent+"%",
   "Nearby and bound: "+stats.water+"/48 water ("+stats.liquid+" liquid, "+stats.ice+" ice, "+stats.waterVapor+" vapor); "+stats.nitrogen+"/48 nitrogen.",
   "Gravity at measurement: "+(w.config.gravity??100)+"%. Compaction heating: "+(e("rockHeatMode").value==="off"?"off":"on")+"."

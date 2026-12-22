@@ -1533,6 +1533,8 @@ function measurePaths(w){
  }
 }
 
+// Packed doubles preserve the old per-cell arithmetic and summation order.
+ // Scratch storage belongs to this world, grows only as needed.
 function gravity(w){
  if(w.orbits||w.hydro&&!w.rubbleRetainsGravity)return systemGravity(w);
  const strength=(w.config.gravity??100)/100*(w.config.preset==="forge"?12:w.binary?15:1);if(strength<=0)return;
@@ -1544,14 +1546,20 @@ function gravity(w){
   let b=bins.get(z);if(!b){b={x:0,y:0,m:0};bins.set(z,b);}const m=particleMass(p);b.x+=p.x*m;b.y+=p.y*m;b.m+=m;
  }
  const cells=Array.from(bins.values());
- for(const b of cells){b.x/=b.m;b.y/=b.m;}
+ const count=cells.length;
+ let packed=w.gravityCells;
+ if(!packed||packed.length<count*3)packed=w.gravityCells=new Float64Array(Math.max(192,count*6));
+ for(let i=0,j=0;i<count;i++,j+=3){
+  const b=cells[i];packed[j]=b.x/b.m;packed[j+1]=b.y/b.m;packed[j+2]=495*b.m;
+ }
  let ax=0,ay=0,totalMass=0;
  // A separate ±340 cap on x and y lets diagonal gravity become sqrt(2)
  // stronger. Use a magnitude cap when the arena contains a placed gas star.
  const radialCap=!!w.naturalCloud||!!w.hasPlacedHydrogenStar||(w.hasStarEnergy&&w.v.some(p=>p.stellarModel));
  for(const p of particles){
   let gx=0,gy=0;
-  for(const b of cells){const x=b.x-p.x,y=b.y-p.y,s=x*x+y*y+480,g=495*b.m/(s*Math.sqrt(s));gx+=g*x;gy+=g*y;}
+  const px=p.x,py=p.y,end=count*3;
+  for(let j=0;j<end;j+=3){const x=packed[j]-px,y=packed[j+1]-py,s=x*x+y*y+480,g=packed[j+2]/(s*Math.sqrt(s));gx+=g*x;gy+=g*y;}
   // Use a direction-independent acceleration ceiling for catalog gas giants, too.
   // Clipping each axis separately favors diagonal infall even in an isolated planet.
   if(radialCap||((p.mat==="gas"||p.species==="hydrogen")&&p.solarBody&&["giant","saturn"].includes(SOLAR71[p.solarBody]?.[3]))){

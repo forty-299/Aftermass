@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=cold-gas-rendering) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=asteroid-motion) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Cold Gas Rendering
+## Latest update: Asteroid Motion
+
+In **Asteroid accretion → Scene**, set **Initial sideways motion** to Still, Gentle (40 u/s) or Fast (100 u/s). This resets the scene with the same starting asteroid positions and adds tangential velocity to the asteroid centers, not artificial spin or a scripted orbit. Watch whether the bodies combine, orbit or scatter under the normal solver. The copied retention result includes the starting motion. Available in Windows and the browser demo.
+
+## Cold Gas Rendering
 
 Non-emitting gas uses a smaller optical blending path, and gas buffers clear only the previously occupied area unless it is large. Stellar plasma, jets and nova ejecta keep the existing renderer. No gas behavior, temperature, velocity or particle geometry changes. Available in both Windows and the browser demo.
 

@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=release-speed) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=longer-retention) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Release Speed
+## Latest update: Longer Retention
+
+In **Asteroid accretion → Scene**, run the usual 12-second checkpoint and then select **Continue to 24 s after release**. Compare both readouts on the same body without resetting. Either checkpoint can be copied with its own measurement time. This lets you test whether water and nitrogen remain bound beyond the first checkpoint; physics are unchanged. Available in Windows and the browser demo.
+
+## Release Speed
 
 In **Asteroid accretion → Scene**, set **Vapor & nitrogen release speed** to 50%, 100% (the original trial), or 200% before launching. The amount, temperatures, and starting positions are identical on a matched body; only the outward launch velocity changes. Reset and settle the same asteroid count to 10 seconds for a comparison. The copied 12-second result records which speed was used. Available in Windows and the browser demo.
 

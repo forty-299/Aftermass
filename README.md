@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=impactor-heat) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=frozen-ocean) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Impactor Heat
+## Latest update: Frozen Ocean
+
+In **Asteroid hits ocean → Scene**, start with a frozen sea, original liquid ocean or near-boiling liquid. All three have the same initial water grains, mass and positions; only initial phase and temperature change. The core, mantle and atmosphere retain their original state. Existing thermal and collision physics determine melting, vaporization and refreezing. The live scene tally shows the original ocean's current ice, liquid, vapor and removed counts. With the same 55-grain direct rock impact, the frozen sea started as 275 ice grains and reached 216 liquid plus 59 ice at five simulated seconds; the near-boiling sea had 18 vapor grains at the same time, compared with 3 in the original liquid setup. The same setting is available when placing a configurable ocean world. Available in Windows and browser demo where world placement is supported.
+
+## Impactor Heat
 
 In **Asteroid hits ocean → Scene**, choose a cold, warm solid or molten rock or iron impactor. The starting heat changes actual particle temperatures; mass, position and launch speed are unchanged. The existing solver determines whether the impactor holds together, cools, melts or heats the ocean. The original cold setup is still the default; comets stay icy. The first impactor's starting heat is shown in simulation units. In matched direct hits at five simulated seconds, the cold, warm and molten rock cases left 3, 14 and 23 original ocean water grains as vapor, respectively. Available in Windows and browser demo.
 

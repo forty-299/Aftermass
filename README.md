@@ -10,7 +10,11 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Interior Cooling
+## Latest update: Mass Heat Transfer
+
+In the full Windows layered Earth–Theia challenge, conduction now transfers equal amounts of sensible heat between iron and rock grains, weighted by their actual masses (an equal-specific-heat approximation). The old equal temperature adjustment could create or destroy heat when their masses were different. In a controlled contact-only test with masses 2 and 1, the previous exchange lost 0.273 or gained 0.271 mass-weighted heat units depending on which was hotter; the new exchange conserved the total within numerical precision. Existing impact heating, cooling and temperature limits remain. In the same heavy Theia trial at 20 simulated seconds, the original mantle's heat index was 0.422 versus 0.379 in Interior Cooling. No confirmed moon in either run. This is not a calibrated thermodynamic model. The limited browser demo remains unchanged.
+
+## Interior Cooling
 
 In the full Windows layered Earth–Theia challenge, condensed rock and iron shield one another from direct cooling based on their current local contacts, not the starting layer or a target shape. Exposed grains cool at the previous rate; buried grains still exchange heat with neighboring grains and lose a small amount directly. This is a local thermal approximation, not a calibrated pressure/melting-point model. The Scene readout shows the mass-weighted heat indices of the surviving original Earth core, mantle and crust material (0–1 simulation units, not degrees). In matched heavy Theia trials at 20 simulated seconds, Earth's original inner core retained 0.434 versus 0.222 before, and mantle 0.379 versus 0.184. Neither trial confirmed a moon. The limited browser demo remains unchanged.
 

@@ -10,7 +10,11 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Mass Heat Transfer
+## Latest update: Matched Theia
+
+In the full Windows Earth–Theia challenges, open **Scene → Matched approach** to choose a centered, half-width, or either near-edge approach. These set the starting offset to 0%, 50%, or ±85% of the combined starting radii (rounded to the nearest simulation unit) without changing the selected mass, speed, spin or gravity. The displayed percentage is an initial aim, not the final contact angle; gravity may bend the path. Each selection restarts the trial. No changes to the forces or moon qualification rules. In the layered heavy Theia test, centered aim produced no qualifying fragment in 20 simulated seconds; the half-width aim briefly produced a 1.57% mixed bound fragment. Neither confirmed a moon. The limited browser demo remains unchanged.
+
+## Mass Heat Transfer
 
 In the full Windows layered Earth–Theia challenge, conduction now transfers equal amounts of sensible heat between iron and rock grains, weighted by their actual masses (an equal-specific-heat approximation). The old equal temperature adjustment could create or destroy heat when their masses were different. In a controlled contact-only test with masses 2 and 1, the previous exchange lost 0.273 or gained 0.271 mass-weighted heat units depending on which was hotter; the new exchange conserved the total within numerical precision. Existing impact heating, cooling and temperature limits remain. In the same heavy Theia trial at 20 simulated seconds, the original mantle's heat index was 0.422 versus 0.379 in Interior Cooling. No confirmed moon in either run. This is not a calibrated thermodynamic model. The limited browser demo remains unchanged.
 

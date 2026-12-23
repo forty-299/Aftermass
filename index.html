@@ -2430,18 +2430,19 @@ function stellarStep(w){
 }
 // Heat is a bounded, finite gameplay energy source. No hidden point mass,
 // forced shape, or heat for a scattered/cold envelope.
-// Coarse 2D optical-depth columns. Only matter closer to the pulsar can
+// Coarse 2D optical-depth columns. Only matter closer to the source can
 // screen a parcel; adjacent angles are blended, and no object shape is imposed.
 // Opacity is in gameplay units, not a calibrated radiation-transport model.
-function pulsarScreen(w,a){
- const angles=96,bands=64, pitch=8, da=2*Math.PI/angles, depth=new Float64Array(angles*bands);
+function radiationScreen(w,a){
+ const angles=96,bands=a.pulsar?64:16, pitch=8, start=a.pulsar?0:a.r, da=2*Math.PI/angles, depth=new Float64Array(angles*bands);
  const angle= (dx,dy)=> (Math.atan2(dy,dx)+Math.PI)/da;
  for(const p of w.v){
-  if(p.objectId===a.id||p.compact||p.stellarType==="blackHole")continue;
-  const dx=p.x-a.x,dy=p.y-a.y,r=Math.hypot(dx,dy),b=Math.floor(r/pitch);
-  if(b>=bands)continue;
+  if((a.id!==undefined?p.objectId===a.id:p.species==="hydrogen")||p.compact||p.stellarType==="blackHole")continue;
+  const dx=p.x-a.x,dy=p.y-a.y,r=Math.hypot(dx,dy),b=Math.floor((r-start)/pitch);
+  // For an extended luminous body, columns start at its photosphere.
+  if(b<0||b>=bands)continue;
   const f=angle(dx,dy),i=Math.floor(f),t=f-i;
-  const opacity=p.mat==="gas"?.48:1.5;
+  const opacity=(p.mat==="gas"?.48:1.5)*(a.pulsar?1:.45);
   const tau=opacity*particleMass(p)/Math.max(3,r*da);
   depth[(i%angles)*bands+b]+=tau*(1-t);
   depth[((i+1)%angles)*bands+b]+=tau*t;
@@ -2449,7 +2450,7 @@ function pulsarScreen(w,a){
  // Prefix totals exclude the receiving shell and its next inward neighbor.
  for(let i=0;i<angles;i++)for(let b=1;b<bands;b++)depth[i*bands+b]+=depth[i*bands+b-1];
  return (dx,dy,r)=>{
-  const b=Math.min(bands-1,Math.floor(r/pitch)-2);
+  const b=Math.min(bands-1,Math.floor((r-start)/pitch)-2);
   if(b<0)return 1;
   const f=angle(dx,dy),i=Math.floor(f),t=f-i;
   const tau=depth[(i%angles)*bands+b]*(1-t)+depth[((i+1)%angles)*bands+b]*t;
@@ -2497,7 +2498,7 @@ function starEnergy(w){
   }
  }
  if(w.star?.lit&&!w.binary)radiation.push({x:w.star.x,y:w.star.y,r:25,power:.8});
- for(const a of radiation)if(a.pulsar)a.transmission=pulsarScreen(w,a);
+ for(const a of radiation)a.transmission=radiationScreen(w,a);
  for(const p of w.v){
   // Resolved stellar envelopes absorb external radiation and pulsar wind too.
   // The source ID check below still prevents self-irradiation.
@@ -2526,7 +2527,9 @@ function starEnergy(w){
    const reach=a.r+75;
    if(d2>=reach**2)continue;
    const fade=1-d2/reach**2;
-   flux+=a.power*fade*fade*a.r**2/(Math.max(12,a.r*.6)**2+d2);
+   // The outer material receives the same unattenuated light; its column
+   // reduces heating of layers behind it without freezing any particles in place.
+   flux+=a.power*fade*fade*a.r**2/(Math.max(12,a.r*.6)**2+d2)*a.transmission(dx,dy,Math.sqrt(d2));
   }
   if(flux>0&&p.temp<.995){p.temp+=(.995-p.temp)*Math.min(.24,flux*.23);updatePhase(p);}
  }

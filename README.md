@@ -10,7 +10,11 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Matched Theia
+## Latest update: Contact Geometry
+
+In the full Windows Earth–Theia challenges, **Scene → Matched approach** now records the measured first-contact time, relative center-of-mass speed, approach angle, and inward and tangential speed. The angle is measured from head-on using the original bodies' mass-weighted centers and velocities at the first cross-body grain contact; it is not the initial aim percentage or the local grain contact angle. In matched heavy layered trials launched at 145 u/s, centered aim reached contact at 161.0 u/s and 0.0°, half-width at 165.8 u/s and 29.9°, and near-edge + at 165.1 u/s and 53.2°. Gravity changes the trajectory before the impact. The measurement stays visible while the collision evolves and resets with the scene. No changes to forces or moon qualification. The browser demo remains unchanged.
+
+## Matched Theia
 
 In the full Windows Earth–Theia challenges, open **Scene → Matched approach** to choose a centered, half-width, or either near-edge approach. These set the starting offset to 0%, 50%, or ±85% of the combined starting radii (rounded to the nearest simulation unit) without changing the selected mass, speed, spin or gravity. The displayed percentage is an initial aim, not the final contact angle; gravity may bend the path. Each selection restarts the trial. No changes to the forces or moon qualification rules. In the layered heavy Theia test, centered aim produced no qualifying fragment in 20 simulated seconds; the half-width aim briefly produced a 1.57% mixed bound fragment. Neither confirmed a moon. The limited browser demo remains unchanged.
 

@@ -10,7 +10,11 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Cloud Rotation
+## Latest update: Cloud Capture
+
+In **Star ignition → Scene**, the original hydrogen cloud now reports the number of surviving and swallowed parcels. Once a black hole consumes gas, that gas can no longer contribute to the remaining cloud's light, drag selection, launch center, or subsequent outward-crossing measurements. The historical crossing counter uses the identity of each original parcel instead of a particle index that is reused after capture. In a matched two-second ignition followed by one second with the same black hole, the solver swallowed 369 of 576 parcels in both builds. The previous cloud references still included all 576; the corrected list contains exactly the 207 survivors. Actual mouse placement also passed with 91 swallowed and 485 remaining. No changes to gravity, capture boundary or thermal forces. The limited browser demo remains unchanged because Star ignition is a full-game scene.
+
+## Cloud Rotation
 
 In the full Windows game's **Star ignition → Scene**, choose the starting rotation of the same 576 warm hydrogen grains: still, original (0.024 rad/s), rotating (0.8 rad/s), or fast (2 rad/s). Only the initial tangential velocity changes; mass, positions and temperatures are identical. The existing solver determines collapse, heating and ignition. This is a game-scale angular momentum experiment, not a calibrated model of stellar fusion. In matched 5,000-mass, 82 u radius clouds at 100% gravity, the original and still setups ignited at 1.87 simulated seconds and remained lit at ten seconds. The 0.8 and 2 rad/s clouds had not ignited at ten seconds, with 182 and 23 plasma grains respectively, versus 443 for the original. Rotation reduced heating in these runs even though the gas contracted; this does not prove that the rotating clouds will never ignite. The original setting preserves previous behavior. The limited browser demo is unchanged, because Star ignition is a full-game scene.
 

@@ -1460,11 +1460,17 @@ function systemGravity(w){
   a.ax+=x*k*b.m;a.ay+=y*k*b.m;b.ax-=x*k*a.m;b.ay-=y*k*a.m;
  }
  for(const group of groups.values()){
-  const bins=[...group.bins.values()];let ax=0,ay=0;
+  // The per-group self field uses contiguous double-precision cell data.
+  // Reuse world-owned scratch and preserve each group's original bin order.
+  const end=group.bins.size*3;let packed=w.systemGravityCells;
+  if(!packed||packed.length<end)packed=w.systemGravityCells=new Float64Array(Math.max(192,end*2));
+  let j=0;for(const b of group.bins.values()){packed[j++]=b.x;packed[j++]=b.y;packed[j++]=495*b.m;}
+  let ax=0,ay=0;
   for(const p of group.ps){
    let x=0,y=0;
-   for(const b of bins){
-    const dx=b.x-p.x,dy=b.y-p.y,d=dx*dx+dy*dy+480,k=495*b.m/(d*Math.sqrt(d));
+   const px=p.x,py=p.y;
+   for(let j=0;j<end;j+=3){
+    const dx=packed[j]-px,dy=packed[j+1]-py,d=dx*dx+dy*dy+480,k=packed[j+2]/(d*Math.sqrt(d));
     x+=dx*k;y+=dy*k;
    }
    const f=Math.min(1,340/Math.max(.001,Math.hypot(x,y)));

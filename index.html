@@ -1668,6 +1668,11 @@ function contact(w,heatPass){
        if(p.fluid)p.load=(p.load||0)+compression;
        if(q.fluid)q.load=(q.load||0)+compression;
       }
+     }else if(particleMass(p)!==particleMass(q)){
+      // Mass-aware sensible heat exchange; preserve each grain's existing impact heating.
+      const pm=particleMass(p),qm=particleMass(q),k=2/(pm+qm);
+      p.temp=clamp(p.temp+diffuse*qm*k+heating,0,1);
+      q.temp=clamp(q.temp-diffuse*pm*k+heating,0,1);
      }else{p.temp=clamp(p.temp+diffuse+heating,0,1);q.temp=clamp(q.temp-diffuse+heating,0,1);}
      if(w.sea&&d<4.45&&((p.incoming&&q.objectId===w.sea.id)||(q.incoming&&p.objectId===w.sea.id)))w.sea.hit??=w.time;
      if(w.contactTick<0&&origin(p)!==origin(q)&&(p.g<2&&q.g<2||p.objectId||q.objectId)&&d<4.45){

@@ -10,7 +10,11 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Cloud Capture
+## Latest update: Initial Cloud Heat
+
+In the full Windows game, open **Star ignition → Scene → Initial hydrogen heat**. Start the same cloud cold (0.05), at its original heat (0.32), or hot (0.75). Mass, positions, and rotation are identical; ignition still depends on the existing gravity, gas collisions, pressure, cooling, and core thresholds. With 576 hydrogen grains, 5,000 mass, 82 u radius and 100% gravity, the cold cloud did not ignite within ten simulated seconds and had zero plasma grains; the original ignited at 1.87 seconds with 443 plasma grains at ten seconds; the hot cloud ignited at 0.87 seconds with 563 plasma grains. The original 900-tick particle state matched exactly. Heat is a normalized game index, not Kelvin; this is not a calibrated fusion model. The limited browser demo remains unchanged.
+
+## Cloud Capture
 
 In **Star ignition → Scene**, the original hydrogen cloud now reports the number of surviving and swallowed parcels. Once a black hole consumes gas, that gas can no longer contribute to the remaining cloud's light, drag selection, launch center, or subsequent outward-crossing measurements. The historical crossing counter uses the identity of each original parcel instead of a particle index that is reused after capture. In a matched two-second ignition followed by one second with the same black hole, the solver swallowed 369 of 576 parcels in both builds. The previous cloud references still included all 576; the corrected list contains exactly the 207 survivors. Actual mouse placement also passed with 91 swallowed and 485 remaining. No changes to gravity, capture boundary or thermal forces. The limited browser demo remains unchanged because Star ignition is a full-game scene.
 

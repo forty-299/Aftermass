@@ -10,7 +10,11 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Hot Gas Rendering
+## Latest update: Cloud Rotation
+
+In the full Windows game's **Star ignition → Scene**, choose the starting rotation of the same 576 warm hydrogen grains: still, original (0.024 rad/s), rotating (0.8 rad/s), or fast (2 rad/s). Only the initial tangential velocity changes; mass, positions and temperatures are identical. The existing solver determines collapse, heating and ignition. This is a game-scale angular momentum experiment, not a calibrated model of stellar fusion. In matched 5,000-mass, 82 u radius clouds at 100% gravity, the original and still setups ignited at 1.87 simulated seconds and remained lit at ten seconds. The 0.8 and 2 rad/s clouds had not ignited at ten seconds, with 182 and 23 plasma grains respectively, versus 443 for the original. Rotation reduced heating in these runs even though the gas contracted; this does not prove that the rotating clouds will never ignite. The original setting preserves previous behavior. The limited browser demo is unchanged, because Star ignition is a full-game scene.
+
+## Hot Gas Rendering
 
 The detailed gas renderer now uses a shorter optical-blending path for hot or ionized parcels without an ejecta tail. The gas shapes, colors, opacity, turbulence, and particle physics stay the same; jet and nova trails retain their existing noise-deformed path. In fixed-frame desktop Chromium tests the binary-star gas draw took a median 13.9 ms instead of 21.6 ms initially, and 13.8 ms instead of 21.5 ms at one simulated second. Both frames had identical rendered pixels. A collapsing cloud at two seconds took 27.75 ms instead of 42.8 ms. Cold gas and jet timings varied slightly; these are isolated gas draw times, not whole-game FPS. Both Windows and the existing browser demo include the renderer update.
 

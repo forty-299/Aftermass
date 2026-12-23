@@ -10,7 +10,11 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Moon Trial Record
+## Latest update: Continuous Moon Orbit
+
+In the full Windows Earth–Theia challenge, the orbit meter starts only after a separate bound fragment meets the existing mixed-material and mass criteria. Previous motion of an intact impactor does not count, and losing qualification clears that fragment's live progress. The Scene readout also shows how long it has qualified; the trial record keeps the best qualified sweep. No gravity, collision, heat or particle changes. The limited browser demo remains unchanged.
+
+## Moon Trial Record
 
 In the full Windows game's **Earth–Theia challenge → Scene**, the trial record now preserves the largest qualifying moon candidate's mass relative to the main remnant, and the greatest observed net orbital sweep, with their simulation times. It remains readable if the fragment is later lost. The live candidate and confirmed-moon requirements are unchanged; a temporary fragment is not a confirmed moon. Reset starts a fresh record. The limited browser demo remains unchanged.
 

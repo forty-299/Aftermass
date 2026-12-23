@@ -1791,7 +1791,8 @@ function gasPressure(w){
      if(into<0){const impulse=-into*.50;kick(p,q,impulse*nx,impulse*ny);}
     }
     const h=(q.temp-p.temp)*.006*(1-d/8);
-    p.temp=clamp(p.temp+h,0,1);q.temp=clamp(q.temp-h*.17,0,1);
+    // Exchange heat according to parcel mass (equal specific heat approximation).
+    transferHeat(p,q,h,0);
    }
   }
  }

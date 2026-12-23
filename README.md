@@ -6,11 +6,17 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=stellar-evolution-demo) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=live-stellar-aging) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Stellar evolution browser demo
+## Latest update: Live Stellar Aging
+
+In **Stellar evolution lab → Scene → Lifetime fuel clock**, choose Normal, 10× or 100× aging without restarting the current simulation. This changes only the lifetime-fuel depletion rate while a star is sustaining fusion; heating, gravity, orbital time, measured contraction and the remnant classification remain governed by the same game model. Choosing a different scene and returning to the lab restores the normal clock; Reset preserves the selected rate.
+
+In a paired experiment, two young blue main-sequence stars merged normally with all 546 original grains before two simulated seconds. With the normal clock, the merged star still had 94.26% fuel at twelve seconds. Changing to 100× at two seconds preserved every particle state at the instant of the change; fuel exhausted and the merged star contracted approximately 9%, leaving a neutron star by six seconds. A matched yellow-dwarf merger aged at 100× left a white dwarf by ten seconds, whereas the ordinary clock left it alive. These are simplified sandbox lifetime experiments, not calibrated astrophysical ages. Available in both the full Windows game and nine-scene browser demo.
+
+## Stellar evolution browser demo
 
 The browser demo now includes **Stellar evolution lab** in its quick-start menu and scene picker. Experiment with two stars merging, fuel exhaustion, white dwarfs, neutron stars, pulsars, core-collapse supernovae, black holes, and material falling back onto a newborn remnant. The same star mass, fuel, rotation and ejecta controls, live remnant readings, outflow tally and smooth fallback visualization are available in the demo. The other eight demo scenes remain available; the full Windows game still contains 36 scenes and the complete toolset. All nine demo scenes opened and advanced in a touch-sized Chromium browser test, and six matched stellar evolution trials reproduced the Windows solver's particle states and outcomes.
 

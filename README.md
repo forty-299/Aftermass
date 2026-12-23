@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=solid-heat-exchange) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=stellar-irradiation) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Solid Contact Heat Exchange
+## Latest update: Stellar Irradiation
+
+Spawned particle-built stars can now absorb radiation and wind from other stars and pulsars instead of being immune to it. The source still cannot heat itself through this external-radiation path, and the wind acceleration of dense stellar parcels is reduced according to their mass. Radiation no longer cools grains already above its heating ceiling. In Blank sim, place a red dwarf and a pulsar near each other and advance one simulated second. In the matched desktop test the dwarf's mean heat index rose from 0.729 in the previous build to 0.887, with the side facing the pulsar hotter than the opposite side (0.938 versus 0.818). The touch demo also showed heating. This uses schematic game-unit irradiation and wind, not calibrated radiation transport. The separate binary-star, cold accretion, ocean, layered Theia, and capture regression states stayed identical after two seconds; the pulsar rift scene remained finite. Both editions include the fix.
+
+## Solid Contact Heat Exchange
 
 Ordinary contacts between unequal-mass solid grains now transfer sensible heat according to their actual masses, using an equal-specific-heat approximation. This complements the previous gas–rock correction. Local collision heating, phase thresholds and the dedicated water and layered Earth–Theia paths stay unchanged. In eight stationary contact fixtures, the old exchange could create or destroy up to 0.026775 mass-weighted heat units per contact; the new exchange conserved them to numerical precision. In the same five-second iron-asteroid ocean impact, the mean iron heat index changed from 0.402 to 0.390, mean rock from 0.480 to 0.474, and water-vapor grains from 33 to 35. This is normalized game heat, not Kelvin or joules; these are simulation results, not predictions. The six-asteroid accretion, binary star, layered Theia, and nitrogen-orbit regression cases kept their original particle states at two seconds. Both editions include this fix.
 

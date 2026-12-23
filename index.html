@@ -3838,6 +3838,24 @@ const light2=(()=>{
    }
    return;
   }
+  // Hot/ionized parcels without an ejecta tail have no per-pixel noise
+  // deformation. Preserve the exact kernel and optical accumulations,
+  // but skip tail-only work and hoist identical row products.
+  if(!grain){
+   const temp=p.temp,notKilo=p.species!=='kilonova';
+   for(let j=up;j<=down;j++){
+    const sy=j+.5-centerY,by=sy*ay,bx=sy*ax;
+    for(let i=left,k=(j*sw+left)*8;i<=right;i++,k+=8){
+     const sx=i+.5-centerX,along=(sx*ax+by)*il,across=(bx-sx*ay)*ir;
+     const d=across*across+along*along;
+     if(d>=1)continue;
+     const q=(1-d)*(1-d)*amp;
+     v[k]+=q;v[k+1]+=q*cr;v[k+2]+=q*cg;v[k+3]+=q*cb;
+     v[k+4]+=q*ci;v[k+5]+=q*temp;v[k+6]+=notKilo?q*blue:0;v[k+7]+=q*cs;
+    }
+   }
+   return;
+  }
   for(let j=up;j<=down;j++){
    const sy=j+.5-centerY;
    for(let i=left,k=(j*sw+left)*8;i<=right;i++,k+=8){

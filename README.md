@@ -10,7 +10,13 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Compact Fallback
+## Latest update: Fallback Light
+
+The full game now shows a short, continuous collapse transition when a newborn neutron star or pulsar gains enough returning mass to become a black hole. The last actual resolved compact-core positions supply a contracting, fading light echo while the black shadow becomes visible over 0.6 simulated seconds. Surrounding ejecta continue moving normally; the black hole's mass, capture radius, forces and formation time are unchanged. This is a visualization of collapse, not additional light-emitting matter. Fast graphics skips the transition, and thermal view continues to show real particle states.
+
+Try **Stellar evolution lab → Scene** with two blue stars, 15% fuel, 0° approach, speed 200 and 50% supernova launch speed. The neutron star collapsed after 0.87 simulated seconds. The visual trace used all 19 surviving compact-core positions and disappeared after 0.6 seconds. Five matched simulation checkpoints through the transition had identical particle states and remnant mass ledgers to the previous build. Readings now also correctly distinguishes a falling-back pulsar from a neutron star. The full Windows build is updated; the limited browser demo is unchanged.
+
+## Compact Fallback
 
 Newly formed neutron stars and pulsars from stellar evolution can now gain mass from bound gas returning to their actual resolved surface grains. Gas must intersect the surface on an inward trajectory; a wide miss, unbound high-speed flyby, or outward-moving parcel is not accreted. The surface model uses the existing 4.3-unit gas/contact radius and a softened game-gravity binding estimate. Infall increases the mass and shifts the velocity of the live compact core, conserving mass and linear momentum. Relative impact energy is dissipated at the unresolved surface; intrinsic rotation and radiation from the accretion are not simulated. If the growing neutron star crosses the existing game-scale compact support limit of 4,500 mass units, it collapses into a black hole. Other matter and unaccreted ejecta remain in the sandbox. Placed compact objects and older standalone nova fixtures keep their existing mechanics.
 

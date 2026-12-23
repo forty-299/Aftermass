@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=pulsar-shadows) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=stellar-shadows) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Pulsar Shadows
+## Latest update: Stellar Shadows
+
+Ordinary stars, white dwarfs and neutron stars now account for intervening material when heating nearby matter, not just pulsars. The lightweight columns begin at the luminous body's nominal surface rather than the center; denser foreground material attenuates the simplified radiative heating behind it. The actual wind and jet particles are unchanged. In a stationary yellow-dwarf experiment a rock screen reduced the target's radiative heating increment by about 58% compared with no screen; thin nitrogen barely attenuated it and dense nitrogen attenuated it considerably more. Matter behind the target had no effect. The desktop and touch Blank sim tests with a red dwarf and two asteroids reproduced the screening. In a one-second touch demo test (a red dwarf and an ice moon), 171/213 water grains were vapor rather than 177/213 before. In the full Star lab after two seconds, mean water heat changed from 0.537 to 0.515; impacts still heated the material, and all the water eventually vaporized in the five-second test. This is a coarse game-unit light/heat approximation, not calibrated radiative transfer. Both editions include this change. Pulsar-only, cold accretion, ocean, layered Theia, binary, ignition and black-hole test states stayed identical at two seconds.
+
+## Pulsar Shadows
 
 Dense matter between a pulsar and another object now attenuates the existing heat and wind. A lightweight angular/radial column model measures the mass actually in the way, so a rock shield or dense gas cloud can reduce exposure; material behind the receiving grain cannot shield it. No static protective ring, forced collision or change to jet particles. Try Blank sim: place a pulsar, two asteroids on opposite sides, and a third asteroid in the path of one. At 0.2 simulated seconds in the desktop test, the exposed asteroid reached a mean heat index of 0.151 while the screened asteroid remained at 0.107 (initial 0.105); before this update both reached about 0.166. The touch demo reproduced this outcome. In isolated tests a dense nitrogen screen reduced the wind kick more than a thin screen, while matter behind the target had no effect. This is a coarse game-unit opacity approximation, not measured astrophysical radiation transport. Both editions include the change; unrelated accretion, ocean, layered Theia, binary, ignition and black-hole orbit test states stayed identical at two seconds.
 

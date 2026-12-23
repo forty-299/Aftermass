@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=atmosphere-heat) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=grouped-gravity) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Contact Geometry
+## Latest update: Grouped Gravity
+
+Ocean worlds and multi-body setups now reuse contiguous double-precision cell data for the grouped internal-gravity pass. Cell positions, masses, force order, softening and caps stay unchanged. In the desktop browser benchmark, 60 gravity passes on the 931-grain ocean scene took a median 18.45 ms versus 55.20 ms before; in the mobile-demo code the same test took 21.75 ms versus 48.55 ms. Three-world test setups also improved from 115.95 to 41.65 ms (full) and 98.15 to 40.65 ms (demo). These are isolated solver timings, not a claim about frame rate on every device. No particles removed or physics simplified; full Windows and limited browser demo both include this change.
+
+## Contact Geometry
 
 In the full Windows Earth–Theia challenges, **Scene → Matched approach** now records the measured first-contact time, relative center-of-mass speed, approach angle, and inward and tangential speed. The angle is measured from head-on using the original bodies' mass-weighted centers and velocities at the first cross-body grain contact; it is not the initial aim percentage or the local grain contact angle. In matched heavy layered trials launched at 145 u/s, centered aim reached contact at 161.0 u/s and 0.0°, half-width at 165.8 u/s and 29.9°, and near-edge + at 165.1 u/s and 53.2°. Gravity changes the trajectory before the impact. The measurement stays visible while the collision evolves and resets with the scene. No changes to forces or moon qualification. The browser demo remains unchanged.
 

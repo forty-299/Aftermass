@@ -2158,6 +2158,15 @@ function scaleStep72(w){
  }
  w.tick++;w.time=w.tick*DT;
 }
+// Local shielding approximates how much of a condensed grain faces vacuum.
+ // Same neighbor geometry already used by the contact solver; no fixed core radius
+ // or permanent heat source. The exposed limit is exactly the former loss.
+function thermalExposure(p){
+ const n=p.near??0;
+ if(n<4)return 1;
+ const leak=clamp((Math.hypot(p.nx,p.ny)-1.15)*1.13,0,1);
+ return n===4?Math.max(.3,leak):leak;
+}
 function step(w){
  if(w.scale72){scaleStep72(w);return;}
  if(w.disk){diskStep(w);return;}
@@ -2184,7 +2193,8 @@ function step(w){
   // The old constant cooling term froze cold cloud interiors even without
   // a heat sink. Low-temperature radiative loss falls with T^4.
   const loss=(w.hydro||w.naturalCloud&&p.species==="hydrogen"||w.orbits||w.config.preset==="sandbox"||w.config.preset==="empty"&&p.species==="water")?.040*p.temp**4:.008+.032*p.temp*p.temp;
-  const rate=p.accreting&&p.mat==="rock"?(.0016+(p.exposureRock??1)*.50*p.temp**4):loss;
+  const shielded=w.materials&&(p.mat==="rock"||p.mat==="iron")&&!p.species&&!p.accreting&&!p.compact&&!p.stellarType;
+  const rate=p.accreting&&p.mat==="rock"?(.0016+(p.exposureRock??1)*.50*p.temp**4):shielded?loss*(.04+.96*thermalExposure(p)):loss;
   p.temp=Math.max(0,p.temp-DT*rate);
   if(p.stellarHeat){
    p.stellarHeat=Math.max(0,p.stellarHeat-DT*(.076+2.9*p.stellarHeat));

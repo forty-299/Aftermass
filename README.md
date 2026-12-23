@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=buried-core-cooling) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=stellar-evolution-demo) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
-The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
+The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Fallback Light
+## Latest update: Stellar evolution browser demo
+
+The browser demo now includes **Stellar evolution lab** in its quick-start menu and scene picker. Experiment with two stars merging, fuel exhaustion, white dwarfs, neutron stars, pulsars, core-collapse supernovae, black holes, and material falling back onto a newborn remnant. The same star mass, fuel, rotation and ejecta controls, live remnant readings, outflow tally and smooth fallback visualization are available in the demo. The other eight demo scenes remain available; the full Windows game still contains 36 scenes and the complete toolset. All nine demo scenes opened and advanced in a touch-sized Chromium browser test, and six matched stellar evolution trials reproduced the Windows solver's particle states and outcomes.
+
+## Fallback Light
 
 The full game now shows a short, continuous collapse transition when a newborn neutron star or pulsar gains enough returning mass to become a black hole. The last actual resolved compact-core positions supply a contracting, fading light echo while the black shadow becomes visible over 0.6 simulated seconds. Surrounding ejecta continue moving normally; the black hole's mass, capture radius, forces and formation time are unchanged. This is a visualization of collapse, not additional light-emitting matter. Fast graphics skips the transition, and thermal view continues to show real particle states.
 

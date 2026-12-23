@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=hot-gas-rendering) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=gas-rock-heat-exchange) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Initial Cloud Heat
+## Latest update: Gas–Rock Heat Exchange
+
+Gas transferring heat to rock now uses the masses of the two contacting parcels instead of a fixed 0.17 rock temperature multiplier. This uses the same equal-specific-heat approximation as the ocean solver. Heat exchange alone conserves mass-weighted temperature in eight unequal/equal-mass contact fixtures (within numerical precision); no change to collision forces, radiation, or phase thresholds. In the full thin-wall pressure chamber at 2 simulated seconds, 13 of 450 initially gaseous argon grains condensed rather than none previously, while the rock warmed more (mean heat index 0.1004 versus 0.0956). This is a normalized gameplay heat index, not joules or Kelvin. Unrelated ocean, cold asteroid accretion, and hydrogen-only stellar tests matched their previous particle states exactly. Both Windows and the limited browser demo have the corrected gas-contact heat exchange.
+
+## Initial Cloud Heat
 
 In the full Windows game, open **Star ignition → Scene → Initial hydrogen heat**. Start the same cloud cold (0.05), at its original heat (0.32), or hot (0.75). Mass, positions, and rotation are identical; ignition still depends on the existing gravity, gas collisions, pressure, cooling, and core thresholds. With 576 hydrogen grains, 5,000 mass, 82 u radius and 100% gravity, the cold cloud did not ignite within ten simulated seconds and had zero plasma grains; the original ignited at 1.87 seconds with 443 plasma grains at ten seconds; the hot cloud ignited at 0.87 seconds with 563 plasma grains. The original 900-tick particle state matched exactly. Heat is a normalized game index, not Kelvin; this is not a calibrated fusion model. The limited browser demo remains unchanged.
 

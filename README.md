@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=outflow-budget) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=buried-core-cooling) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Outflow Budget
+## Latest update: Buried Core Cooling
+
+Ordinary rock and iron planets now use the same local contact-based thermal shielding approach previously used in the layered Earth–Theia scene. Buried grains lose heat more slowly; exposed grains retain the original cooling rate. The accreting-rock pressure and cooling model, gaseous phases and compact stars retain their existing cooling paths. No fixed hot core, new heat source or arbitrary planet radius. In the same five-second asteroid-ocean impact, original inner iron grains (initial radius under 12 u) retained a mean heat index of 0.512 instead of 0.500, with the same 931 grains and five water-vapor grains. Desktop packaged game content and touch browser demo reproduced this result and reset successfully. Heat is a normalized game index rather than Kelvin; this is a local insulation approximation, not a geological cooling-timescale model. Both editions include the change.
+
+## Outflow Budget
 
 In the full Windows game, open **Readings → Stellar outflows** after a star begins releasing wind or a pulsar emits jets. Separate live counts and mass totals show emitted parcels, active parcels, expired parcels, and parcels swallowed by black holes. Expiration after 1.4 simulated seconds is an existing performance simplification, not physical disappearance. In the Star and ice moon scene at five simulated seconds, 50 wind parcels (0.900 mass units) had been emitted: 16 remained and 34 had expired. In Pulsar meets black hole at one second, 90 jet parcels had been emitted, 79 remained and 11 were swallowed (0.264 mass units). Counts and mass reconcile exactly to floating-point tolerance. A corrected black-hole readout now distinguishes ordinary stellar wind from pulsar jets even when both are swallowed, and the pulsar capture denominator counts only jets. That correction also applies in the limited demo; the new full-game outflow panel is not added there. All eight matched scene particle and outflow states stayed identical after two seconds, excluding the corrected observational counters. No forces, emission, or lifetime changes.
 

@@ -264,7 +264,9 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div class="field"><label for="lifeFuel">Remaining lifetime fuel</label><select id="lifeFuel"><option value="100">Young · 100%</option><option value="15">Evolved · 15%</option><option value=".08">End of life · 0.08%</option></select></div>
 <div class="field"><label for="lifeSpin">Primary rotation</label><select id="lifeSpin"><option value="0">Still</option><option value=".7">Rapid</option></select></div>
 <div class="field"><label for="lifeEjecta">Supernova launch speed</label><select id="lifeEjecta"><option value="1">Standard</option><option value=".5">Weak · 50%</option><option value=".25">Weak · 25%</option><option value="2">Strong · 200%</option></select></div>
-<p class="hint" id="lifeRead">—</p><p class="hint">Fuel exhaustion stops heating; measured contraction triggers death. Deep impacts can destabilize evolved massive stars. Young stars that truly mix and settle can become one star. This is a simplified final-stage model.</p></div>
+<div class="field"><label for="lifeRate">Lifetime fuel clock</label><select id="lifeRate"><option value="1">Normal</option><option value="10">10× aging</option><option value="100">100× aging</option></select></div>
+ <p class="hint">Change aging while the simulation runs or is paused, without restarting. Only the fuel clock speeds up; heat, gravity and orbital time keep their usual rates.</p>
+ <p class="hint" id="lifeRead">—</p><p class="hint">Fuel exhaustion stops heating; measured contraction triggers death. Deep impacts can destabilize evolved massive stars. Young stars that truly mix and settle can become one star. This is a simplified final-stage model.</p></div>
 <section id="oceanSetup" hidden>
 <div role="group" aria-label="Ocean impact tally" aria-describedby="oceanTallyHint">
 <div class="field"><span>First impact</span><span id="oceanFirstImpact">Not yet</span></div>
@@ -2768,7 +2770,7 @@ function starEnergy(w){
   let fuel=w.fuelByStar.get(g.id)??100;
   if((w.config.gravity??100)<50||m<(g.list[0]?.stellarMass??spec.mass)*.58||hot<.55||fuel<=0)continue;
   for(const p of inner)p.temp+=Math.max(0,(g.list[0]?.mergedTarget??STAR_TEMPERATURE[g.type])-p.temp)*.13;
-  fuel=Math.max(0,fuel-.022*power);w.fuelByStar.set(g.id,fuel);(w.burnedStars??=new Set()).add(g.id);
+  fuel=Math.max(0,fuel-.022*power*(w.config.preset==="stellarLife"?(Number(w.config.lifeRate)||1):1));w.fuelByStar.set(g.id,fuel);(w.burnedStars??=new Set()).add(g.id);
   radiation.push({x,y,r,power,id:g.id});
   // Low-mass outflow drawn from real outer grains; inherits local motion.
   if(w.tick%18===0&&g.list.length>0){
@@ -3804,7 +3806,7 @@ function reset(fromSlider=false){
  compressResult63="";
  trace=null;
  following=false;hover=null;run=false;carry=0;drag=null;placementNote="";track=[];lastTrail=-1;fastTo=0;
- const o={preset:kind,lifePrimary:e("lifePrimary").value,lifeCompanion:e("lifeCompanion").value,lifeFuel:e("lifeFuel").value,lifeSpin:e("lifeSpin").value,lifeEjecta:e("lifeEjecta").value,rings:R("rockRings"),rockSweep:R("rockSweep"),compactionHeat:e("rockHeatMode").value!=="off",jetStrength80:e("jetStrength80").value,boundGas78:e("boundGas78").value,boundLoad:R("boundLoad"),boundTemp80:e("boundTemp80").value,shockOn:kind!=="shockDemo"||e("shockOn").checked,depth:R("depth"),oceanState:e("oceanState").value,air:R("air"),airHeat:R("airHeat"),mixGas:e("mixGas").value,projectile:e("projectile").value,oceanImpactorSize:R("oceanImpactorSize"),oceanImpactorHeat:e("oceanImpactorHeat").value,source:e("source").value,diskGas:e("diskGas").value,diskHeat:e("diskHeat").value,debrisSource:e("debrisSource").value,riftSource:e("riftSource").value,riftDepth:e("riftDepth").value,cloudMass:e("cloudMass").value,cloudLifeRate:e("cloudLifeRate").value,cloudRadius:e("cloudRadius").value,wallDepth:e("wallDepth").value,spin:R("spin"),angle:R("angle"),speed:R("speed"),gravity:R("gravity"),impactor:e("impactor").value,atmosphere:e("atmosphere").checked};
+ const o={preset:kind,lifePrimary:e("lifePrimary").value,lifeCompanion:e("lifeCompanion").value,lifeFuel:e("lifeFuel").value,lifeSpin:e("lifeSpin").value,lifeEjecta:e("lifeEjecta").value,lifeRate:e("lifeRate").value,rings:R("rockRings"),rockSweep:R("rockSweep"),compactionHeat:e("rockHeatMode").value!=="off",jetStrength80:e("jetStrength80").value,boundGas78:e("boundGas78").value,boundLoad:R("boundLoad"),boundTemp80:e("boundTemp80").value,shockOn:kind!=="shockDemo"||e("shockOn").checked,depth:R("depth"),oceanState:e("oceanState").value,air:R("air"),airHeat:R("airHeat"),mixGas:e("mixGas").value,projectile:e("projectile").value,oceanImpactorSize:R("oceanImpactorSize"),oceanImpactorHeat:e("oceanImpactorHeat").value,source:e("source").value,diskGas:e("diskGas").value,diskHeat:e("diskHeat").value,debrisSource:e("debrisSource").value,riftSource:e("riftSource").value,riftDepth:e("riftDepth").value,cloudMass:e("cloudMass").value,cloudLifeRate:e("cloudLifeRate").value,cloudRadius:e("cloudRadius").value,wallDepth:e("wallDepth").value,spin:R("spin"),angle:R("angle"),speed:R("speed"),gravity:R("gravity"),impactor:e("impactor").value,atmosphere:e("atmosphere").checked};
  const isBound77=kind==="holeBound";followBound77=isBound77;
  e("aimRoot77").hidden=isBound77||kind==="pulsarOrbit80";e("boundHint77").hidden=!isBound77;e("boundGasRow78").hidden=!isBound77;e("boundLoadRow").hidden=e("boundTempRow80").hidden=!isBound77||o.boundGas78==="off";
  e("speed").max=isBound77?140:250;
@@ -3818,7 +3820,7 @@ function reset(fromSlider=false){
 }
 function pick(k){
  if(!["accretion", "collapseHeavy", "scaleSun", "shockDemo", "oceanImpact", "holeBound", "empty", "capture", "stellarLife"].includes(k))return;
- const requested=k;
+ const requested=k;if(k==="stellarLife")e("lifeRate").value="1";
  if(k==="oceanImpact"){e("airHeat").value=".435";e("oceanState").value="liquid";e("oceanImpactorSize").value="1";e("oceanImpactorHeat").value="cold";}
  if(k==="accretion"){
   e("rockRings").value="2";e("rockSweep").value="0";e("rockHeatMode").value="on";preferCut=true;
@@ -5816,6 +5818,7 @@ e("frontOcean").onclick=()=>startScene2("oceanImpact");
 e("rockRings").onchange=e("rockSweep").onchange=e("rockHeatMode").onchange=()=>reset();
  e("cloudLifeRate").onchange=()=>{if(w.naturalCloud){w.config.cloudLifeRate=e("cloudLifeRate").value;interp();}};
  e("lifePrimary").onchange=e("lifeCompanion").onchange=e("lifeFuel").onchange=e("lifeSpin").onchange=e("lifeEjecta").onchange=()=>reset();
+ e("lifeRate").onchange=()=>{if(kind==="stellarLife"){w.config.lifeRate=e("lifeRate").value;interp();}};
 e("warmVolatileTest").onclick=()=>{if(kind==="accretion"&&releaseWarmVolatiles(w,R("volatileLaunchSpeed"),e("volatileTemperature").value)){bodyLoad(w);interp();viewDirty=true}};
 e("settleBeforeRelease").onclick=()=>{
  if(kind!=="accretion"||w.volatileTrial)return;

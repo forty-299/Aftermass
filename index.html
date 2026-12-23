@@ -732,6 +732,7 @@ function captureCompact(w){
  const [a,b]=pair,h=a.list[0],eaten=new Set(b.list),m=a.m+b.m;
  for(const k of ["x","y","vx","vy"])h[k]=(a[k]*a.m+b[k]*b.m)/m;
  h.mass=m;h.px=h.x;h.py=h.y;
+ if(b.hole)for(const key of ["jetGrains","jetMass","windGrains","windMass"])if(b.list[0][key])h[key]=(h[key]??0)+b.list[0][key];
  removeAccreted(w,eaten,h);
  w.hasPulsars=w.v.some(p=>p.stellarType==="pulsar"&&!p.noHeat);
  w.hasCompact=w.v.some(p=>p.compact);
@@ -1846,6 +1847,20 @@ function measureRift(w){
  z.fractured=w.bonds.reduce((n,b)=>n+(!b.b&&w.v[b.i]?.g===0&&w.v[b.j]?.g===0?1:0),0);
  z.events=z.events.filter(m=>w.tick-m.t<150);
 }
+// Track real emitted and retired low-mass outflow parcels. Counts are
+// observations only; never feed them back into the solver.
+function outflowRecord(w,type,event,mass){
+ if(type!=="wind"&&type!=="jet")return;
+ const budget=w.outflowBudget??(w.outflowBudget={});
+ const b=budget[type]??(budget[type]={emitted:0,emittedMass:0,expired:0,expiredMass:0,captured:0,capturedMass:0});
+ b[event]++;b[event+"Mass"]+=mass;
+}
+function outflowRead(w,type){
+ const b=w.outflowBudget?.[type]??{emitted:0,emittedMass:0,expired:0,expiredMass:0,captured:0,capturedMass:0};
+ let active=0,activeMass=0;
+ for(const p of w.jets||[])if(p.species===type){active++;activeMass+=particleMass(p);}
+ return {...b,active,activeMass};
+}
 const JET_AGE=126;
 function emitAndMoveJets(w){
  const jets=w.jets??(w.jets=[]),strong=w.config.jetStrength80!=="classic";
@@ -1858,6 +1873,7 @@ function emitAndMoveJets(w){
     const a=start+(jitter-.5)*.095,dx=d*Math.cos(a),dy=d*Math.sin(a),speed=(strong?492+22*jitter:395+22*jitter)*Math.sqrt(Math.max(1,(w.config.gravity??100)/100));
     jets.push({id:-(w.jetSerial=(w.jetSerial??0)+1),g:3,mat:"gas",phase:"plasma",species:"jet",mass:m,temp:1,
      x:p.x+dx*12,y:p.y+dy*12,vx:p.vx+dx*speed,vy:p.vy+dy*speed,born:w.tick});
+    outflowRecord(w,"jet","emitted",m);
    }
    p.mass-=2*m;
   }
@@ -1866,11 +1882,11 @@ function emitAndMoveJets(w){
  const batches=holes.length?new Map():null;
  for(let i=jets.length-1;i>=0;i--){
   const p=jets[i],age=w.tick-p.born;
-  if(age>=JET_AGE){jets[i]=jets[jets.length-1];jets.pop();continue;}
+  if(age>=JET_AGE){outflowRecord(w,p.species,"expired",particleMass(p));jets[i]=jets[jets.length-1];jets.pop();continue;}
   const h=batches?firstCrossedHole(p,holes,STELLAR.blackHole.r):null;
   if(h){
    if(!batches.has(h))batches.set(h,[]);
-   batches.get(h).push(p);jets[i]=jets[jets.length-1];jets.pop();continue;
+   batches.get(h).push(p);outflowRecord(w,p.species,"captured",particleMass(p));jets[i]=jets[jets.length-1];jets.pop();continue;
   }
   p.x+=p.vx*DT;p.y+=p.vy*DT;p.temp=Math.max(.12,p.temp-DT*.37);
   p.phase=p.temp>=.59?"plasma":"gas";
@@ -1879,8 +1895,10 @@ function emitAndMoveJets(w){
  if(batches)for(const [h,grains] of batches){
   const c=bulk([h,...grains]);
   h.mass=c.m;h.vx=c.vx;h.vy=c.vy;h.x=h.px=c.x;h.y=h.py=c.y;
-  h.jetGrains=(h.jetGrains??0)+grains.length;
-  h.jetMass=(h.jetMass??0)+grains.reduce((m,p)=>m+particleMass(p),0);
+  for(const p of grains){
+   const key=p.species==="wind"?"wind":p.species==="jet"?"jet":null;
+   if(key){h[key+"Grains"]=(h[key+"Grains"]??0)+1;h[key+"Mass"]=(h[key+"Mass"]??0)+particleMass(p);}
+  }
  }
 
 }
@@ -2494,6 +2512,7 @@ function starEnergy(w){
     donor.mass-=mass;
     (w.jets??(w.jets=[])).push({id:-(w.jetSerial=(w.jetSerial??0)+1),g:3,mat:"gas",phase:"plasma",species:"wind",mass,temp:donor.temp,
      x:donor.x+dx*7,y:donor.y+dy*7,vx:donor.vx+dx*speed,vy:donor.vy+dy*speed,born:w.tick});
+    outflowRecord(w,"wind","emitted",mass);
    }
   }
  }
@@ -3090,7 +3109,7 @@ function probe(){
  }
  if(hole){
   const origin=hole.bornHole?"formed in sim":"placed";
-  label.textContent="Black hole · "+origin+" · mass "+Math.round(hole.mass).toLocaleString("en-US")+" · "+Math.round(Math.hypot(hole.vx,hole.vy))+" u/s"+(hole.jetGrains?" · Pulsar jets: "+hole.jetGrains.toLocaleString("en-US")+" ("+hole.jetMass.toFixed(2)+" mass)":"");
+  label.textContent="Black hole · "+origin+" · mass "+Math.round(hole.mass).toLocaleString("en-US")+" · "+Math.round(Math.hypot(hole.vx,hole.vy))+" u/s"+(hole.jetGrains?" · Pulsar jets: "+hole.jetGrains.toLocaleString("en-US")+" ("+hole.jetMass.toFixed(2)+" mass)":"")+(hole.windGrains?" · Star wind: "+hole.windGrains.toLocaleString("en-US")+" ("+hole.windMass.toFixed(2)+" mass)":"");
  }else{
   let nearest=null,d2=Math.max(5,12/sc())**2;
   for(const p of w.v){
@@ -3407,7 +3426,7 @@ function interp(){
  if(kind==="capture"){
   const h=w.v.find(p=>p.stellarType==="blackHole"),n=h?.jetGrains??0;
   e("metricLabel").textContent="Pulsar jets caught";
-  e("visc").textContent=n+" / "+(w.jetSerial??0);
+  e("visc").textContent=n+" / "+(w.outflowBudget?.jet?.emitted??0);
   const summary=w.capture?"Pulsar captured at "+w.capture.time.toFixed(2)+" s. Merged mass: "+w.capture.mass.toFixed(1)+" u. ":
    "Try aim 40 for a grazing pass or 0 for a head-on run. ";
   e("status").textContent=summary+"Jet mass added: "+(h?.jetMass??0).toFixed(3)+" u. This counts only jet material.";

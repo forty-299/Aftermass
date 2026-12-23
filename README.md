@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=stellar-irradiation) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=pulsar-shadows) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Stellar Irradiation
+## Latest update: Pulsar Shadows
+
+Dense matter between a pulsar and another object now attenuates the existing heat and wind. A lightweight angular/radial column model measures the mass actually in the way, so a rock shield or dense gas cloud can reduce exposure; material behind the receiving grain cannot shield it. No static protective ring, forced collision or change to jet particles. Try Blank sim: place a pulsar, two asteroids on opposite sides, and a third asteroid in the path of one. At 0.2 simulated seconds in the desktop test, the exposed asteroid reached a mean heat index of 0.151 while the screened asteroid remained at 0.107 (initial 0.105); before this update both reached about 0.166. The touch demo reproduced this outcome. In isolated tests a dense nitrogen screen reduced the wind kick more than a thin screen, while matter behind the target had no effect. This is a coarse game-unit opacity approximation, not measured astrophysical radiation transport. Both editions include the change; unrelated accretion, ocean, layered Theia, binary, ignition and black-hole orbit test states stayed identical at two seconds.
+
+## Stellar Irradiation
 
 Spawned particle-built stars can now absorb radiation and wind from other stars and pulsars instead of being immune to it. The source still cannot heat itself through this external-radiation path, and the wind acceleration of dense stellar parcels is reduced according to their mass. Radiation no longer cools grains already above its heating ceiling. In Blank sim, place a red dwarf and a pulsar near each other and advance one simulated second. In the matched desktop test the dwarf's mean heat index rose from 0.729 in the previous build to 0.887, with the side facing the pulsar hotter than the opposite side (0.938 versus 0.818). The touch demo also showed heating. This uses schematic game-unit irradiation and wind, not calibrated radiation transport. The separate binary-star, cold accretion, ocean, layered Theia, and capture regression states stayed identical after two seconds; the pulsar rift scene remained finite. Both editions include the fix.
 

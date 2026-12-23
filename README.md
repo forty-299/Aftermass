@@ -10,7 +10,11 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 35 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Continuous Moon Orbit
+## Latest update: Interior Cooling
+
+In the full Windows layered Earth–Theia challenge, condensed rock and iron shield one another from direct cooling based on their current local contacts, not the starting layer or a target shape. Exposed grains cool at the previous rate; buried grains still exchange heat with neighboring grains and lose a small amount directly. This is a local thermal approximation, not a calibrated pressure/melting-point model. The Scene readout shows the mass-weighted heat indices of the surviving original Earth core, mantle and crust material (0–1 simulation units, not degrees). In matched heavy Theia trials at 20 simulated seconds, Earth's original inner core retained 0.434 versus 0.222 before, and mantle 0.379 versus 0.184. Neither trial confirmed a moon. The limited browser demo remains unchanged.
+
+## Continuous Moon Orbit
 
 In the full Windows Earth–Theia challenge, the orbit meter starts only after a separate bound fragment meets the existing mixed-material and mass criteria. Previous motion of an intact impactor does not count, and losing qualification clears that fragment's live progress. The Scene readout also shows how long it has qualified; the trial record keeps the best qualified sweep. No gravity, collision, heat or particle changes. The limited browser demo remains unchanged.
 

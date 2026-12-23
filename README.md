@@ -10,7 +10,13 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has eight scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Stable Stellar Mergers
+## Latest update: Nova Remnants
+
+The full game now shows **Readings → Stellar remnants** after the latest nova or envelope-shedding event. It tracks the original ejected parcels (including ones outside the camera), their launch mass, the fraction swallowed by black holes, current surviving remnant mass, and the real RMS spread of remaining ejecta. It does not label far-away material as permanently escaped. A new event or Reset starts a fresh record. Solar wind and jet outflows are still counted separately; adding unrelated material to a newborn black hole grows it without counting that material as original nova ejecta.
+
+In the Stellar evolution lab, a blue supergiant starting at 0.08% fuel collapsed into a black hole after 0.33 simulated seconds. Of 248 actual ejected grains, 154 fell back into the hole by five seconds, leaving 94 in the simulation. The black hole grew from 11,520 to 26,721 game mass units; about 62% of launched ejecta mass had been recaptured. At ten seconds, 193 of the 248 were swallowed. A matched evolved blue-star pair left a neutron star with 248 ejecta grains still present at ten seconds, while a depleted yellow dwarf left a white dwarf with an expanding nebula. These are measured sandbox outcomes, not calibrated astrophysical predictions. No forces, event thresholds, or particle states changed. The limited browser demo remains unchanged.
+
+## Stable Stellar Mergers
 
 In **Stellar evolution lab**, young stars can now actually become one surviving star rather than retaining two independent stellar identities inside the same mixed body. A merger requires prior real particle contact, closely overlapping centers, at least 55% local mixing relative to the smaller star's mass, low relative center velocity and a coarse game-gravity binding check for nine consecutive observations. Breaking those conditions resets the hold. The conversion changes the identity of the original live grains, not their positions, mass, velocities, temperatures or phases. Remaining fuel is mass-weighted, the progenitor mass estimate is combined, the existing heat targets are averaged, and cross-source pressure blends gradually into the internal-star pressure. Orbit selection and stellar fuel readings recognize the combined body.
 

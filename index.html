@@ -247,7 +247,7 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <aside class="panel" aria-labelledby="drawerTitle">
 <div class="phead"><h2 id="drawerTitle">Scene setup</h2><button id="dismissDrawer" aria-label="Close inspector">×</button></div>
 <div class="drawer" id="drawerScene">
-<select aria-label="Scene" id="scenePick"><option value="collapseHeavy" selected>Black hole formation</option><option value="scaleSun">Solar Sandbox · 100:1</option><option value="shockDemo">Supernova shockwave</option><option value="oceanImpact">Asteroid hits ocean</option><option value="holeBound">Asteroid breaks into orbit</option><option value="capture">Pulsar meets black hole</option><optgroup label="Stars &amp; gas"></optgroup><optgroup label="Impacts &amp; orbits"><option value="accretion">Asteroid accretion</option></optgroup><optgroup label="Sandbox &amp; tests"><option value="empty">Blank sim</option></optgroup></select>
+<select aria-label="Scene" id="scenePick"><option value="collapseHeavy" selected>Black hole formation</option><option value="scaleSun">Solar Sandbox · 100:1</option><option value="shockDemo">Supernova shockwave</option><option value="oceanImpact">Asteroid hits ocean</option><option value="holeBound">Asteroid breaks into orbit</option><option value="capture">Pulsar meets black hole</option><optgroup label="Stars &amp; gas"><option value="stellarLife">Stellar evolution lab</option></optgroup><optgroup label="Impacts &amp; orbits"><option value="accretion">Asteroid accretion</option></optgroup><optgroup label="Sandbox &amp; tests"><option value="empty">Blank sim</option></optgroup></select>
 <div class="stack">
 <label for="advanceDuration">Simulated time to advance</label>
 <select id="advanceDuration" aria-describedby="advanceHint">
@@ -258,6 +258,13 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <button id="advanceOne" type="button">Advance 1 simulated second</button>
 <p id="advanceHint" class="hint">The simulation pauses at the target time. Tap again to stop early.</p>
 </div>
+<div id="stellarLifeSetup" hidden>
+<div class="field"><label for="lifePrimary">Primary star</label><select id="lifePrimary"><option value="yellowDwarf">Yellow dwarf</option><option value="redDwarf">Red dwarf</option><option value="redGiant">Red giant</option><option value="blueStar">Blue main-sequence</option><option value="blueGiant">Blue giant</option><option value="redSupergiant">Red supergiant</option><option value="blueSupergiant">Blue supergiant</option></select></div>
+<div class="field"><label for="lifeCompanion">Companion</label><select id="lifeCompanion"><option value="none">None</option><option value="yellowDwarf">Yellow dwarf</option><option value="blueStar">Blue main-sequence</option><option value="blueGiant">Blue giant</option><option value="whiteDwarf">White dwarf</option></select></div>
+<div class="field"><label for="lifeFuel">Remaining lifetime fuel</label><select id="lifeFuel"><option value="100">Young · 100%</option><option value="15">Evolved · 15%</option><option value=".08">End of life · 0.08%</option></select></div>
+<div class="field"><label for="lifeSpin">Primary rotation</label><select id="lifeSpin"><option value="0">Still</option><option value=".7">Rapid</option></select></div>
+<div class="field"><label for="lifeEjecta">Supernova launch speed</label><select id="lifeEjecta"><option value="1">Standard</option><option value=".5">Weak · 50%</option><option value=".25">Weak · 25%</option><option value="2">Strong · 200%</option></select></div>
+<p class="hint" id="lifeRead">—</p><p class="hint">Fuel exhaustion stops heating; measured contraction triggers death. Deep impacts can destabilize evolved massive stars. Young stars that truly mix and settle can become one star. This is a simplified final-stage model.</p></div>
 <section id="oceanSetup" hidden>
 <div role="group" aria-label="Ocean impact tally" aria-describedby="oceanTallyHint">
 <div class="field"><span>First impact</span><span id="oceanFirstImpact">Not yet</span></div>
@@ -363,7 +370,7 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div class="presets"><button id="lightRun">Run light cloud</button><button id="heavyRun">Run heavy cloud</button></div>
 <div class="field"><label for="cloudMass">Hydrogen mass</label><select id="cloudMass"><option value="1200">Light · 1,200</option><option value="3500">Medium · 3,500</option><option value="4250">Dense · 4,250</option><option value="5000" selected>Heavy · 5,000</option><option value="7500">Massive · 7,500</option></select></div>
 <div class="field"><label for="cloudRadius">Cloud radius</label><select id="cloudRadius"><option value="74">74 u</option><option value="82" selected>82 u</option><option value="102">102 u</option></select></div>
-<p class="hint">Start with 576 warm hydrogen grains. A hot, dense core can ignite. Its glow responds to temperature, not a star type assigned on birth. Use Add orbit to launch a planet without resetting.</p></div>
+<input type="hidden" id="cloudLifeRate" value="1"><p class="hint" id="cloudCaptureRead">576 remaining · 0 swallowed.</p></div>
 <div id="pressureSetup" hidden><div class="field"><label for="wallDepth">Wall</label><select id="wallDepth"><option value="thin">Thin</option><option value="thick">Thick</option></select></div><button id="pressurePulse">Compress once</button><p class="hint">Each wall starts with the same gas. Reset to repeat. Try both walls with the same squeeze.</p></div>
 <div id="interiorKey" hidden>
  <strong>Planet layers</strong>
@@ -422,7 +429,32 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div class="field"><span>Hydrogen &amp; helium</span><output id="diskGasRead"></output></div>
 </div>
 <button id="diskFollow" aria-pressed="false" hidden>Follow body</button>
-</section><dl class="telemetry" aria-label="Simulation readings"><div><dt>Particles</dt><dd id="count">—</dd></div><div><dt>Molten</dt><dd id="melt">—</dd></div><div><dt id="metricLabel">Body shape</dt><dd id="visc">—</dd></div><div id="phaseRoot" hidden><dt>Water · Gas · Plasma</dt><dd id="phases">—</dd></div><div id="silicateRoot" hidden><dt>Rock vapor</dt><dd id="silicateCount">—</dd></div><div id="condRoot" hidden><dt>Ice · Frost · Liquefied gas</dt><dd id="condensed">—</dd></div></dl><aside id="oceanRead" hidden>
+</section><dl class="telemetry" aria-label="Simulation readings"><div><dt>Particles</dt><dd id="count">—</dd></div><div><dt>Molten</dt><dd id="melt">—</dd></div><div><dt id="metricLabel">Body shape</dt><dd id="visc">—</dd></div><div id="phaseRoot" hidden><dt>Water · Gas · Plasma</dt><dd id="phases">—</dd></div><div id="silicateRoot" hidden><dt>Rock vapor</dt><dd id="silicateCount">—</dd></div><div id="condRoot" hidden><dt>Ice · Frost · Liquefied gas</dt><dd id="condensed">—</dd></div></dl><section class="divider" id="stellarFuelRead" hidden><h3 class="sectionLabel">Stellar lifetime fuel</h3><p class="hint" id="stellarFuelLine">—</p><p class="hint">Final-stage evolution uses fuel exhaustion, actual contraction and mass; game units, not an astrophysical stellar structure model.</p></section><section class="divider" id="novaRead" hidden aria-labelledby="novaHeading">
+<h3 class="sectionLabel" id="novaHeading">Stellar remnants · latest event</h3>
+<p class="hint" id="novaEvent">—</p>
+<div class="field"><span>Original core mass</span><output id="novaCoreStart">—</output></div>
+<div class="field"><span>Remnant mass now</span><output id="novaCoreNow">—</output></div>
+<div class="field"><span>Ejecta at launch</span><output id="novaLaunch">—</output></div>
+<div class="field"><span>Ejecta still present</span><output id="novaPresent">—</output></div>
+<div class="field"><span>Ejecta swallowed</span><output id="novaCaptured">—</output></div>
+<div class="field" id="novaSettledRow" hidden><span>Ejecta settled on core</span><output id="novaSettled">—</output></div>
+<p class="hint" id="novaLaterCollapse" hidden></p>
+<div class="field"><span>Ejecta RMS radius</span><output id="novaSpread">—</output></div>
+<p class="hint">Counts and original launch mass follow actual parcels, even outside the view. Remnant mass is current and includes later accretion. Radius is relative to the surviving remnant (or moving launch center if gone), not an escape test. Reset or a later nova starts a new record.</p>
+</section><section id="outflowRead" hidden aria-labelledby="outflowHeading">
+<h3 id="outflowHeading" class="sectionLabel">Stellar outflows</h3>
+<div id="windBudget" hidden><strong>Star wind</strong>
+<div class="field"><span>Emitted</span><output id="windEmitted">—</output></div>
+<div class="field"><span>Still in simulation</span><output id="windActive">—</output></div>
+<div class="field"><span>Lifetime ended</span><output id="windExpired">—</output></div>
+<div class="field"><span>Swallowed by black holes</span><output id="windCaptured">—</output></div></div>
+<div id="jetBudget" hidden><strong>Pulsar jets</strong>
+<div class="field"><span>Emitted</span><output id="jetEmitted">—</output></div>
+<div class="field"><span>Still in simulation</span><output id="jetActive">—</output></div>
+<div class="field"><span>Lifetime ended</span><output id="jetExpired">—</output></div>
+<div class="field"><span>Swallowed by black holes</span><output id="jetCaptured">—</output></div></div>
+<p class="hint">Parcel count · mass in game units. Wind and jet parcels expire after 1.4 simulated seconds to limit lag. Reset clears the totals. Gravity, radiative heating and all other material are separate.</p>
+</section><aside id="oceanRead" hidden>
 <div class="eyebrow">IMPACT MONITOR</div>
 <strong id="stage32"></strong>
 <div class="phaseBar"><i id="seaLiquid"></i><i id="seaSteam"></i><i id="seaIce"></i></div>
@@ -464,7 +496,7 @@ body:is(.closed,.clean) #rockMeter{display:none}
   <div class="titleMain">
    <div class="titleKicker"><svg width="36" height="28" viewBox="0 0 36 28" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="18" cy="14" r="10"/><ellipse cx="18" cy="14" rx="18" ry="4" transform="rotate(-28 18 14)"/><circle cx="31" cy="5" r="2" stroke="none" fill="currentColor"/></svg>BROWSER DEMO · MAGMA</div>
    <h2 id="titleName">AFTERMASS</h2>
-   <p>Build a planet from cold asteroids, then look inside as its rocky center melts.</p>
+   <p>Build a planet from cold asteroids or explore how colliding stars merge, explode and collapse.</p>
    <div class="titleActions"><a href="https://github.com/forty-299/Aftermass#play" style="color:#ffd6ac;align-self:center">Get the full Windows game</a>
     <button type="button" id="enterSandbox" class="primary" autofocus>Play sandbox</button>
     <button type="button" id="titleTutorial">Tutorial</button>
@@ -474,7 +506,7 @@ body:is(.closed,.clean) #rockMeter{display:none}
     <span>Quick start</span>
     <button id="frontRock"><i></i>Asteroid accretion</button>
     <button id="frontOcean"><i></i>Asteroid hits ocean</button>
-    <button id="frontJet" hidden><i></i>Pulsar orbit</button>
+    <button id="frontJet"><i></i>Stellar evolution lab</button>
     <button id="frontNova"><i></i>Black hole formation</button>
     <button id="titleScale72"><i></i>Solar Sandbox · 100:1</button>
    </div>
@@ -558,7 +590,7 @@ function toughness(p){
 function solid(t){let z=clamp((.68-t)/.46,0,1);return z*z*(3-2*z);}
 const COLLAPSE_SCENES=new Set(["collapseLight","collapseHeavy","collapsePulsar","shockDemo"]);
 const NOVA_SCENES=new Set(["kilo","kiloLight","supernova",...COLLAPSE_SCENES]);
-const PRESETS={accretion:{angle:0,speed:0,gravity:100},interior:{angle:87,speed:145,gravity:100,spin:.15},pulsarOrbit80:{angle:0,speed:127,gravity:100},scaleSun:{angle:0,speed:0,gravity:100},shockDemo:{angle:0,speed:0,gravity:100},protoDisk:{angle:0,speed:0,gravity:100,diskGas:"full",diskHeat:"151"},pulsarDebris:{angle:0,speed:0,gravity:100,debrisSource:"on"},holeFlyby:{angle:68,speed:105,gravity:100},holeBound:{angle:0,speed:91,gravity:100},kiloLight:{angle:0,speed:184,gravity:100},collapseLight:{angle:0,speed:0,gravity:100},collapsePulsar:{angle:0,speed:0,gravity:100},collapseHeavy:{angle:0,speed:0,gravity:100},oceanImpact:{angle:23,speed:225,gravity:100},capture:{angle:40,speed:190,gravity:100},sandbox:{angle:0,speed:0,gravity:100},strike:{angle:0,speed:240,gravity:100},vaporLab:{angle:8,speed:178,gravity:100},rift:{angle:0,speed:0,gravity:100},collapseGas:{angle:0,speed:0,gravity:100},starlab:{angle:0,speed:0,gravity:100},kilo:{angle:0,speed:184,gravity:100},supernova:{angle:0,speed:158,gravity:100},binary:{angle:14,speed:154,gravity:400},pressure:{angle:0,speed:0,gravity:0},theia:{angle:87,speed:145,gravity:100,spin:0.15},empty:{angle:0,speed:0,gravity:100},forge:{angle:0,speed:0,gravity:400},orbit:{angle:0,speed:61},asteroid:{angle:16,speed:229},warm:{angle:27,speed:180,gravity:400},cold:{angle:27,speed:45},bench:{angle:0,speed:0},collapse:{angle:0,speed:0},materials:{angle:21,speed:193}};
+const PRESETS={stellarLife:{angle:0,speed:120,gravity:100},accretion:{angle:0,speed:0,gravity:100},interior:{angle:87,speed:145,gravity:100,spin:.15},pulsarOrbit80:{angle:0,speed:127,gravity:100},scaleSun:{angle:0,speed:0,gravity:100},shockDemo:{angle:0,speed:0,gravity:100},protoDisk:{angle:0,speed:0,gravity:100,diskGas:"full",diskHeat:"151"},pulsarDebris:{angle:0,speed:0,gravity:100,debrisSource:"on"},holeFlyby:{angle:68,speed:105,gravity:100},holeBound:{angle:0,speed:91,gravity:100},kiloLight:{angle:0,speed:184,gravity:100},collapseLight:{angle:0,speed:0,gravity:100},collapsePulsar:{angle:0,speed:0,gravity:100},collapseHeavy:{angle:0,speed:0,gravity:100},oceanImpact:{angle:23,speed:225,gravity:100},capture:{angle:40,speed:190,gravity:100},sandbox:{angle:0,speed:0,gravity:100},strike:{angle:0,speed:240,gravity:100},vaporLab:{angle:8,speed:178,gravity:100},rift:{angle:0,speed:0,gravity:100},collapseGas:{angle:0,speed:0,gravity:100},starlab:{angle:0,speed:0,gravity:100},kilo:{angle:0,speed:184,gravity:100},supernova:{angle:0,speed:158,gravity:100},binary:{angle:14,speed:154,gravity:400},pressure:{angle:0,speed:0,gravity:0},theia:{angle:87,speed:145,gravity:100,spin:0.15},empty:{angle:0,speed:0,gravity:100},forge:{angle:0,speed:0,gravity:400},orbit:{angle:0,speed:61},asteroid:{angle:16,speed:229},warm:{angle:27,speed:180,gravity:400},cold:{angle:27,speed:45},bench:{angle:0,speed:0},collapse:{angle:0,speed:0},materials:{angle:21,speed:193}};
 // Only immutable seed geometry is cached. Each body receives fresh tuples,
  // never shared velocities, temperatures, IDs, links, or live particles.
 const diskSeedCache=new Map();
@@ -741,15 +773,92 @@ function captureCompact(w){
  if(bodies.length>2)captureCompact(w);
 }
 
-function removeAccreted(w,eaten,h){
+function removeAccreted(w,eaten,h,settled=false){
  const old=w.v;
+ const ledger=w.novaRead;
+ if(ledger)for(const p of eaten.keys()){
+  if(ledger.ejecta.has(p)){if(settled){ledger.settledCount++;ledger.settledMass+=ledger.ejecta.get(p);}else{ledger.capturedCount++;ledger.capturedMass+=ledger.ejecta.get(p);}ledger.ejecta.delete(p);}
+  ledger.remnant.delete(p);
+ }
  w.v=old.filter(p=>!eaten.has(p));
+ // Natural cloud membership follows surviving original parcels rather than
+ // recycled array indices. A swallowed parcel cannot contribute light,
+ // a launch center or a new outward crossing after capture.
+ if(w.cloudParticles){
+  const live=w.cloudParticles.filter(p=>!eaten.has(p));
+  if(settled)w.cloudTransformed=(w.cloudTransformed??0)+w.cloudParticles.length-live.length;
+  else w.cloudCaptured=(w.cloudCaptured??0)+w.cloudParticles.length-live.length;
+  w.cloudParticles=live;
+  if(w.protoInside)for(const p of eaten.keys())w.protoInside.delete(p);
+ }
  w.links.clear();
  w.bonds=w.bonds.filter(b=>b.b&&!eaten.has(old[b.i])&&!eaten.has(old[b.j]));
  w.v.forEach((p,i)=>p.id=i);
  for(const b of w.bonds){b.i=old[b.i].id;b.j=old[b.j].id;w.links.add(pairKey(b.i,b.j))}
  if(w.orbits)for(const o of w.orbits){const removed=o.host.find(p=>eaten.has(p));if(removed)o.host=[h instanceof Map?h.get(removed):h]}
  if(trace&&eaten.has(trace.p))trace=null;
+}
+// Gas fallback onto newborn neutron-star surfaces. The model uses a softened
+// escape energy approximation and a swept crossing, not a distance timer.
+function compactFallback(w){
+ const rem=w.novaRead,gravityScale=(w.config.gravity??100)/100;
+ if(gravityScale<=0)return;
+ const groups=new Map();
+ for(const p of w.v)if(p.bornNeutron&&p.compact){
+  if(!groups.has(p.objectId))groups.set(p.objectId,[]);
+  groups.get(p.objectId).push(p);
+ }
+ if(!groups.size){w.hasFallbackCore=false;return;}
+ const bodies=[...groups.values()].map(core=>{
+  const c=bulk(core);
+  return {core,...c,grains:[],reach:Math.max(...core.map(h=>Math.hypot(h.x-c.x,h.y-c.y)+Math.hypot(h.vx-c.vx,h.vy-c.vy)*DT))+4.3};
+ }),R=4.3,taken=new Map();
+ for(const p of w.v){
+  if(p.compact||p.stellarModel||p.stellarType||p.mat!=="gas")continue;
+  let first=Infinity,host=null;
+  for(const c of bodies){
+   const x=p.x-c.x,y=p.y-c.y,u=p.vx-c.vx,v=p.vy-c.vy,d2=x*x+y*y,k=u*u+v*v,q=x*u+y*v;
+   // Only gravitationally bound gas intersecting an inward swept surface
+   // thermalizes there. Wide and unbound flybys remain ordinary particles.
+   if(q>0||k>=990*gravityScale*c.m/Math.sqrt(d2+480))continue;
+   if(d2>(c.reach+Math.sqrt(k)*DT)**2)continue;
+   // Test the real resolved core grains at the existing solid/gas contact
+   // radius, rather than a nominal point-source radius.
+   for(const h of c.core){
+    const x=p.x-h.x,y=p.y-h.y,u=p.vx-h.vx,v=p.vy-h.vy,k=u*u+v*v,q=x*u+y*v,d=x*x+y*y-R*R,disc=q*q-k*d;
+    if(q>0||d>0&&(q>=0||!k||disc<0))continue;
+    const t=d<=0?0:d/(-q+Math.sqrt(disc));
+    if(t<=DT&&(t<first||t===first&&c.core[0].objectId<host.core[0].objectId)){host=c;first=t;}
+   }
+  }
+  if(host){host.grains.push(p);taken.set(p,host.core[0]);}
+ }
+ if(!taken.size)return;
+ for(const c of bodies)if(c.grains.length){
+  const all=bulk(c.core.concat(c.grains)),scale=all.m/c.m,dx=all.x-c.x,dy=all.y-c.y,dvx=all.vx-c.vx,dvy=all.vy-c.vy;
+  // Preserve the existing geometry and internal velocity differences.
+  // Infall's unresolved relative bulk kinetic energy is dissipated.
+  for(const p of c.core){p.mass=particleMass(p)*scale;p.x+=dx;p.y+=dy;p.px+=dx;p.py+=dy;p.vx+=dvx;p.vy+=dvy;}
+ }
+ removeAccreted(w,taken,taken,true);
+ for(const c of bodies)if(c.grains.length){
+  const before=bulk(c.core);if(before.m<REMNANT_LIMIT)continue;
+  // Apply the same game support limit to the now heavier neutron star.
+  // The surrounding unaccreted envelope remains in the particle solver.
+  const h=c.core.find(p=>p.stellarType)||c.core[0],objectId=h.objectId,others=new Set(c.core.filter(p=>p!==h));
+  // Presentation snapshot only: record the actual resolved core immediately
+  // before it becomes a point. Keep no old particle references except the hole.
+  const fromType=h.compact,coreEcho=c.core.map(p=>[p.x-before.x,p.y-before.y]);
+  (w.fallbackLight??=[]).push({hole:h,tick:w.tick,coreEcho,fromType});
+  for(const field of Object.keys(h))if(field!=="id")delete h[field];
+  Object.assign(h,{x:before.x,y:before.y,px:before.x,py:before.y,ox:before.x,oy:before.y,vx:before.vx,vy:before.vy,mass:before.m,mat:"iron",temp:.12,stellarType:"blackHole",g:2,objectId,rubble:true,bornHole:true,shade:.5,rad:0});
+  const tracked=rem&&c.core.some(p=>rem.remnant.has(p));
+  removeAccreted(w,others,h);
+  if(tracked){rem.remnant.add(h);rem.collapse={time:w.time,mass:before.m,fromType};}
+  w.hasHoles=true;
+ }
+ w.hasFallbackCore=w.v.some(p=>p.bornNeutron&&p.compact);
+ w.hasCompact=w.v.some(p=>p.compact);w.hasPulsars=w.v.some(p=>p.stellarType==="pulsar"&&!p.noHeat);
 }
 function firstCrossedHole(p,holes,R){
  const preferred=(h,b)=>h.mass!==b.mass?h.mass>b.mass:
@@ -1210,6 +1319,21 @@ function create(config){
  const w={loose,materials,time:0,tick:0,contactTick:-1,lastBrush:0,config:{...config},bonds:[],links:new Set(),pairs:[],v:[]};
  if(config.preset==="protoDisk"){diskSeed(w);return w;}
  if(config.preset==="accretion")return rubbleSeed(w,config.rings);
+ if(config.preset==="stellarLife"){
+  const a=config.lifePrimary||"yellowDwarf",b=config.lifeCompanion||"none";
+  const r=OBJECTS[a].r,s=b==="none"?0:OBJECTS[b].r,gap=r+s+48;
+  placeObject(w,a,b==="none"?0:-gap*.5,0);
+  const primary=w.v.slice(),c=bulk(primary),spin=Number(config.lifeSpin||0);
+  for(const p of primary){p.vx=-(p.y-c.y)*spin;p.vy=(p.x-c.x)*spin;}
+  w.fuelByStar=new Map([[primary[0].objectId,Number(config.lifeFuel??100)]]);
+  if(b!=="none"){const first=w.v.length;placeObject(w,b,gap*.5,config.angle||0);
+   const secondary=w.v.slice(first);const m=bulk(secondary).m,all=c.m+m,v=config.speed??120;
+   for(const p of primary)p.vx+=v*m/all;
+   for(const p of secondary)p.vx-=v*c.m/all;
+   if(STAR_POWER[b])w.fuelByStar.set(secondary[0].objectId,Number(config.lifeFuel??100));
+  }
+  return w;
+ }
  const random=rng(19027);
  if(config.preset==="theia")w.impactMap=new Map();
  if(config.preset==="oceanImpact"){
@@ -1522,7 +1646,7 @@ function orbitCenterOptions(){
  const s=e("orbitCenter"),groups=orbitGroups(w),old=w.orbitCenter||"auto";
  const names=groups.map(q=>{
   const text=q.tag?e("objectChoice").querySelector('option[value="'+q.tag+'"]')?.textContent:q.formed?(w.star?.lit?"Naturally formed star":"Hydrogen cloud"):null;
-  return [q.id,(text||"Body")+" · "+q.id];
+  return [q.id,(q.ps[0]?.mergedProgenitor?"Merged star":text||"Body")+" · "+q.id];
  });
  const sig=JSON.stringify(names);
  if(s.dataset.list!==sig){
@@ -1742,6 +1866,12 @@ function stellarContactHeat(p,q,shock){
 function stellarBlue(p){
  return clamp(((p.stellarHeat||0)*Math.max(0,p.temp-.64)/.36-.04)/.35,0,1);
 }
+function stellarRepulsion(w,p,q){
+ if(p.objectId!==q.objectId)return .16;
+ if(p.mergeTick!==undefined&&p.mergeTick===q.mergeTick&&p.mergeFrom!==q.mergeFrom)
+  return mix(.16,.62,clamp((w.tick-p.mergeTick)/180,0,1));
+ return .62;
+}
 function gasPressure(w){
  const sz=26,grid=new Map(), radius=25,particles=w.jets?.length?w.v.concat(w.jets):w.v;
  for(const p of particles){const z=key(Math.floor(p.x/sz),Math.floor(p.y/sz));if(!grid.has(z))grid.set(z,[]);grid.get(z).push(p);}
@@ -1755,7 +1885,7 @@ function gasPressure(w){
    const nx=dx/d,ny=dy/d,normal=(p.vx-q.vx)*nx+(p.vy-q.vy)*ny;
    if(q.mat==="gas"){
     if(w.hydro&&fluidGas(p)&&fluidGas(q)){gasPair(p,q,d,nx,ny,normal);continue;}
-    const pd=(1-d/radius), pressure=DT*235*pd*pd*(.63+p.temp+q.temp)*(p.phase==="plasma"||q.phase==="plasma"?1.45:1)*(p.species==="hydrogen"&&q.species==="hydrogen"?(w.naturalCloud?.13:.14):p.stellarModel&&q.stellarModel?(p.objectId===q.objectId?.62:.16):1);
+    const pd=(1-d/radius), pressure=DT*235*pd*pd*(.63+p.temp+q.temp)*(p.phase==="plasma"||q.phase==="plasma"?1.45:1)*(p.species==="hydrogen"&&q.species==="hydrogen"?(w.naturalCloud?.13:.14):p.stellarModel&&q.stellarModel?stellarRepulsion(w,p,q):1);
     // Convert lost approach motion to heat in dense cloud collisions.
     if(w.naturalCloud&&p.species==="hydrogen"&&q.species==="hydrogen"&&d<13){
      const exchange=(q.temp-p.temp)*.0007*(1-d/13);
@@ -1780,6 +1910,11 @@ function gasPressure(w){
      if(a!==null&&b!==null&&a!==b){
       if(w.binary&&w.binary.time===null){w.binary.time=w.time;w.contactTick=w.tick;}
       const shock=Math.min(.056,(Math.abs(normal)-22)*.00030)*(1-d/10);
+      if(p.stellarModel&&q.stellarModel&&STAR_POWER[p.stellarModel]&&STAR_POWER[q.stellarModel]){
+       const k=pairKey(a,b),map=w.stellarHits??=new Map();(w.stellarContactPairs??=new Set()).add(k);let h=map.get(k);
+       if(!h||h.tick<w.tick-6||w.tick-h.start>=6){h={start:w.tick,tick:w.tick,count:0,peak:0};map.set(k,h);}
+       h.tick=w.tick;h.count++;h.peak=Math.max(h.peak,-normal);
+      }
       stellarContactHeat(p,q,shock);
      }
     }
@@ -1908,22 +2043,24 @@ const REMNANT_LIMIT=4500;
 function coreRadius(v,c){
  return Math.sqrt(v.reduce((sum,p)=>sum+particleMass(p)*((p.x-c.x)**2+(p.y-c.y)**2),0)/c.m);
 }
-function novaBurst(w,old,kind,remnant,axis=0,grazing=0,envRadius=0,coreSpin=0){
+function novaBurst(w,old,kind,remnant,axis=0,grazing=0,envRadius=0,coreSpin=0,forcedType=null){
  const c=bulk(old),{m,x,y,vx,vy}=c,eject=m-remnant;
- const type=remnant<=0?"Disrupted":remnant>=REMNANT_LIMIT?"Black hole":kind==="core"&&Math.abs(coreSpin)>=180?"Pulsar":"Neutron star";
- const label=kind==="kilo"?"Kilonova":kind==="thermo"?"Thermonuclear supernova":"Core-collapse supernova";
- const seeds=[],rand=rng(94371+w.tick*73+old[0].id*233),objectId=old[0].objectId;
- const coreEcho=kind==="core"&&type==="Black hole"?w.collapse.core.filter((_,i)=>i%Math.max(1,Math.ceil(w.collapse.core.length/32))===0).map(p=>[p.x-x,p.y-y]):null;
+ const type=forcedType??(remnant<=0?"Disrupted":remnant>=REMNANT_LIMIT?"Black hole":kind==="core"&&Math.abs(coreSpin)>=180?"Pulsar":"Neutron star");
+ const label=kind==="envelope"?"Planetary nebula":kind==="kilo"?"Kilonova":kind==="thermo"?"Thermonuclear supernova":"Core-collapse supernova";
+ const seeds=[],rand=rng(94371+w.tick*73+old[0].id*233),objectId=old[0].objectId??(w.nextObject=(w.nextObject??2)+1);
+ const echo=type==="Black hole"?(kind==="core"?w.collapse.core:kind==="stellar"?old.filter(p=>(p.x-x)**2+(p.y-y)**2<(envRadius*.48)**2):null):null;
+ const coreEcho=echo?echo.filter((_,i)=>i%Math.max(1,Math.ceil(echo.length/32))===0).map(p=>[p.x-x,p.y-y]):null;
  const n=kind==="kilo"?148:kind==="thermo"?256:248;
  if(type==="Black hole"){
   seeds.push({x,y,vx,vy,mass:remnant,mat:"iron",temp:.12,stellarType:"blackHole",g:2,objectId,rubble:true,bornHole:true,shade:.5,rad:0});
   w.hasHoles=true;
- }else if(type==="Neutron star"||type==="Pulsar"){
-  const compactType=type==="Pulsar"?"pulsar":"neutronStar";
-  for(const [i,[u,v]] of sampleDisk(19).entries())
-   seeds.push({x:x+u,y:y+v,vx,vy,mass:remnant/19,mat:"iron",temp:.72,g:2,compact:compactType,
-    stellarType:i===0?compactType:undefined,objectId,shade:.5,rad:Math.hypot(u,v)});
+ }else if(type==="Neutron star"||type==="Pulsar"||type==="White dwarf"){
+  const compactType=type==="White dwarf"?"whiteDwarf":type==="Pulsar"?"pulsar":"neutronStar",count=type==="White dwarf"?37:19;
+  for(const [i,[u,v]] of sampleDisk(count).entries())
+   seeds.push({x:x+u,y:y+v,vx,vy,mass:remnant/count,mat:"iron",temp:.72,g:2,compact:compactType,
+    stellarType:i===0?compactType:undefined,objectId,shade:.5,rad:Math.hypot(u,v),...(type==="White dwarf"?{bornWhiteDwarf:true}:kind==="stellar"?{bornNeutron:true}:{})});
   w.hasCompact=true;
+  if(kind==="stellar"&&type!=="White dwarf")w.hasFallbackCore=true;
  }
  for(let k=0;k<n/2;k++){
   const kindK=kind==="kilo",blue=kindK&&k%3===0,theta=axis+k*2.39996323,lat=Math.abs(Math.sin(theta-axis));
@@ -1932,21 +2069,22 @@ function novaBurst(w,old,kind,remnant,axis=0,grazing=0,envRadius=0,coreSpin=0){
   const a=kindK?(blue?axis+Math.PI/2:axis)+(k%2?1:-1)*(.10+rand()*(blue?.72:1.18)):theta;
   const f=rand(),outer=!kindK&&k%3!==0;
   const r=kindK?(blue?24+10*f:15+10*f):envRadius?(outer?envRadius*(.70+.30*f):envRadius*(.27+.44*f)):21+21*f;
-  const speed=kindK?(blue?330+100*f:137+106*f)*(1+grazing*.13):outer?290+145*f:135+155*f;
-  const temp=kindK?(blue?.99:.81+.08*lat):outer?.99:.84+.11*f;
+  const nominalSpeed=kind==="envelope"?Math.sqrt(990*(remnant+.35*eject)/Math.max(r,8))*(1.05+.35*f):kindK?(blue?330+100*f:137+106*f)*(1+grazing*.13):outer?290+145*f:135+155*f;
+  const speed=nominalSpeed*(kind==="stellar"&&w.config.preset==="stellarLife"?clamp(Number(w.config.lifeEjecta??1),.25,2):1);
+  const temp=kind==="envelope"?.44+.12*f:kindK?(blue?.99:.81+.08*lat):outer?.99:.84+.11*f;
   const tint=kindK?(blue?[181,214,255]:[232,121,106]):outer?[252,205,144]:[207,112,91];
   const tangent=kindK?(27+grazing*66)*(grazing<0?-1:1):kind==="core"?0:Math.sign(grazing)*14;
   for(const sign of [1,-1]){
    const u=sign*Math.cos(a),v=sign*Math.sin(a);
    seeds.push({x:x+u*r,y:y+v*r,vx:vx+u*speed-v*tangent,vy:vy+v*speed+u*tangent,
-    temp,mass:eject/n,mat:"gas",species:kindK?"kilonova":"supernova",phase:"plasma",novaBlue:blue,novaAge:0,stellarTint:tint,g:3,shade:rand(),rad:r});
+    temp,mass:eject/n,mat:"gas",species:kind==="envelope"?"envelope":kindK?"kilonova":"supernova",phase:kind==="envelope"?"gas":"plasma",novaBlue:blue,novaAge:kind==="envelope"?undefined:0,stellarTint:kind==="envelope"?[141,176,219]:tint,g:3,shade:rand(),rad:r});
   }
  }
  // Carry orbital angular momentum across a core collapse. Our compact
  // remnant has no simulated intrinsic spin; the ejecta carry this budget.
- if(kind==="core"){
+ if(kind==="core"||kind==="stellar"||kind==="envelope"){
   const L=old.reduce((sum,p)=>sum+particleMass(p)*((p.x-x)*(p.vy-vy)-(p.y-y)*(p.vx-vx)),0);
-  const out=seeds.filter(p=>p.novaAge===0);
+  const out=seeds.filter(p=>p.mat==="gas");
   const I=out.reduce((sum,p)=>sum+p.mass*((p.x-x)**2+(p.y-y)**2),0);
   const omega=I>0?L/I:0;
   for(const p of out){p.vx-=omega*(p.y-y);p.vy+=omega*(p.x-x);}
@@ -1957,13 +2095,23 @@ function novaBurst(w,old,kind,remnant,axis=0,grazing=0,envRadius=0,coreSpin=0){
  }
  // Keep stable IDs and references used by the trace tool. A collapse fixture
  // has fewer input grains than outputs, and the other events do too.
- const remains=[];
+ const remains=[],ejecta=[],remnantGrains=[];
  for(const [k,p] of seeds.entries()){
   const q=old[k]||{id:w.v.length};
   for(const field of Object.keys(q))if(field!=="id")delete q[field];
   Object.assign(q,p,{px:p.x,py:p.y,ox:p.x,oy:p.y});
   if(k>=old.length)w.v.push(q);
   if(q.compact)remains.push(q);
+  if(p.mat==="gas")ejecta.push(q);else remnantGrains.push(q);
+ }
+ if(old.length>seeds.length){
+  const removed=new Set(old.slice(seeds.length)),prior=w.v;
+  w.v=prior.filter(p=>!removed.has(p));
+  w.bonds=w.bonds.filter(b=>b.b&&!removed.has(prior[b.i])&&!removed.has(prior[b.j]));
+  w.v.forEach((p,i)=>p.id=i);w.links.clear();
+  for(const b of w.bonds){b.i=prior[b.i].id;b.j=prior[b.j].id;w.links.add(pairKey(b.i,b.j));}
+  if(trace&&removed.has(trace.p))trace=null;
+  if(w.orbits)for(const o of w.orbits){if(o.host.some(p=>removed.has(p)))o.host=remains.length?remains.slice():[w.v.find(p=>p.objectId===objectId)||w.v[0]].filter(Boolean);}
  }
  for(let i=0;i<remains.length;i++)for(let j=i+1;j<remains.length;j++){
   const a=remains[i],b=remains[j],d=Math.hypot(a.x-b.x,a.y-b.y);
@@ -1974,6 +2122,11 @@ function novaBurst(w,old,kind,remnant,axis=0,grazing=0,envRadius=0,coreSpin=0){
  if(w.contactTick<0)w.contactTick=w.tick;
  w.nova={label,type,kind,time:w.time,tick:w.tick,n,eject,remnant,m,x,y,vx,vy,objectId,coreEcho,shockHits:0,shockPower:0,shockFirst:{},massError:out.m-m,
   impulseError:Math.hypot(out.vx*out.m-vx*m,out.vy*out.m-vy*m)};
+ // Keep actual parcel references, not mutable array indices or species labels.
+ w.novaRead={ejecta:new Map(ejecta.map(p=>[p,particleMass(p)])),
+  remnant:new Set(remnantGrains),
+  capturedCount:0,capturedMass:0,settledCount:0,settledMass:0};
+ w.novaAccreted=0;
  w.materials=true;
 }
 function collapseNova(w){
@@ -2077,7 +2230,7 @@ function compactSweep(w){
 // envelope models unresolved plume interaction, but applies no force in vacuum.
 const SHOCK_RANGE=16,SHOCK_LIFE=1.30;
 function novaShock(w){
- const z=w.nova;if(!z||w.config.shockOn===false||w.time-z.time>SHOCK_LIFE)return;
+ const z=w.nova;if(!z||z.kind==="envelope"||w.config.shockOn===false||w.time-z.time>SHOCK_LIFE)return;
  const donors=[],targets=[];
  for(const p of w.v){
   if(p.novaAge!==undefined){if(p.novaAge<=SHOCK_LIFE)donors.push(p);}
@@ -2168,6 +2321,7 @@ function thermalExposure(p){
  return n===4?Math.max(.3,leak):leak;
 }
 function step(w){
+ if(w.fallbackLight?.length)w.fallbackLight=w.fallbackLight.filter(a=>w.tick-a.tick<54&&w.v[a.hole.id]===a.hole);
  if(w.scale72){scaleStep72(w);return;}
  if(w.disk){diskStep(w);return;}
  if(!w.v.length){w.tick++;w.time=w.tick*DT;return;}
@@ -2184,6 +2338,7 @@ function step(w){
  if(w.tick%2===0)gravity(w);
  if(w.hasHoles)captureCompact(w);
  if(w.hasHoles)accreteMatter(w);
+ if(w.hasCompact&&w.hasFallbackCore)compactFallback(w);
  if(w.hasCompact)novaCollision(w);
  if(w.hasPulsars||w.jets?.length)emitAndMoveJets(w);
  if(w.nova)novaShock(w);
@@ -2420,9 +2575,17 @@ function naturalStarStep(w){
    const flow=Math.min(1-p.temp,output*(.056*coreShare+.012*envelopeShare)*(1-.68*p.temp));
    if(flow>0){p.temp+=flow;energy+=flow*particleMass(p);updatePhase(p);}
   }
-  fuel=Math.max(0,fuel-energy/750);
+  fuel=Math.max(0,fuel-energy/750*(Number(w.config.cloudLifeRate)||1));
  }else output*=.84;
  w.star={...c,...read,hold,lit,output,fuel,photosphere:lit?photosphere57(w,c,read.thermal):read.thermal,kind:lit?(output<.30?"Igniting core":"Hot protostar"):c.kind};
+ if(w.ignition!=null&&fuel<=0&&read.mass>=1420&&read.binding>=.96&&!w.naturalDeath){
+  const gas=w.v.filter(p=>p.species==="hydrogen"&&!p.placedHydrogenStar&&(p.x-c.x)**2+(p.y-c.y)**2<85**2);
+  if(gas.length>=170){const c0=bulk(gas),r=coreRadius(gas,c0);w.naturalDeathPeak=Math.max(w.naturalDeathPeak??r,r);
+   if(r<=w.naturalDeathPeak*.94){w.naturalDeath=true;const before=w.cloudParticles.length;stellarFate(w,gas,c0.m/1800,"Fuel exhausted; gravity contracted the remnant");w.nova.contraction={peak:w.naturalDeathPeak,at:r};w.star.lit=false;w.star.output=0;
+    const live=new Set(w.v);w.cloudParticles=w.cloudParticles.filter(p=>live.has(p)&&p.species==="hydrogen");w.cloudTransformed=(w.cloudTransformed??0)+before-w.cloudParticles.length;
+    w.protoInside=new Set([...w.protoInside??[]].filter(p=>live.has(p)&&p.species==="hydrogen"));return;}
+  }
+ }
  if(w.ignition!=null){
   // Follow original gas. A launch is a measured outward crossing, not a spawned wind particle.
   const returned=w.protoOut??(w.protoOut=new Set());
@@ -2485,6 +2648,106 @@ function radiationScreen(w,a){
   return Math.exp(-Math.min(8,Math.max(0,tau)));
  };
 }
+// Approximate progenitor mass categories; independent of compressed rendering mass.
+// Only supported, hot stars that burned fuel can reach the end of their life.
+const EVOLUTION_MASS={redDwarf:.35,orangeDwarf:.75,yellowDwarf:1,ssSun:1,redGiant:1.6,blueStar:12,blueGiant:18,redSupergiant:24,blueSupergiant:36};
+function stellarFate(w,list,progenitor,cause){
+ const c=bulk(list),r=coreRadius(list,c);
+ const j=list.reduce((v,p)=>v+particleMass(p)*((p.x-c.x)*(p.vy-c.vy)-(p.y-c.y)*(p.vx-c.vx)),0)/c.m;
+ const collapseCore=c.m*.12;
+ const type=progenitor<8?"White dwarf":progenitor>=28||collapseCore>=REMNANT_LIMIT?"Black hole":Math.abs(j)>=180?"Pulsar":"Neutron star";
+ const frac=type==="White dwarf"?.20:type==="Black hole"?.32:.12;
+ novaBurst(w,list,progenitor<8?"envelope":"stellar",c.m*frac,0,0,r*1.23,j,type);
+ w.nova.cause=cause;w.nova.progenitor=progenitor;w.nova.specificSpin=j;
+}
+// Measure local mixing of the two original gas populations. The fraction is
+// normalized by the smaller surviving mass, so a small star can mix into a big one.
+function stellarMix(p,q){
+ const bins=new Map();
+ for(const [i,body] of [[0,p],[1,q]])for(const a of body.list){
+  const k=key(Math.floor(a.x/12),Math.floor(a.y/12));let z=bins.get(k);
+  if(!z){z=[0,0];bins.set(k,z);}z[i]+=particleMass(a);
+ }
+ let mixed=0;for(const z of bins.values())mixed+=Math.min(z[0],z[1]);
+ return clamp(mixed/Math.min(p.m,q.m),0,1);
+}
+function joinStellarGroups(w,p,q,mixing,hold,distance,relativeSpeed,bindingRatio){
+ const keep=p.m>q.m||p.m===q.m&&p.id<q.id?p:q,lose=keep===p?q:p;
+ const grains=p.list.concat(q.list),c=bulk(grains),radius=coreRadius(grains,c)*Math.SQRT2;
+ const avg=(a,b)=>(p.m*a+q.m*b)/c.m;
+ const fuel=avg(p.fuel,q.fuel),progenitor=p.stellarMass+q.stellarMass;
+ const power=avg(p.list[0]?.mergedPower??STAR_POWER[p.type],q.list[0]?.mergedPower??STAR_POWER[q.type]);
+ const target=avg(p.list[0]?.mergedTarget??STAR_TEMPERATURE[p.type],q.list[0]?.mergedTarget??STAR_TEMPERATURE[q.type]);
+ // Reclassify live matter only. No new particles, velocity kick, position snap,
+ // heat pulse, or radius rescaling. Old cross-source pressure blends gradually.
+ const all=new Set(grains);
+ for(const a of grains){
+  a.mergeFrom=a.objectId;a.mergeTick=w.tick;a.objectId=keep.id;
+  a.stellarModel=keep.type;a.stellarMass=c.m;a.playRadius=radius;
+  a.mergedProgenitor=progenitor;a.mergedPower=power;a.mergedTarget=target;
+  delete a.solarBody;delete a.solarTint;
+ }
+ w.fuelByStar.set(keep.id,fuel);w.fuelByStar.delete(lose.id);
+ const burned=w.burnedStars?.has(p.id)||w.burnedStars?.has(q.id);
+ if(burned)(w.burnedStars??=new Set()).add(keep.id);
+ w.burnedStars?.delete(lose.id);w.lifeCollapse?.delete(p.id);w.lifeCollapse?.delete(q.id);
+ if(w.orbitCenter===String(lose.id))w.orbitCenter=String(keep.id);
+ if(w.orbits)for(const o of w.orbits)if(o.host?.some(a=>all.has(a))){o.host=grains;o.hostKey=String(keep.id);}
+ w.stellarMergeHold?.clear();w.stellarContactPairs?.clear();w.stellarHits?.clear();
+ w.stellarMerge={tick:w.tick,time:w.time,id:keep.id,n:grains.length,mass:c.m,fuel,progenitor,radius,mixing,hold,distance,relativeSpeed,bindingRatio,parents:[p.id,q.id]};
+}
+function settleStellarMerger(w,groups){
+ if(groups.length<2||!w.stellarContactPairs?.size){w.stellarMergeHold?.clear();return;}
+ const holds=w.stellarMergeHold??=new Map(),active=new Set();
+ for(let i=0;i<groups.length;i++)for(let j=i+1;j<groups.length;j++){
+  const p=groups[i],q=groups[j],k=pairKey(p.id,q.id);
+  if(!w.stellarContactPairs.has(k))continue;
+  const d=Math.hypot(p.x-q.x,p.y-q.y),v=Math.hypot(p.vx-q.vx,p.vy-q.vy);
+  // Only join after the actual populations share one spatially mixed, slowly
+  // moving core for a continuous interval. A fast flyby cannot pass.
+  if(d>.20*(p.r+q.r)||v>20){holds.delete(k);continue;}
+  const mix=stellarMix(p,q);
+  if(mix<.55){holds.delete(k);continue;}
+  const matter=p.list.concat(q.list),center=bulk(matter),radius=coreRadius(matter,center);
+  const motion=matter.reduce((v,a)=>v+particleMass(a)*((a.vx-center.vx)**2+(a.vy-center.vy)**2),0)/center.m;
+  // Coarse binding check using game gravity/softening and its acceleration cap.
+  const binding=(w.config.gravity??100)*.01*Math.min(990*center.m/Math.sqrt(radius*radius+480),680*radius);
+  const bindingRatio=motion/Math.max(1,binding);
+  if(bindingRatio>.5){holds.delete(k);continue;}
+  active.add(k);const n=(holds.get(k)||0)+1;holds.set(k,n);
+  if(n>=9){joinStellarGroups(w,p,q,mix,n,d,v,bindingRatio);return;}
+ }
+ for(const k of holds.keys())if(!active.has(k))holds.delete(k);
+}
+function evolveStellarGroups(w,groups){
+ if((w.config.gravity??100)<50){w.stellarMergeHold?.clear();return;}
+ const a=[];
+ if(w.stellarHits)for(const [k,h] of w.stellarHits)if(h.tick<w.tick-6)w.stellarHits.delete(k);
+ for(const g of groups.values()){
+  const c=bulk(g.list),r=coreRadius(g.list,c),nominal=g.list[0]?.stellarMass??OBJECTS[g.type].mass;
+  const heat=g.list.reduce((v,p)=>v+p.temp*particleMass(p),0)/c.m;
+  const fuel=w.fuelByStar.get(g.id)??100,stellarMass=(g.list[0]?.mergedProgenitor??EVOLUTION_MASS[g.type]??0)*Math.min(1,c.m/nominal);
+  if(!stellarMass||c.m<nominal*.58||heat<.55||r>(g.list[0]?.playRadius??OBJECTS[g.type].r)*1.35)continue;
+  if(fuel<=0&&w.burnedStars?.has(g.id)){
+   const pending=w.lifeCollapse??=new Map();
+   let z=pending.get(g.id);if(!z){z={peak:r,first:w.time};pending.set(g.id,z);}
+   z.peak=Math.max(z.peak,r);
+   // A depleted envelope has to actually contract after losing fusion support.
+   // Wait for a measured shrinkage, never detonate a dispersed cloud on a timer.
+   if(r<=z.peak*.92){stellarFate(w,g.list,stellarMass,"Fuel exhausted; gravity contracted the remnant");w.nova.contraction={peak:z.peak,at:r};pending.delete(g.id);w.stellarMergeHold?.clear();return;}
+  }
+  a.push({...g,...c,r,fuel,stellarMass});
+ }
+ for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){
+  const p=a[i],q=a[j],hit=w.stellarHits?.get(pairKey(p.id,q.id));
+  if(!hit||hit.tick<w.tick-6||hit.count<12||hit.peak<55)continue;
+  if(!((p.stellarMass>=8&&p.fuel<=25)||(q.stellarMass>=8&&q.fuel<=25)))continue;
+  const d=Math.hypot(p.x-q.x,p.y-q.y);
+  if(d>1.15*(p.r+q.r))continue;
+  stellarFate(w,p.list.concat(q.list),p.stellarMass+q.stellarMass,"Deep collision of evolved massive stars");w.stellarMergeHold?.clear();return;
+ }
+ settleStellarMerger(w,a);
+}
 function starEnergy(w){
  const groups=new Map(), radiation=[], pulsarMass=new Map();
  for(const p of w.v)if(p.compact==="pulsar")pulsarMass.set(p.objectId,(pulsarMass.get(p.objectId)||0)+particleMass(p));
@@ -2494,18 +2757,18 @@ function starEnergy(w){
    if(!g){g={x:0,y:0,m:0,list:[],type:p.stellarModel,id:p.objectId};groups.set(p.objectId,g);}
    g.x+=p.x*p.mass;g.y+=p.y*p.mass;g.m+=p.mass;g.list.push(p);
   }else if(!p.noHeat&&(p.stellarType==="pulsar"||p.stellarType==="neutronStar"||p.stellarType==="whiteDwarf")){
-   radiation.push({x:p.x,y:p.y,r:14,power:p.stellarType==="whiteDwarf"?.65:1.1,id:p.objectId,pulsar:p.stellarType==="pulsar"?p:null});
+   radiation.push({x:p.x,y:p.y,r:14,power:p.stellarType==="whiteDwarf"?(p.bornWhiteDwarf?.65*clamp((p.temp-.12)/.60,0,1):.65):1.1,id:p.objectId,pulsar:p.stellarType==="pulsar"?p:null});
   }
  }
  w.fuelByStar??=new Map();
  for(const g of groups.values()){
-  const spec=OBJECTS[g.type], x=g.x/g.m,y=g.y/g.m,r=g.list[0]?.playRadius??spec.r, power=STAR_POWER[g.type];
+  const spec=OBJECTS[g.type], x=g.x/g.m,y=g.y/g.m,r=g.list[0]?.playRadius??spec.r, power=g.list[0]?.mergedPower??STAR_POWER[g.type];
   const inner=g.list.filter(p=>(p.x-x)**2+(p.y-y)**2<(r*1.3)**2);
   const m=inner.reduce((sum,p)=>sum+p.mass,0), hot=inner.reduce((sum,p)=>sum+p.temp*p.mass,0)/Math.max(1,m);
   let fuel=w.fuelByStar.get(g.id)??100;
   if((w.config.gravity??100)<50||m<(g.list[0]?.stellarMass??spec.mass)*.58||hot<.55||fuel<=0)continue;
-  for(const p of inner)p.temp+=Math.max(0,STAR_TEMPERATURE[g.type]-p.temp)*.13;
-  fuel=Math.max(0,fuel-.022*power);w.fuelByStar.set(g.id,fuel);
+  for(const p of inner)p.temp+=Math.max(0,(g.list[0]?.mergedTarget??STAR_TEMPERATURE[g.type])-p.temp)*.13;
+  fuel=Math.max(0,fuel-.022*power);w.fuelByStar.set(g.id,fuel);(w.burnedStars??=new Set()).add(g.id);
   radiation.push({x,y,r,power,id:g.id});
   // Low-mass outflow drawn from real outer grains; inherits local motion.
   if(w.tick%18===0&&g.list.length>0){
@@ -2562,6 +2825,7 @@ function starEnergy(w){
   }
   if(flux>0&&p.temp<.995){p.temp+=(.995-p.temp)*Math.min(.24,flux*.23);updatePhase(p);}
  }
+ evolveStellarGroups(w,groups);
 }
 function brush(w,x,y,mode,amount,radius=43){
  let count=0;
@@ -2609,6 +2873,7 @@ function spawn(w,x,y,mat,radius,amount){
 const STELLAR={brownDwarf:{mass:530,r:22,tint:"208,113,107",desc:"Brown dwarf: particle-built body, not stellar evolution."},redDwarf:{mass:850,r:25,tint:"252,109,74",desc:"Red dwarf: particle-built body, not stellar evolution."},orangeDwarf:{mass:1000,r:28,tint:"255,154,82",desc:"Orange dwarf: particle-built body, not stellar evolution."},yellowDwarf:{mass:1250,r:31,tint:"255,204,103",desc:"Yellow dwarf: particle-built body, not stellar evolution."},blueStar:{mass:2600,r:42,tint:"148,192,255",desc:"Blue-white main-sequence star: particle-built body, not stellar evolution."},redGiant:{mass:2100,r:58,tint:"255,107,71",desc:"Red giant: particle-built body, not stellar evolution."},blueGiant:{mass:4300,r:56,tint:"128,190,255",desc:"Blue giant: particle-built body, not stellar evolution."},redSupergiant:{mass:4800,r:78,tint:"255,91,55",desc:"Red supergiant: particle-built body, not stellar evolution."},blueSupergiant:{mass:6000,r:71,tint:"112,161,255",desc:"Blue supergiant: particle-built body, not stellar evolution."},whiteDwarf:{mass:1060,r:11,tint:"213,233,255",desc:"White dwarf: particle-built body, not stellar evolution."},neutronStar:{mass:2350,r:7,tint:"159,222,255",desc:"Neutron star: particle-built body, not stellar evolution."},pulsar:{mass:2600,r:7,tint:"123,239,255",desc:"Pulsar: compact particle body with short-lived plasma jets."},blackHole:{mass:7600,r:12,tint:"255,152,72",desc:"Black hole: gravity source with no pre-drawn disk."},};
 STELLAR.ssSun={...STELLAR.yellowDwarf,desc:"The Sun · main-sequence star."};
 const STAR_POWER={ssSun:1,redDwarf:.64,orangeDwarf:.80,yellowDwarf:1,blueStar:1.45,redGiant:.88,blueGiant:1.54,redSupergiant:1.07,blueSupergiant:1.68};
+for(const name of Object.keys(STAR_POWER))STELLAR[name].desc="Particle-built star with finite lifetime fuel and mass-dependent remnants.";
 // False-color continuum from the solver's normalized temperature, not spectral classes.
 const STAR_TEMPERATURE={ssSun:.956,brownDwarf:.39,redDwarf:.74,orangeDwarf:.84,yellowDwarf:.91,blueStar:1,redGiant:.76,blueGiant:1,redSupergiant:.73,blueSupergiant:1};
 const SPECTRAL_RAMP=[[.32,139,77,70],[.68,224,100,68],[.77,255,136,81],[.85,255,183,112],[.91,254,220,157],[.956,247,239,226],[.992,193,220,255],[1.24,123,176,255]];
@@ -3284,9 +3549,50 @@ function updateRockHud(){
  if(scene)e("status").textContent=!w.tick?'Press Run to bring the asteroids together. Change the count or gravity to restart.':w.config.gravity===0?'Gravity is off. The asteroids start at rest.':w.config.compactionHeat===false?'Only impacts heat the rock in this run.':'Heat comes from impacts and new compression. Exposed rock cools faster.';
 }
 
+function showOutflowBudget(){
+ const section=e("outflowRead"),show=!!w.outflowBudget;
+ if(section.hidden===show)section.hidden=!show;
+ for(const type of ["wind","jet"]){
+  const block=e(type+"Budget"),exists=!!w.outflowBudget?.[type];
+  if(block.hidden===exists)block.hidden=!exists;
+  if(!exists)continue;
+  const b=outflowRead(w,type);
+  for(const event of ["emitted","active","expired","captured"]){
+   const node=e(type+event[0].toUpperCase()+event.slice(1));
+   const value=b[event].toLocaleString("en-US")+" · "+b[event+"Mass"].toFixed(3)+" u";
+   if(node.textContent!==value)node.textContent=value;
+  }
+ }
+}
+function readNovaRemnants(world){
+ const event=world.nova,b=world.novaRead;
+ if(!event||!b)return null;
+ const core=[...b.remnant],c=core.length?bulk(core):null;
+ const elapsed=world.time-event.time,x=c?.x??event.x+event.vx*elapsed,y=c?.y??event.y+event.vy*elapsed;
+ let retained=0,r2=0;
+ for(const [p,m] of b.ejecta){retained+=m;r2+=m*((p.x-x)**2+(p.y-y)**2);}
+ return {coreCount:core.length,coreMass:c?.m??0,count:b.ejecta.size,retained,
+  captured:b.capturedCount,capturedMass:b.capturedMass,settled:b.settledCount,settledMass:b.settledMass,spread:retained?Math.sqrt(r2/retained):null};
+}
+function novaOutcome(w){return w.nova.type+(w.novaRead?.collapse?" → Black hole (fallback)":"");}
+function showNovaRemnants(){
+ const a=readNovaRemnants(w),e0=e("novaRead");e0.hidden=!a;if(!a)return;
+ const z=w.nova,mass=m=>m.toFixed(1)+" u",pair=(n,m)=>n+" · "+mass(m);
+ e("novaEvent").textContent=z.label+" → "+novaOutcome(w)+" · "+Math.max(0,w.time-z.time).toFixed(2)+" s since collapse";
+ e("novaCoreStart").textContent=mass(z.remnant);
+ e("novaCoreNow").textContent=a.coreCount?mass(a.coreMass):"No original remnant";
+ e("novaLaunch").textContent=pair(z.n,z.eject);
+ e("novaPresent").textContent=pair(a.count,a.retained);
+ e("novaCaptured").textContent=pair(a.captured,a.capturedMass);
+ e("novaSettledRow").hidden=!a.settled&&!w.novaRead.collapse;
+ e("novaSettled").textContent=pair(a.settled,a.settledMass);
+ e("novaLaterCollapse").hidden=!w.novaRead.collapse;
+ if(w.novaRead.collapse)e("novaLaterCollapse").textContent="Fallback collapsed the "+(w.novaRead.collapse.fromType==="pulsar"?"pulsar":"neutron star")+" into a black hole at "+w.novaRead.collapse.time.toFixed(2)+" s (core mass "+mass(w.novaRead.collapse.mass)+").";
+ e("novaSpread").textContent=a.spread==null?"—":a.spread.toFixed(1)+" u";
+}
 function interp(){
  viewDirty=true;
- monitor();
+ monitor();showOutflowBudget();showNovaRemnants();
  if(kind==="oceanImpact"&&w.sea){
   const s=w.sea,hit=s.hit,first=!s.shots?"No impactor":hit==null?"Not yet":hit.toFixed(2)+" s";
   const elapsed=hit==null?"—":Math.max(0,w.time-hit).toFixed(2)+" s";
@@ -3374,6 +3680,11 @@ function interp(){
  e("debrisSetup").hidden=kind!=="pulsarDebris";
  for(const id of ["angle","speed"])e(id).parentElement.hidden=diskMode||kind==="pulsarDebris"||(id==="angle"&&(kind==="holeBound"||kind==="pulsarOrbit80"));
  e("strikeSetup").hidden=kind!=="strike";
+ const starsNow=new Map();if(w.hasStarEnergy)for(const p of w.v)if(p.stellarModel&&STAR_POWER[p.stellarModel]&&!starsNow.has(p.objectId))starsNow.set(p.objectId,p);
+ e("stellarFuelRead").hidden=!starsNow.size&&!w.nova?.cause;
+ e("stellarFuelLine").textContent=[...starsNow].map(([id,p])=>(p.mergedProgenitor?"Merged star":p.stellarModel.replace(/([A-Z])/g," $1"))+" "+(w.fuelByStar?.get(id)??100).toFixed(2)+"%"+(w.lifeCollapse?.has(id)?" (awaiting contraction)":"")).concat(w.nova?.cause?[w.nova.cause+" → "+novaOutcome(w)]:[]).join(" · ");
+ e("stellarLifeSetup").hidden=kind!=="stellarLife";
+ if(kind==="stellarLife"){const f=w.fuelByStar?[...w.fuelByStar.values()].map(x=>x.toFixed(2)+"%").join(" · "):"—";e("lifeRead").textContent=w.nova?.cause?w.nova.cause+" → "+novaOutcome(w)+" · "+(100*w.nova.remnant/w.nova.m).toFixed(1)+"% mass retained at collapse"+(w.nova.contraction?" · Contraction "+(100*(1-w.nova.contraction.at/w.nova.contraction.peak)).toFixed(0)+"%":""): (w.stellarMerge?"Stable merged star · "+w.stellarMerge.n+" original grains at merger · ":w.stellarMergeHold?.size?"Cores mixing; waiting to settle · ":"")+"Fuel: "+f+(w.lifeCollapse?.size?" · Fuel exhausted; watching for contraction.":"");}
  e("collapseSetup").hidden=kind!=="collapseGas";e("pressureSetup").hidden=kind!=="pressure";e("theiaHelp").hidden=kind!=="theia";e("impactMap").hidden=kind!=="theia";
  e("spinOut").textContent=R("spin").toFixed(2);
  e("matSetup").hidden=kind!=="materials"; e("phaseRoot").hidden=!w.materials; e("phases").textContent=s.water+" · "+s.gas+" · "+s.plasma;
@@ -3385,7 +3696,7 @@ function interp(){
  e("speedName").textContent=kind==="holeBound"||kind==="pulsarOrbit80"?"Sideways speed":kind==="orbit"?"Orbital start speed":"Approach speed";
  e("metricLabel").textContent=w.rift?"Gas outside · ever crossed":w.nova||NOVA_SCENES.has(kind)?"Stellar transient":kind==="binary"?"Stellar collision":kind==="pressure"?"Wall still connected":kind==="theia"?"Largest bound fragment":w.hasHydrogen?"Hydrogen core":kind==="orbit"?"Moon distance":shapeMode?"Body shape (1 = round)":"Mean flow resistance";
  const m=kind==="orbit"?orbitMarkers():null;
- e("visc").textContent=w.rift?w.rift.outside+" · "+w.rift.seen.size:w.nova?w.nova.type+" · "+(100*w.nova.remnant/w.nova.m).toFixed(1)+"% retained":NOVA_SCENES.has(kind)?(w.collapse?"Core contracting":"Awaiting collision"):kind==="binary"?w.binary.signal:kind==="pressure"?Math.round(100*mainRemnant(w.v.slice(0,w.wallCount)).length/w.wallCount)+"%":kind==="theia"?(w.moon?.tracks[0]?((100*w.moon.tracks[0].ratio).toFixed(2)+"% · "+(Math.abs(w.moon.tracks[0].sweep)/(2*Math.PI)).toFixed(2)+" laps"):"—"):w.hasHydrogen?(w.star?.kind||"Cloud")+" · "+(w.star?.n||0)+" core":m?Math.round(Math.hypot(m[2]-m[0],m[3]-m[1]))+" u":shapeMode?aspect(w).toFixed(2)+"×":(100*s.visc).toFixed(0)+"%";
+ e("visc").textContent=w.rift?w.rift.outside+" · "+w.rift.seen.size:w.nova?novaOutcome(w)+" · "+(100*w.nova.remnant/w.nova.m).toFixed(1)+"% at collapse":NOVA_SCENES.has(kind)?(w.collapse?"Core contracting":"Awaiting collision"):kind==="binary"?w.binary.signal:kind==="pressure"?Math.round(100*mainRemnant(w.v.slice(0,w.wallCount)).length/w.wallCount)+"%":kind==="theia"?(w.moon?.tracks[0]?((100*w.moon.tracks[0].ratio).toFixed(2)+"% · "+(Math.abs(w.moon.tracks[0].sweep)/(2*Math.PI)).toFixed(2)+" laps"):"—"):w.hasHydrogen?(w.star?.kind||"Cloud")+" · "+(w.star?.n||0)+" core":m?Math.round(Math.hypot(m[2]-m[0],m[3]-m[1]))+" u":shapeMode?aspect(w).toFixed(2)+"×":(100*s.visc).toFixed(0)+"%";
  e("advanceOne").textContent=advanceLabel();
  e("jumpTen").hidden=kind!=="theia";e("jumpTen").textContent=fastTo>w.tick?"Stop jump":"+10 s";
  e("state").textContent=w.moon?.pass?"MOON CONFIRMED":run?(w.contactTick>=0?"AFTER CONTACT":"RUNNING"):(w.tick?"PAUSED":"READY");
@@ -3402,16 +3713,18 @@ function interp(){
   e("scaleAdd72").setAttribute("aria-pressed",String(z.armed));e("status").textContent=z.msg;
   return;
  }
- if(kind!=="accretion")e("status").textContent=w.nova?w.nova.label+" at "+w.nova.time.toFixed(2)+" s. "+w.nova.type+". "+w.nova.n+" ejecta grains at launch."+(w.novaAccreted?" Swallowed: "+w.novaAccreted+" grains.":""):kind==="theia"&&w.moon?.pass?"Moon confirmed: "+(w.moon.pass.ratio*100).toFixed(2)+"% at one full orbit.":w.contactTick<0
-  ? (kind==="vaporLab"?"Watch ice boil first and the hottest molten rock become vapor.":kind==="rift"?"A closed rock shell surrounds gas and a pulsar. Watch what escapes.":kind==="collapseGas"?"Watch whether gravity and gas collisions build a hot core. No fusion simulation.":kind==="starlab"?"Watch the ice moon heat near a particle-built yellow dwarf.":kind==="collapseHeavy"?"Press Run to watch the collapse. This heavy core can form a black hole.":kind==="collapseLight"?"A lighter core can leave a neutron star.":kind==="collapsePulsar"?"The rapidly rotating lighter core can leave a pulsar with plasma jets.":kind==="kilo"||kind==="kiloLight"?"Two compact stars. Change the aim to compare a merger with a flyby.":kind==="supernova"?"Two white dwarfs. A collision can disrupt both in this toy supernova model.":kind==="binary"?"Two pre-lit hydrogen bodies. Adjust their offset and speed, then Run.":kind==="pressure"?"Same gas, different wall. Compress once, then Run.":kind==="theia"?"Try a grazing collision or the head-on control. A flyby does not count.":kind==="empty"?"An empty arena. Place objects or paint materials from Tools.":kind==="forge"?(w.star?.lit?"Star ignited. Fuel "+Math.ceil(w.star.fuel)+"%.":"Compress the hydrogen cloud, then Run. Cold, compact hydrogen can form a gas giant; a dense plasma core can ignite.") :kind==="orbit"?"The blue trail records actual motion relative to the planet. Try 0% gravity or a slower start.":kind==="bench"?"Try the brushes on either rock.":kind==="collapse"?"Loose rubble doesn’t weld together. Try 100% and 0% gravity to see how much it slumps.":kind==="materials"?"Test an icy, iron, or rocky impactor against a layered planet.":kind==="asteroid"?"A small, cold asteroid meets a much larger planet. Try the same hit at 0% gravity.":"Both bodies start cold. Hit harder to create more heat.")
+ if(kind!=="accretion")e("status").textContent=w.nova?w.nova.label+" at "+w.nova.time.toFixed(2)+" s. "+novaOutcome(w)+". "+w.nova.n+" ejecta grains at launch."+(w.novaRead?.capturedCount?" Original ejecta swallowed: "+w.novaRead.capturedCount+" grains.":""):kind==="theia"&&w.moon?.pass?"Moon confirmed: "+(w.moon.pass.ratio*100).toFixed(2)+"% at one full orbit.":w.contactTick<0
+  ? (kind==="vaporLab"?"Watch ice boil first and the hottest molten rock become vapor.":kind==="rift"?"A closed rock shell surrounds gas and a pulsar. Watch what escapes.":kind==="collapseGas"?"Watch whether gravity and gas collisions build a hot core. No fusion simulation.":kind==="starlab"?"Watch the ice moon heat near a particle-built yellow dwarf.":kind==="collapseHeavy"?"Press Run to watch the collapse. This heavy core can form a black hole.":kind==="collapseLight"?"A lighter core can leave a neutron star.":kind==="collapsePulsar"?"The rapidly rotating lighter core can leave a pulsar with plasma jets.":kind==="kilo"||kind==="kiloLight"?"Two compact stars. Change the aim to compare a merger with a flyby.":kind==="supernova"?"Two white dwarfs. A collision can disrupt both in this toy supernova model.":kind==="binary"?"Two pre-lit hydrogen bodies. Adjust their offset and speed, then Run.":kind==="stellarLife"?"Choose stars, remaining lifetime fuel and rotation; then Run.":kind==="pressure"?"Same gas, different wall. Compress once, then Run.":kind==="theia"?"Try a grazing collision or the head-on control. A flyby does not count.":kind==="empty"?"An empty arena. Place objects or paint materials from Tools.":kind==="forge"?(w.star?.lit?"Star ignited. Fuel "+Math.ceil(w.star.fuel)+"%.":"Compress the hydrogen cloud, then Run. Cold, compact hydrogen can form a gas giant; a dense plasma core can ignite.") :kind==="orbit"?"The blue trail records actual motion relative to the planet. Try 0% gravity or a slower start.":kind==="bench"?"Try the brushes on either rock.":kind==="collapse"?"Loose rubble doesn’t weld together. Try 100% and 0% gravity to see how much it slumps.":kind==="materials"?"Test an icy, iron, or rocky impactor against a layered planet.":kind==="asteroid"?"A small, cold asteroid meets a much larger planet. Try the same hit at 0% gravity.":"Both bodies start cold. Hit harder to create more heat.")
   : (kind==="binary"?w.binary.signal+". ":"")+"First contact at "+(w.contactTick*DT).toFixed(2)+" s. Let it run to watch the remnant settle.";
  if(w.naturalCloud){
   const c=w.star||stellarCore(w);
   const m=c.mass===undefined?protoRead(w,c):c;
   e("metricLabel").textContent="Core mass · plasma";
   e("visc").textContent=Math.round(m.mass).toLocaleString("en-US")+" · "+Math.round(100*m.ion)+"%";
-  const note=w.config.gravity===0?"Gravity is off. Watch the gas spread.":c.lit?"Fuel "+Math.ceil(c.fuel)+"% · "+(w.protoOut?.size??0)+" original gas parcels reached the outer shell.":w.ignition!=null?"The core no longer sustains ignition.":m.ready?"Dense hot core is holding." : m.mass<1840?"Needs more mass in the core.":m.ion<.66||m.thermal<.86?"The core is not hot enough yet.":"The core is not tightly bound yet.";
+  const note=w.config.gravity===0?"Gravity is off. Watch the gas spread.":c.lit?"Fuel "+Math.ceil(c.fuel)+"% · "+(w.protoOut?.size??0)+" original gas parcels reached the outer shell.":w.ignition!=null?(c.fuel<=0?"Fuel exhausted. Watching whether the bound gas contracts.":"The core no longer sustains ignition."):m.ready?"Dense hot core is holding." : m.mass<1840?"Needs more mass in the core.":m.ion<.66||m.thermal<.86?"The core is not hot enough yet.":"The core is not tightly bound yet.";
   e("status").textContent=c.kind+" · "+note;
+  e("cloudCaptureRead").textContent="Original cloud: "+w.cloudParticles.length+" hydrogen remaining · "+(w.cloudCaptured??0)+" swallowed"+(w.cloudTransformed?" · "+w.cloudTransformed+" transformed":"")+".";
+  if(w.naturalDeath&&w.nova?.cause)e("status").textContent=w.nova.cause+" → "+novaOutcome(w);
  }
  if(kind==="oceanImpact"){
   const s=w.sea;
@@ -3491,7 +3804,7 @@ function reset(fromSlider=false){
  compressResult63="";
  trace=null;
  following=false;hover=null;run=false;carry=0;drag=null;placementNote="";track=[];lastTrail=-1;fastTo=0;
- const o={preset:kind,rings:R("rockRings"),rockSweep:R("rockSweep"),compactionHeat:e("rockHeatMode").value!=="off",jetStrength80:e("jetStrength80").value,boundGas78:e("boundGas78").value,boundLoad:R("boundLoad"),boundTemp80:e("boundTemp80").value,shockOn:kind!=="shockDemo"||e("shockOn").checked,depth:R("depth"),oceanState:e("oceanState").value,air:R("air"),airHeat:R("airHeat"),mixGas:e("mixGas").value,projectile:e("projectile").value,oceanImpactorSize:R("oceanImpactorSize"),oceanImpactorHeat:e("oceanImpactorHeat").value,source:e("source").value,diskGas:e("diskGas").value,diskHeat:e("diskHeat").value,debrisSource:e("debrisSource").value,riftSource:e("riftSource").value,riftDepth:e("riftDepth").value,cloudMass:e("cloudMass").value,cloudRadius:e("cloudRadius").value,wallDepth:e("wallDepth").value,spin:R("spin"),angle:R("angle"),speed:R("speed"),gravity:R("gravity"),impactor:e("impactor").value,atmosphere:e("atmosphere").checked};
+ const o={preset:kind,lifePrimary:e("lifePrimary").value,lifeCompanion:e("lifeCompanion").value,lifeFuel:e("lifeFuel").value,lifeSpin:e("lifeSpin").value,lifeEjecta:e("lifeEjecta").value,rings:R("rockRings"),rockSweep:R("rockSweep"),compactionHeat:e("rockHeatMode").value!=="off",jetStrength80:e("jetStrength80").value,boundGas78:e("boundGas78").value,boundLoad:R("boundLoad"),boundTemp80:e("boundTemp80").value,shockOn:kind!=="shockDemo"||e("shockOn").checked,depth:R("depth"),oceanState:e("oceanState").value,air:R("air"),airHeat:R("airHeat"),mixGas:e("mixGas").value,projectile:e("projectile").value,oceanImpactorSize:R("oceanImpactorSize"),oceanImpactorHeat:e("oceanImpactorHeat").value,source:e("source").value,diskGas:e("diskGas").value,diskHeat:e("diskHeat").value,debrisSource:e("debrisSource").value,riftSource:e("riftSource").value,riftDepth:e("riftDepth").value,cloudMass:e("cloudMass").value,cloudLifeRate:e("cloudLifeRate").value,cloudRadius:e("cloudRadius").value,wallDepth:e("wallDepth").value,spin:R("spin"),angle:R("angle"),speed:R("speed"),gravity:R("gravity"),impactor:e("impactor").value,atmosphere:e("atmosphere").checked};
  const isBound77=kind==="holeBound";followBound77=isBound77;
  e("aimRoot77").hidden=isBound77||kind==="pulsarOrbit80";e("boundHint77").hidden=!isBound77;e("boundGasRow78").hidden=!isBound77;e("boundLoadRow").hidden=e("boundTempRow80").hidden=!isBound77||o.boundGas78==="off";
  e("speed").max=isBound77?140:250;
@@ -3504,7 +3817,7 @@ function reset(fromSlider=false){
  w=create(o);if(w.scale72)fitScale72();if(!fromSlider||!startingPose)startingPose={...cam};interp();
 }
 function pick(k){
- if(!["accretion", "collapseHeavy", "scaleSun", "shockDemo", "oceanImpact", "holeBound", "empty", "capture"].includes(k))return;
+ if(!["accretion", "collapseHeavy", "scaleSun", "shockDemo", "oceanImpact", "holeBound", "empty", "capture", "stellarLife"].includes(k))return;
  const requested=k;
  if(k==="oceanImpact"){e("airHeat").value=".435";e("oceanState").value="liquid";e("oceanImpactorSize").value="1";e("oceanImpactorHeat").value="cold";}
  if(k==="accretion"){
@@ -3520,7 +3833,7 @@ function pick(k){
   preferCut=true;if(w)setCut80(true);
  }
  const resume=run||fastTo>(w?.tick??0);if(k==="shockDemo")e("shockOn").checked=true;if(k==="holeBound"){e("boundGas78").value="off";e("boundLoad").value="144";e("boundTemp80").value="standard";}
- e("speed").max=k==="holeBound"?140:250;mode=0;cv.style.cursor="grab";for(const id of ["pan","brushTool","place","velocity","objects","spinTool"])e(id).setAttribute("aria-pressed",String(id==="pan"));e("launchMode").value="still";kind=k;e("scenePick").value=requested;e("angle").max=["strike","oceanImpact","capture"].includes(k)?180:k==="theia"?120:90;e("angle").min=["strike","oceanImpact","capture"].includes(k)?-180:k==="theia"?-120:-90;e("spin").value=0;e("gravity").value=100;for(const [a,v] of Object.entries(PRESETS[requested]))e(a).value=v;
+ e("speed").max=k==="holeBound"?140:250;mode=0;cv.style.cursor="grab";for(const id of ["pan","brushTool","place","velocity","objects","spinTool"])e(id).setAttribute("aria-pressed",String(id==="pan"));e("launchMode").value="still";kind=k;e("scenePick").value=requested;e("angle").max=["strike","oceanImpact","capture","stellarLife"].includes(k)?180:k==="theia"?120:90;e("angle").min=["strike","oceanImpact","capture","stellarLife"].includes(k)?-180:k==="theia"?-120:-90;e("spin").value=0;e("gravity").value=100;for(const [a,v] of Object.entries(PRESETS[requested]))e(a).value=v;
  fieldCache=null;clock=0;ref=0;
  e("lockSea").setAttribute("aria-pressed","true");
  reset();run=resume;interp();
@@ -4659,6 +4972,22 @@ function mergerLight62(event,t,zoom){
   birthGlow(x,y,clamp(zoom*(p.novaBlue?7:5),2,18),tint,(p.novaBlue?.31:.23)*(1-t/1.2));
  }
 }
+// A short, simulation-time optical echo of the last resolved compact surface.
+ // No synthetic particles or shockwave: the real black hole already exists.
+function fallbackCoreLight(world,zoom){
+ for(const a of world.fallbackLight??[]){
+  const h=a.hole,t=(world.tick-a.tick)*DT;
+  if(t<0||t>=.6||world.v[h.id]!==h||h.stellarType!=="blackHole")continue;
+  const extent=1-stellarEase60(0,.6,t),fade=extent*extent;
+  const [cx,cy]=P(h.x,h.y),maxR=Math.max(...a.coreEcho.map(([x,y])=>Math.hypot(x,y)));
+  if(cx<-maxR*zoom-80||cy<-maxR*zoom-80||cx>W+maxR*zoom+80||cy>H+maxR*zoom+80)continue;
+  for(const [dx,dy] of a.coreEcho){
+   const [x,y]=P(h.x+dx*extent,h.y+dy*extent);
+   birthGlow(x,y,clamp(zoom*(5+7*extent),5,38),"183,222,255",.62*fade);
+  }
+  birthGlow(cx,cy,clamp(zoom*(maxR*extent+14),14,100),"222,198,174",.5*fade);
+ }
+}
 function drawFormation(){
  if(fastGraphics||thermal)return;
  const zoom=sc();
@@ -4684,15 +5013,16 @@ function drawFormation(){
  }
  const event=w.nova;
  if(event?.kind==="kilo")mergerLight62(event,(w.tick-event.tick)*DT,zoom);
- if(event?.kind==="core"){
+ if(event?.kind==="core"||event?.kind==="stellar"){
   const t=(w.tick-event.tick)*DT;
   if(t>=0&&t<2.4){
    const tag=event.type==="Black hole"?"blackHole":event.type==="Pulsar"?"pulsar":"neutronStar";
-   const body=w.v.find(p=>p.stellarType===tag&&p.objectId===event.objectId)??w.v.find(p=>p.stellarType===tag);
-   opticalEjecta59(w,event,t,zoom,body);
-   collapseEcho62(event,body,t,zoom);
+   const body=w.v.find(p=>p.stellarType===tag&&p.objectId===event.objectId)
+     ??(event.kind==="stellar"&&w.novaRead?.collapse?w.v.find(p=>p.stellarType==="blackHole"&&p.objectId===event.objectId):null);
+   if(event.kind!=="stellar"||body){opticalEjecta59(w,event,t,zoom,body);collapseEcho62(event,body,t,zoom);}
   }
  }
+ fallbackCoreLight(w,zoom);
  g.restore();
 }
 const marker80=new Map();
@@ -4736,7 +5066,11 @@ function drawStellarObjects(){
   if(x< -5*r||x>W+5*r||y< -5*r||y>H+5*r)continue;
   g.save();g.translate(x,y);
   if(hole){
-   shadow80(0,0,r);
+   // Reveal the shadow as the measured pre-collapse optical echo contracts.
+   // This is a presentation transition, not a changing capture radius.
+   const echo=!fastGraphics&&w.fallbackLight?.find(a=>a.hole===p);
+   const reveal=echo?stellarEase60(0,.6,(w.tick-echo.tick)*DT):1;
+   shadow80(0,0,r*(.16+.84*reveal));
   }else{
    light2.halo(0,0,r,p.stellarType);
    const h=g.createRadialGradient(0,0,0,0,0,r*2.15);
@@ -4751,7 +5085,7 @@ function drawStellarObjects(){
  }
 }
 function drawNovaShock(){
- const z=w.nova;if(!z||!w.config.shockOn||w.time-z.time>SHOCK_LIFE+.17)return;
+ const z=w.nova;if(!z||z.kind==="envelope"||!w.config.shockOn||w.time-z.time>SHOCK_LIFE+.17)return;
  const t=w.time-z.time,cx=z.x+z.vx*t,cy=z.y+z.vy*t;
  const sectors=32,edges=new Array(sectors).fill(0),[x,y]=P(cx,cy);
  g.save();
@@ -5480,6 +5814,8 @@ e("titleScale72").onclick=()=>startScene2("scaleSun");
 e("frontRock").onclick=()=>startScene2("accretion");
 e("frontOcean").onclick=()=>startScene2("oceanImpact");
 e("rockRings").onchange=e("rockSweep").onchange=e("rockHeatMode").onchange=()=>reset();
+ e("cloudLifeRate").onchange=()=>{if(w.naturalCloud){w.config.cloudLifeRate=e("cloudLifeRate").value;interp();}};
+ e("lifePrimary").onchange=e("lifeCompanion").onchange=e("lifeFuel").onchange=e("lifeSpin").onchange=e("lifeEjecta").onchange=()=>reset();
 e("warmVolatileTest").onclick=()=>{if(kind==="accretion"&&releaseWarmVolatiles(w,R("volatileLaunchSpeed"),e("volatileTemperature").value)){bodyLoad(w);interp();viewDirty=true}};
 e("settleBeforeRelease").onclick=()=>{
  if(kind!=="accretion"||w.volatileTrial)return;
@@ -5549,7 +5885,7 @@ e("advanceVolatilesLate").onclick=()=>{
  if(fastTo&&innerWidth<=740)openDrawer("none");
 };
 e("advanceRock").onclick=()=>{run=false;drag=null;carry=0;fastTo=fastTo>w.tick?0:w.tick+450;interp();if(innerWidth<=740)openDrawer("none");};
-e("frontJet").hidden=true;
+e("frontJet").onclick=()=>startScene2("stellarLife");
 e("frontNova").onclick=()=>startScene2("collapseHeavy");
 const scaleSelect=e("scaleChoice72");
 for(const group of e("objectChoice").querySelectorAll("optgroup")){

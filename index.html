@@ -2472,7 +2472,9 @@ function starEnergy(w){
  }
  if(w.star?.lit&&!w.binary)radiation.push({x:w.star.x,y:w.star.y,r:25,power:.8});
  for(const p of w.v){
-  if(p.stellarModel||p.compact||p.stellarType==="blackHole")continue;
+  // Resolved stellar envelopes absorb external radiation and pulsar wind too.
+  // The source ID check below still prevents self-irradiation.
+  if(p.compact||p.stellarType==="blackHole")continue;
   let flux=0;
   for(const a of radiation){
    if(a.id!==undefined&&p.objectId===a.id||a.id===undefined&&p.species==="hydrogen")continue;
@@ -2484,7 +2486,9 @@ function starEnergy(w){
      // Schematic momentum transfer from an outgoing wind, in game units.
      // Low-density gas couples more strongly than solid grains. No radial cutoff.
      const exposure=1/(1+.22*(p.near||0));
-     const accel=scale*2120000*falloff/(300+d2)*exposure*(p.mat==="gas"?1:p.mat==="ice"?.11:.035);
+     // Resolved stellar parcels carry more mass per grain than loose gas.
+     const coupling=p.stellarModel?Math.min(1,1/particleMass(p)):p.mat==="gas"?1:p.mat==="ice"?.11:.035;
+     const accel=scale*2120000*falloff/(300+d2)*exposure*coupling;
      const radial=((p.vx-a.pulsar.vx)*dx+(p.vy-a.pulsar.vy)*dy)/r;
      const dv=DT*6*accel*clamp(1-radial/400,0,1);
      p.vx+=dx/r*dv;p.vy+=dy/r*dv;
@@ -2496,7 +2500,7 @@ function starEnergy(w){
    const fade=1-d2/reach**2;
    flux+=a.power*fade*fade*a.r**2/(Math.max(12,a.r*.6)**2+d2);
   }
-  if(flux>0){p.temp+=(.995-p.temp)*Math.min(.24,flux*.23);updatePhase(p);}
+  if(flux>0&&p.temp<.995){p.temp+=(.995-p.temp)*Math.min(.24,flux*.23);updatePhase(p);}
  }
 }
 function brush(w,x,y,mode,amount,radius=43){

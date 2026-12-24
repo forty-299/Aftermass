@@ -1,11 +1,10 @@
-# Aftermass 3D — Beta 0.42
+# Aftermass 3D — Beta 0.43
 
 [Play in your browser](https://forty-299.github.io/Aftermass/3d/) · [Aftermass 2D](https://forty-299.github.io/Aftermass/)
 
-AFTERMASS 3D — Beta 0.42 / Water Escape
-Open Simulations > Water escape · hot asteroid. A small, warm asteroid begins with a water inventory split between surface water and atmospheric steam. Watch its atmosphere escape and its remaining water boil into the thinly bound atmosphere. Surface shows cumulative water vapor lost to space.
-Fixed an inventory remapping error: atmospheric escape and stellar wind stripping now debit only the escaping steam, rather than inadvertently condensing some of the remainder when the sea level is recomputed. Existing liquid and ice survive the immediate remap. Thermal phase transitions still act separately. The readout counts water vapor lost through thermal escape and stellar wind, not all collision-related loss. 
-In the new preset, approximately 96.0% of the original water entered the escaped-gas ledger over six simulated hours. Pressure dropped from 2.34 to 0.11 bar. Total water and body-plus-escaped mass were conserved to numerical precision. Isolated 50% wind stripping left condensed water and ice unchanged within floating-point remapping tolerance. These are simplified game models, not atmospheric escape predictions.
+AFTERMASS 3D — Beta 0.43 / Terrain Survey
+Surface > Terrain slope displays real regional steepness from the simulation's underlying elevation, crater and indentation fields, independent of exaggerated display relief. Probe surface now reports slope in degrees, sampling distance in kilometers and signed impact/sculpt relief. Dark blue is flat, teal is gentle, yellow is steeper, red is steepest. The map includes submerged terrain and excludes global tidal/rotational shape and the height of water; the coarse physics grid cannot resolve local cliffs.
+Test: the Asteroid impact scene's largest sampled terrain slope rose from 0.426° to 1.505° in two simulated hours. Matched before/after physics with the map on/off and against Beta 0.42 were identical. Analytic flat sphere, smooth ramp, pole and longitude seam tests passed. All 49 scenes start and advance; desktop and mobile-sized actual probe taps passed. No physical iPhone test.
 
 
 ## Asset attribution

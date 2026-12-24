@@ -1,11 +1,11 @@
-# Aftermass 3D — Beta 0.40
+# Aftermass 3D — Beta 0.41
 
 [Play in your browser](https://forty-299.github.io/Aftermass/3d/) · [Aftermass 2D](https://forty-299.github.io/Aftermass/)
 
-AFTERMASS 3D — Beta 0.40 / Steam Rain
-Open the HTML in a WebGL browser. Choose Simulations > Steam atmosphere · rainfall. A dry Earth-sized world starts with a two-bar water-vapor atmosphere and a warm surface. Play and use Surface > Water phase to see newly condensed water collect in low terrain. Water & living surface reports atmospheric water condensed, pressure and remaining non-ocean steam. A held surface-temperature control acts as an external heat sink.
-The new warm-water condensation operator only converts atmospheric H2O not already accounted as ocean-origin vapor. Saturation uses the existing approximate Clausius-Clapeyron expression at global mean surface temperature, mixture mole fraction, and pressure feedback. The condensed mass transfers to the existing water inventory; terrain sea level re-solves, preserving previously tracked vapor and ice. Condensation releases modeled latent heat into the surface reservoir unless temperature is held. This is a global rain/collection approximation, not resolved clouds, rain droplets, transport or frost deposition; it skips below triple-point and above critical mean temperatures. The old local ocean phase model remains.
-Matched 12 simulated hours: 34.9% of initial water remained condensed on the surface, atmospheric pressure fell from 2 bar to 1.302 bar, and mean added heat was 83.2 K. With temperature held, 97.4% remained condensed and pressure fell to 0.052 bar. Total body mass and total water including escaped H2O closed to numerical precision. Hot 500°C steam did not condense. Desktop and phone-sized playback and map UI, 47 presets finite GL0, matched 45-degree Theia impact unchanged, checkpoint round trip verified. Physical iPhone untested.
+AFTERMASS 3D — Beta 0.41 / Frozen Steam
+Open the HTML in a WebGL browser. Choose Simulations > Cold steam · ice deposition. A dry, frozen Earth-sized world starts with 0.2 bar of water vapor. Press Play; under Surface > Water phase, ice collects in low terrain. The readout reports total ice, cumulative atmospheric water changed to surface water and cumulative direct ice deposition.
+The new cold extension deposits non-ocean atmospheric H2O directly into the tracked ice inventory when every modeled surface cell is below freezing and the global mean saturation threshold over ice is exceeded. It uses an approximate Clausius-Clapeyron curve anchored at the triple point and 2.834 MJ/kg sublimation latent heat. It transfers actual mass, retains prior ocean vapor and ice accounting, warms the surface unless a thermostat holds it; ice can subsequently melt in the existing phase model. A hydrostatic inventory and low-terrain geometry approximation, not atmospheric circulation, actual snow distribution or detailed local frost microphysics. Warm steam rain is unchanged.
+Matched 12 simulated hours: 99.7% of initial atmospheric water deposited, pressure 0.2 bar to 59.94 Pa; 99.97% of newly deposited water remains ice, mean temperature rose 29.1 K. Thermostat held: 49.68 Pa and no added surface heat. Undersaturated control did not deposit. Mass and water ledger closed to numerical precision. 
 
 
 ## Asset attribution

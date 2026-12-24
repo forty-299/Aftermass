@@ -6,13 +6,15 @@ Two editions of the same space sandbox. Choose the original particle simulation 
 
 [**Choose an edition**](https://forty-299.github.io/Aftermass/editions/) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
-## Aftermass 3D — Beta 0.41 · Frozen Steam
+## Aftermass 3D — Beta 0.42 · Water Escape
 
-A 3D space sandbox with deformable worlds, 48 scenarios, measured planet elevations and textures, stellar evolution, tidal disruption, simulated water and climate, surface sculpting, orbit planning and a local checkpoint. Latest update: cold, supersaturated water vapor can deposit directly as ice, lowering atmosphere pressure and releasing latent heat. The warm rain model is preserved.
+A 3D space sandbox with deformable worlds, 49 scenarios, measured planet elevations and textures, stellar evolution, tidal disruption, simulated water and climate, surface sculpting, orbit planning and a local checkpoint. Latest update: escaping steam is removed from the water inventory without artificially condensing the remaining vapor. A new hot-asteroid scene tracks water lost to space.
 
-[**Play Aftermass 3D in your browser**](https://forty-299.github.io/Aftermass/3d/?build=0.41) · [**Download Aftermass 3D (offline HTML ZIP)**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D.zip) · [3D notes and texture credits](3d/README.md)
+[**Play Aftermass 3D in your browser**](https://forty-299.github.io/Aftermass/3d/?build=0.42) · [**Download Aftermass 3D (offline HTML ZIP)**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D.zip) · [3D notes and texture credits](3d/README.md)
 
 Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted edition is optimized for mobile; phone-sized controls tested in Chromium, not on a physical iPhone. The simulation is a game approximation, not a scientific predictor.
+
+![Aftermass 3D: water escaping a hot asteroid](media/3d-water-escape.jpg)
 
 ![Aftermass 3D: atmospheric water deposited as ice](media/3d-frozen-steam.jpg)
 

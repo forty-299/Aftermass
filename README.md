@@ -2,13 +2,31 @@
 
 **Build a solar system. See what survives.**
 
-Aftermass is a 2D space sandbox where you can smash planets together, light stars from gas, and see what happens when an asteroid gets too close to a black hole.
+Two editions of the same space sandbox. Choose the original particle simulation or the new 3D planetary sandbox.
 
-## Play
+[**Choose an edition**](https://forty-299.github.io/Aftermass/editions/) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=optical-culling) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+## Aftermass 3D — Beta 0.40 · Steam Rain
 
-The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
+A 3D space sandbox with deformable worlds, 47 scenarios, measured planet elevations and textures, stellar evolution, tidal disruption, simulated water and climate, surface sculpting, orbit planning and a local checkpoint. Latest update: atmospheric steam can condense into surface water as a world cools, conserving water and mass in the simplified model.
+
+[**Play Aftermass 3D in your browser**](https://forty-299.github.io/Aftermass/3d/?build=0.40) · [**Download Aftermass 3D (offline HTML ZIP)**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D.zip) · [3D notes and texture credits](3d/README.md)
+
+Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted edition is optimized for mobile; phone-sized controls tested in Chromium, not on a physical iPhone. The simulation is a game approximation, not a scientific predictor.
+
+![Aftermass 3D: atmospheric steam and surface water](media/3d-steam-rain.jpg)
+
+![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
+
+## Aftermass 2D — Magma (original particle edition)
+
+The original 2D cross-section sandbox remains available, unchanged. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
+
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=optical-culling)
+
+The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
+
+## Aftermass 2D update history
 
 ## Latest update: Optical Culling
 

@@ -2,9 +2,17 @@
 
 **Build a solar system. See what survives.**
 
-Two editions of the same space sandbox. Choose the original particle simulation or the new 3D planetary sandbox.
+Two existing editions of the same space sandbox, plus an experimental 3D particle playtest. Choose the original 2D particle simulation, the mesh-based 3D planetary sandbox, or try the new particle physics.
 
 [**Choose an edition**](https://forty-299.github.io/Aftermass/editions/) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+
+## Aftermass 3D Particle Lab — Experimental 0.4 · Stable Starts
+
+Real 3D SPH fluid parcels reconstruct continuous Earth-textured surfaces. Reveal the individual parcels, alter an impact, and inspect material pressure and thermal energy. New volume-weighted layers reduce premature ejection and particles fade into view as they leave the dense surface. This is an early non-calibrated experiment, not a replacement for either edition below.
+
+[**Play Particle Lab**](https://forty-299.github.io/Aftermass/particle-lab/?build=0.4) · [**Download offline HTML ZIP**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D-Particle-Lab.zip) · [Experimental notes and asset credits](particle-lab/README.md)
+
+![Actual particle-based planet after relaxation](media/particle-lab-stable.jpg)
 
 ## Aftermass 3D — Beta 0.43 · Terrain Survey
 

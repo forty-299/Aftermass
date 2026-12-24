@@ -2631,7 +2631,10 @@ function radiationScreen(w,a){
  const angle= (dx,dy)=> (Math.atan2(dy,dx)+Math.PI)/da;
  for(const p of w.v){
   if((a.id!==undefined?p.objectId===a.id:p.species==="hydrogen")||p.compact||p.stellarType==="blackHole")continue;
-  const dx=p.x-a.x,dy=p.y-a.y,r=Math.hypot(dx,dy),b=Math.floor((r-start)/pitch);
+  const dx=p.x-a.x,dy=p.y-a.y;
+  // A conservative box test skips only parcels beyond the outermost screen band.
+  if(Math.abs(dx)>start+bands*pitch||Math.abs(dy)>start+bands*pitch)continue;
+  const r=Math.hypot(dx,dy),b=Math.floor((r-start)/pitch);
   // For an extended luminous body, columns start at its photosphere.
   if(b<0||b>=bands)continue;
   const f=angle(dx,dy),i=Math.floor(f),t=f-i;

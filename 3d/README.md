@@ -1,11 +1,11 @@
-# Aftermass 3D — Beta 0.41
+# Aftermass 3D — Beta 0.42
 
 [Play in your browser](https://forty-299.github.io/Aftermass/3d/) · [Aftermass 2D](https://forty-299.github.io/Aftermass/)
 
-AFTERMASS 3D — Beta 0.41 / Frozen Steam
-Open the HTML in a WebGL browser. Choose Simulations > Cold steam · ice deposition. A dry, frozen Earth-sized world starts with 0.2 bar of water vapor. Press Play; under Surface > Water phase, ice collects in low terrain. The readout reports total ice, cumulative atmospheric water changed to surface water and cumulative direct ice deposition.
-The new cold extension deposits non-ocean atmospheric H2O directly into the tracked ice inventory when every modeled surface cell is below freezing and the global mean saturation threshold over ice is exceeded. It uses an approximate Clausius-Clapeyron curve anchored at the triple point and 2.834 MJ/kg sublimation latent heat. It transfers actual mass, retains prior ocean vapor and ice accounting, warms the surface unless a thermostat holds it; ice can subsequently melt in the existing phase model. A hydrostatic inventory and low-terrain geometry approximation, not atmospheric circulation, actual snow distribution or detailed local frost microphysics. Warm steam rain is unchanged.
-Matched 12 simulated hours: 99.7% of initial atmospheric water deposited, pressure 0.2 bar to 59.94 Pa; 99.97% of newly deposited water remains ice, mean temperature rose 29.1 K. Thermostat held: 49.68 Pa and no added surface heat. Undersaturated control did not deposit. Mass and water ledger closed to numerical precision. 
+AFTERMASS 3D — Beta 0.42 / Water Escape
+Open Simulations > Water escape · hot asteroid. A small, warm asteroid begins with a water inventory split between surface water and atmospheric steam. Watch its atmosphere escape and its remaining water boil into the thinly bound atmosphere. Surface shows cumulative water vapor lost to space.
+Fixed an inventory remapping error: atmospheric escape and stellar wind stripping now debit only the escaping steam, rather than inadvertently condensing some of the remainder when the sea level is recomputed. Existing liquid and ice survive the immediate remap. Thermal phase transitions still act separately. The readout counts water vapor lost through thermal escape and stellar wind, not all collision-related loss. 
+In the new preset, approximately 96.0% of the original water entered the escaped-gas ledger over six simulated hours. Pressure dropped from 2.34 to 0.11 bar. Total water and body-plus-escaped mass were conserved to numerical precision. Isolated 50% wind stripping left condensed water and ice unchanged within floating-point remapping tolerance. These are simplified game models, not atmospheric escape predictions.
 
 
 ## Asset attribution

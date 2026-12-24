@@ -6,11 +6,15 @@ Aftermass is a 2D space sandbox where you can smash planets together, light star
 
 ## Play
 
-[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=live-stellar-aging) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
+[**Download Aftermass Magma for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the browser demo**](https://forty-299.github.io/Aftermass/?build=optical-culling) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The separate Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
-## Latest update: Live Stellar Aging
+## Latest update: Optical Culling
+
+In both editions, the radiation-screen solver now skips only material provably outside the outermost optical-depth bands before doing distance calculations. This reduces unnecessary work in wide, crowded sandboxes without changing the radiation or shielding model, the gravity solver or any particle state. In an isolated 8,000-grain wide-field benchmark, the same 250-screen calculation had median times of 101.85 to 70.10 ms for a pulsar and 58.40 to 21.10 ms for an ordinary stellar source. Every sampled transmission result was identical. These are screen-solver timings, not whole-game FPS.
+
+## Live Stellar Aging
 
 In **Stellar evolution lab → Scene → Lifetime fuel clock**, choose Normal, 10× or 100× aging without restarting the current simulation. This changes only the lifetime-fuel depletion rate while a star is sustaining fusion; heating, gravity, orbital time, measured contraction and the remnant classification remain governed by the same game model. Choosing a different scene and returning to the lab restores the normal clock; Reset preserves the selected rate.
 

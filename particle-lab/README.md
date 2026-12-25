@@ -1,6 +1,6 @@
-# Aftermass Particle Lab 0.8
+# Aftermass Particle Lab 0.9
 
-Open Aftermass-3D-Particle-Lab-0.8.html in a WebGL-capable browser. The HTML includes its own simulation, surface reconstruction and fictional terrain generator. This is a normalized experimental fluid simulator, not an exact physical prediction.
+Open Aftermass-3D-Particle-Lab-0.9.html in a WebGL-capable browser. The HTML includes its own simulation, surface reconstruction and fictional terrain generator. This is a normalized experimental fluid simulator, not an exact physical prediction.
 
 Run `node test-particle-lab.cjs` from the project root. The tests exercise the embedded solver and mesh workers, transition weights, terrain generation, impact heating, quiet planets, dry worlds and mass conservation. Use a WebGL browser to check shader compilation and motion.
 
@@ -23,7 +23,7 @@ Surface vertices use 16 floats. The last three are heat, source mixture and liqu
 
 1. In Equal worlds collide, leave both planets wet and press Play. Steam should form near contact. The lava front should spread into cooler terrain and erase local oceans and vegetation. Check that the plume can pass behind controls without clipping.
 2. Pause and switch between Surface, Split and Particles. Drag the divider and check the same time and orientation on both sides. Check the particle cross section while rotating.
-3. Set both water sliders to zero and reset. Look for bare rock, zero water mass and no vapor. Switch back to a wet single planet and verify it keeps its surface in the quiet setup.
+3. Set Starting water to zero and reset. Look for bare rock, zero water mass and no vapor. Switch back to a wet single planet and verify it keeps its surface in the quiet setup.
 4. Switch to a gas scenario and check Play, Step, the energy audit and Reset. Verify the mobile controls in portrait and landscape.
 
 
@@ -63,3 +63,17 @@ orbital motion, and internal angular momentum about each provenance
 group's moving center of mass. After mixing, the latter tracks the angular
 momentum of particles with the same initial origin, not rigid-body spin.
 The normalized experimental solver is not a calibrated model of a real impact.
+
+
+## 0.9 — Thermal workshop
+
+Physics & motion now has independent primary and impactor starting energy
+sliders for both rocky and gas collisions. The actual solver initializes
+each parcel with the energy of its original body, so a hot impactor can
+already contain molten rock and vapor before it touches a cooler world.
+The default energy in each scenario is preserved; a legacy single solver
+temperature still initializes both bodies identically. Single-body scenes
+ignore the hidden impactor slider. Live measurements track mass-weighted
+mean internal energy of each original material group (A / B), including
+after their materials mix. These are normalized energy values, not Kelvin
+or a direct temperature measurement. Apply & reset begins a new experiment.

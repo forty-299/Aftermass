@@ -1,6 +1,6 @@
-# Aftermass Particle Lab 0.14
+# Aftermass Particle Lab 0.15
 
-Open the standalone HTML in a WebGL-capable browser. The test entry point is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
+Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
 
 Run `node test-particle-lab.cjs` from the project root. The tests exercise the embedded solver and mesh workers, transition weights, terrain generation, impact heating, quiet planets, dry worlds and mass conservation. Use a WebGL browser to check shader compilation and motion.
 
@@ -136,3 +136,14 @@ density are recomputed. Play continues from the restored state; newer history
 is discarded, and resetting a scene clears its history. The current view
 and camera are retained, with mesh reconstruction from the restored parcels.
 This is bounded state history, not video playback or reverse integration.
+
+## 0.15 — Material Follow
+
+Display → Camera target follows the live center of all parcels, primary A
+or impactor B, while retaining the user's zoom and viewing angle. It uses
+the exact snapshot shown by the current particle, surface or split view,
+so camera motion and the rendered material agree even when meshing lags.
+Origins include dispersed ejecta after a collision; they are not newly
+formed gravitationally bound bodies. Fit view returns to free tracking
+and frames every parcel. Reset also returns to free view. Single-body
+scenes disable the impactor choice. No physics state is changed.

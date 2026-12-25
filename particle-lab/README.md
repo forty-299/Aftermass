@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.13
+# Aftermass Particle Lab 0.14
 
 Open the standalone HTML in a WebGL-capable browser. The test entry point is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -124,3 +124,15 @@ different origins. Values come from the current accepted solver state,
 not overlapping visual spheres. This is a local proximity measurement, not
 proof of merging, chemical mixing or a bound remnant. Single-body scenes
 hide it. The measurements do not change forces or thermal behavior.
+
+## 0.14 — Rewind Workshop
+
+Use the curved-arrow clock button next to Play. It pauses and restores
+a recent actual solver checkpoint. The worker saves up to 48 checkpoints
+at least 0.10 normalized simulation units apart, with exact double-precision
+positions, velocities, internal energies, irreversible terrain heat damage,
+time, accepted step count and energy-floor count. Derived forces, phase and
+density are recomputed. Play continues from the restored state; newer history
+is discarded, and resetting a scene clears its history. The current view
+and camera are retained, with mesh reconstruction from the restored parcels.
+This is bounded state history, not video playback or reverse integration.

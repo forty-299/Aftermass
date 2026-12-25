@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.18
+# Aftermass Particle Lab 0.19
 
 Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
 
@@ -187,3 +187,18 @@ composition and identity do not change; the applied kinetic work is
 included in the energy audit alongside the thermal tool and rewinds with
 the simulation. The groups include dispersed debris, not detected rigid
 objects. Coincident centers and single-body scenes cannot be kicked.
+
+## 0.19 — Live Spin Workshop
+
+Open Live spin tool, select original material A or B, and apply Spin + or
+Spin −. An angular impulse around the current group centroid and simulation
+Z axis changes actual particle velocities, conserving linear momentum and
+changing angular momentum by the applied torque. Per action, the maximum
+rate change is 0.50 and maximum individual velocity change is 0.50 in
+normalized units. The actual rate and angular momentum change appear in
+the tool. The accumulated mechanical work (including radial interventions)
+is included in the energy audit and restored by rewind. Original group
+membership includes debris. No force is sustained automatically; resume
+to observe motion under the existing fluid and gravity model. Single-body
+scenes support A; B is disabled. Position, composition and internal energy
+are untouched by the action.

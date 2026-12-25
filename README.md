@@ -6,11 +6,11 @@ Two existing editions of the same space sandbox, plus an experimental 3D particl
 
 [**Choose an edition**](https://forty-299.github.io/Aftermass/editions/) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
-## Aftermass 3D Particle Lab — Experimental 0.6 · Collision Mass Workshop
+## Aftermass 3D Particle Lab — Experimental 0.7 · Water Composition Workshop
 
-Live 3D fluid parcels reconstruct continuous surfaces. Newly generated terrain, melting rock, vaporizing water, and a synchronized Split view show how a collision changes the materials. Adjust the primary body's share from 50% to 95% in rocky collisions while keeping total mass fixed; the displayed counts are the actual parcels assigned to each body. This is an early non-calibrated experiment, not a replacement for either edition below.
+Live 3D fluid parcels reconstruct continuous surfaces. Newly generated terrain, melting rock, vaporizing water, and a synchronized Split view show how a collision changes the materials. Adjust the primary body's share from 50% to 95% in rocky collisions while keeping total mass fixed; the displayed counts are the actual parcels assigned to each body. Set the primary and impactor water fractions independently from 0–35%; live measurements show the actual assigned water mass by original body. This is an early non-calibrated experiment, not a replacement for either edition below.
 
-[**Play Particle Lab**](https://forty-299.github.io/Aftermass/particle-lab/?build=0.6) · [**Download offline HTML ZIP**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D-Particle-Lab.zip) · [Experimental notes and verification](particle-lab/README.md)
+[**Play Particle Lab**](https://forty-299.github.io/Aftermass/particle-lab/?build=0.7) · [**Download offline HTML ZIP**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D-Particle-Lab.zip) · [Experimental notes and verification](particle-lab/README.md)
 
 ![Earlier 0.4 gameplay showing a particle-based planet after relaxation](media/particle-lab-stable.jpg)
 

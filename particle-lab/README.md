@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.16
+# Aftermass Particle Lab 0.17
 
 Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
 
@@ -159,3 +159,18 @@ works with Split and cross sections. This model does not have a distinct
 ice phase; condensed water is not necessarily ice. Gas-only scenes hide
 the tracer. Live measurements also reports mass-weighted molten iron, using
 the same existing normalized phase law. No change to the thermal solver.
+
+## 0.17 — Live Thermal Tool
+
+Open Live heating & cooling, choose all parcels or the original material
+group A/B, adjust the pulse size and press Heat + or Cool −. This pauses
+and changes the selected parcels' stored internal energy at the current
+simulation state, without changing positions, velocities, mass, or identity.
+The action is capped at 0.25 per parcel, and does not move already hot/cold
+parcels in the opposite direction at bounds 0.005 and 4.0. Pressure, phase
+fractions and maximum mapped heat damage immediately follow the solver.
+Cooling never restores previously damaged terrain. Resume to observe
+actual expansion, compression or condensation. Exact applied energy is
+reported and included in the energy audit; rewind restores intervention
+accounting with earlier checkpoints, or reset to undo at initial time.
+The labels use normalized game units, not Kelvin or joules.

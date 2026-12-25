@@ -1,6 +1,6 @@
-# Aftermass Particle Lab 0.9
+# Aftermass Particle Lab 0.10
 
-Open Aftermass-3D-Particle-Lab-0.9.html in a WebGL-capable browser. The HTML includes its own simulation, surface reconstruction and fictional terrain generator. This is a normalized experimental fluid simulator, not an exact physical prediction.
+Open Aftermass-3D-Particle-Lab-0.10.html in a WebGL-capable browser. The HTML includes its own simulation, surface reconstruction and fictional terrain generator. This is a normalized experimental fluid simulator, not an exact physical prediction.
 
 Run `node test-particle-lab.cjs` from the project root. The tests exercise the embedded solver and mesh workers, transition weights, terrain generation, impact heating, quiet planets, dry worlds and mass conservation. Use a WebGL browser to check shader compilation and motion.
 
@@ -77,3 +77,17 @@ ignore the hidden impactor slider. Live measurements track mass-weighted
 mean internal energy of each original material group (A / B), including
 after their materials mix. These are normalized energy values, not Kelvin
 or a direct temperature measurement. Apply & reset begins a new experiment.
+
+
+## 0.10 — Origin tracing
+
+Display → Particle view → Origin tracer (A / B) colors actual simulation
+parcels by their immutable initial body identity: blue for the primary
+and pink for the impactor. This is provenance, not temperature, gravity
+or current membership of a newly formed body. It works in rocky and gas
+scenes, with a single color for single-body scenes. The origin display
+only changes the particle shader: it does not reset, move or merge any
+particles. Split shows the ordinary, synchronized density surface on one
+side and origin-colored particles on the other; terrain stays available in
+Individual particles and Surface. Use Particle cross section to see the
+interior of the merger.

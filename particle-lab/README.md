@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.19
+# Aftermass Particle Lab 0.20
 
 Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
 
@@ -202,3 +202,21 @@ membership includes debris. No force is sustained automatically; resume
 to observe motion under the existing fluid and gravity model. Single-body
 scenes support A; B is disabled. Position, composition and internal energy
 are untouched by the action.
+
+## 0.20 — Faster Contacts
+
+The SPH neighbor grid uses exact packed numerical cell keys in the
+normal coordinate range, with an exact string-key fallback for far-flung
+material. Coordinate storage is reused. The octree near-field kernel
+accumulates its outer parcel acceleration in local scalars before writing
+it back. Pair order, smoothing radius, force law, adaptive stepping,
+resolution and render quality are unchanged. Matched seeded trajectories
+are compared exactly against 0.19; far-distance fixtures check for
+key collisions and missed or duplicate neighbors.
+
+Matched Node benchmark (cloud CPU, median of 12 steps after 30 warm-up
+steps, alternating order): 768 rocky 11.072 → 10.342 ms, gas 13.098 →
+12.398 ms; 3,072 rocky 58.282 → 53.882 ms, gas 55.695 → 52.692 ms.
+All four matched runs had bit-identical positions, velocities and internal
+energies through 42 steps. Timing varies by hardware and excludes
+rendering; this is not an FPS claim.

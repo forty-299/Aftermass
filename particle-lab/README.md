@@ -1,12 +1,12 @@
-# Aftermass Particle Lab 0.6
+# Aftermass Particle Lab 0.7
 
-Open Aftermass-3D-Particle-Lab-0.6.html in a WebGL-capable browser. The HTML contains its own simulation, surface reconstruction and fictional terrain generator. This is a normalized experimental fluid simulator, not an exact physical prediction.
+Open Aftermass-3D-Particle-Lab-0.7.html in a WebGL-capable browser. The HTML includes its own simulation, surface reconstruction and fictional terrain generator. This is a normalized experimental fluid simulator, not an exact physical prediction.
 
 Run `node test-particle-lab.cjs` from the project root. The tests exercise the embedded solver and mesh workers, transition weights, terrain generation, impact heating, quiet planets, dry worlds and mass conservation. Use a WebGL browser to check shader compilation and motion.
 
 ## Surface and material behavior
 
-- Starting water sets the initial water mass fraction of each world, rounded to whole equal-mass particles. Dry impactor overrides the secondary body to zero water. Apply & reset replaces water with silicate or vice versa at fixed total mass. Starting layers are prescribed and then move freely.
+- Independent initial water fractions control each world, rounded to whole equal-mass particles. Apply & reset replaces water with silicate or vice versa at fixed total mass. Starting layers are prescribed and then move freely.
 - The terrain worker generates spherical fields for elevation, humidity, relief and cloud cover plus a crater field. Shader color depends on local liquid water, terrain, sunlight and heat damage. Vegetation is visual. Rotate terrain changes the longitude offset. The planet maps are fictional.
 - Adjacent particles exchange thermal energy in equal and opposite amounts. Stored internal energy includes a simplified latent heat contribution. Normalized transition ranges are 0.061–0.108 for water vapor, 0.082–0.172 for silicate melt and 0.145–0.295 for iron melt. These are game parameters. The fluid solver has no solid fracture or calibrated planetary units.
 - The water vapor fraction raises thermal pressure. Vapor still contributes mass, gravity and pressure. Only the condensed share contributes to the surface. Its complementary share is drawn as a plume at the same particle position and velocity. Silicate melt contributes to the glowing crust. The maximum accepted heat damage stays with each mapped parcel for the run, including after cooling.
@@ -23,7 +23,7 @@ Surface vertices use 16 floats. The last three are heat, source mixture and liqu
 
 1. In Equal worlds collide, leave both planets wet and press Play. Steam should form near contact. The lava front should spread into cooler terrain and erase local oceans and vegetation. Check that the plume can pass behind controls without clipping.
 2. Pause and switch between Surface, Split and Particles. Drag the divider and check the same time and orientation on both sides. Check the particle cross section while rotating.
-3. Set Starting water to zero and reset. Look for bare rock, zero water mass and no vapor. Switch back to a wet single planet and verify it keeps its surface in the quiet setup.
+3. Set both water sliders to zero and reset. Look for bare rock, zero water mass and no vapor. Switch back to a wet single planet and verify it keeps its surface in the quiet setup.
 4. Switch to a gas scenario and check Play, Step, the energy audit and Reset. Verify the mobile controls in portrait and landscape.
 
 
@@ -38,8 +38,15 @@ scenes retain their original defaults; gas-only and single-body scenes ignore
 the ratio. Apply & reset commits changes; the preview is the requested count,
 not a prediction of the collision outcome.
 
+## 0.7 — Water composition workshop
 
-[Play the experimental lab](https://forty-299.github.io/Aftermass/particle-lab/) · [Choose an edition](https://forty-299.github.io/Aftermass/editions/)
-
-## Verification
-Six presets and 384–3072 parcel counts passed. Default scenes match 0.5 exactly; custom 50%, 70%, and 95% primary shares preserve total mass and center-of-mass momentum. Browser test: 768 parcels, 70:30 impact and Split view; gas scenes hide the ratio control. Physical iPhone not tested. No external map assets or audio are needed.
+Rocky pairs now have separate primary and impactor water sliders (0–35%).
+Giant impact defaults to 25% / dry, equal worlds to 25% / 25%. A single
+world only uses its primary slider. Changing composition replaces equal-mass
+parcels at fixed total system mass; the density-based initial volume follows
+material composition. Live measurements report the actual rounded water
+fraction by origin, not a painted ocean fraction. Both surface and particle
+views use the same initial water composition and transported liquid material.
+A dry body can receive water from another body during simulation; the
+origin readout describes material provenance, not the current geographic
+distribution. As before, temperatures and units are simplified.

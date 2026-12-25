@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.24
+# Aftermass Particle Lab 0.25
 
 Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
 
@@ -272,3 +272,12 @@ uses a precomputed ordered tetrahedron case table. Vertex reconstruction avoids
 temporary coordinate arrays. This preserves the density threshold, triangle
 order, normals, texture weights and debris exactly for the same snapshot. It
 does not change the physics, resolution, particle count or material behavior.
+
+## 0.25 — Material-specific Ejecta
+
+Escaping condensed parcels retain their actual material and melt fraction in
+the surface render. Cold silicate fragments are rough and brown, cool iron
+is metallic gray, condensed water is blue, and increasing melt fraction
+rounds and stretches the silhouette along current velocity. Vapor remains
+its separate diffuse pass. These are visual representations of existing
+parcels, not added particles or new forces. No physics or mesh change.

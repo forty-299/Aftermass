@@ -1,6 +1,6 @@
-# Aftermass Particle Lab 0.11
+# Aftermass Particle Lab 0.12
 
-Open Aftermass-3D-Particle-Lab-0.11.html in a WebGL-capable browser. The HTML includes its own simulation, surface reconstruction and fictional terrain generator. This is a normalized experimental fluid simulator, not an exact physical prediction.
+Open Aftermass-3D-Particle-Lab-0.12.html in a WebGL-capable browser. The HTML includes its own simulation, surface reconstruction and fictional terrain generator. This is a normalized experimental fluid simulator, not an exact physical prediction.
 
 Run `node test-particle-lab.cjs` from the project root. The tests exercise the embedded solver and mesh workers, transition weights, terrain generation, impact heating, quiet planets, dry worlds and mass conservation. Use a WebGL browser to check shader compilation and motion.
 
@@ -103,3 +103,14 @@ particle side of the synchronized frame. This is a visual inspection tool,
 not a simulation operation. It does not remove mass or change the solver.
 The supplied Forty Studios logo is embedded in the offline HTML and stays
 visible when tools are hidden. The entire translucent top-left logo rotates once per 60 seconds (stationary with reduced-motion preference).
+
+## 0.12 — Collision Motion
+
+Live measurements now reports separation, relative speed and signed radial
+speed of the mass-weighted centers of original parcels A and B, in normalized
+simulation units. Negative radial motion means approaching; positive means
+separating. The measurements use all three position and velocity components
+from the same snapshot, including dispersed material after an impact. They
+are not rigid-body positions, predicted orbits or measurements in km/s.
+Single-body scenes hide the readout. Coincident centers have no defined radial
+direction. These diagnostics do not modify particles or the solver.

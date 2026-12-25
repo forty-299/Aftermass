@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.25
+# Aftermass Particle Lab 0.26
 
 Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
 
@@ -281,3 +281,18 @@ is metallic gray, condensed water is blue, and increasing melt fraction
 rounds and stretches the silhouette along current velocity. Vapor remains
 its separate diffuse pass. These are visual representations of existing
 parcels, not added particles or new forces. No physics or mesh change.
+
+## 0.26 — Faster Material Fields
+
+The density-mesh worker reuses each parcel's squared axis distances and
+material attributes across all grid samples within its support. Rows
+outside the spherical kernel are skipped. Nonzero contributions use the
+same arithmetic order, density threshold, geometry and texture weights.
+The solver and display shader are unchanged.
+
+Matched cloud CPU tests used four identical snapshots per scene and count,
+24 alternating timings with the outer three per side trimmed. In two
+3,072-parcel equal-world trials the average mesh time fell 52.25 to 47.87 ms
+and 65.25 to 60.12 ms (about 8%). Giant-impact timing varied between runs;
+this is not a universal frame-rate guarantee. All matched outputs had
+identical vertex data, indices, grid size and ejecta records.

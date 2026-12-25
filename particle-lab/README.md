@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.15
+# Aftermass Particle Lab 0.16
 
 Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
 
@@ -147,3 +147,15 @@ Origins include dispersed ejecta after a collision; they are not newly
 formed gravitationally bound bodies. Fit view returns to free tracking
 and frames every parcel. Reset also returns to free view. Single-body
 scenes disable the impactor choice. No physics state is changed.
+
+## 0.16 — Material Phase Tracer
+
+Display → Particle view → Material phase tracer visualizes each parcel’s
+actual solver phase fraction. Brown rock transitions to orange as it melts;
+silver iron becomes golden and blue condensed water becomes cyan vapor.
+Intermediate colors represent partial phase transitions. The tracer uses
+the same snapshot and immutable material identities as the surface and
+works with Split and cross sections. This model does not have a distinct
+ice phase; condensed water is not necessarily ice. Gas-only scenes hide
+the tracer. Live measurements also reports mass-weighted molten iron, using
+the same existing normalized phase law. No change to the thermal solver.

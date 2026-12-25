@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.26
+# Aftermass Particle Lab 0.27
 
 Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
 
@@ -296,3 +296,17 @@ Matched cloud CPU tests used four identical snapshots per scene and count,
 and 65.25 to 60.12 ms (about 8%). Giant-impact timing varied between runs;
 this is not a universal frame-rate guarantee. All matched outputs had
 identical vertex data, indices, grid size and ejecta records.
+
+## 0.27 — Core Composition
+
+Set each original body's iron content independently in Physics & motion:
+standard (17.6%), iron-free, 10%, 30% or 60%. Iron replaces silicate at
+fixed total mass and water inventory. Density-spaced worlds use the same
+reference-volume calculation to seed a smaller iron-rich body or a larger
+iron-free body with no artificial metal core. Uniform spacing remains
+available; custom fractions there are also rounded to equal-mass parcels.
+The original standard initialization is unchanged. All parcels subsequently
+move freely. The Live measurements panel reports actual iron fractions by
+origin; material phase and temperature continue to be determined by the
+solver. These are prescribed initial materials, not chemical reactions or
+a calibrated model of Earth's interior.

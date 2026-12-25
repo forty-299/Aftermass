@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.17
+# Aftermass Particle Lab 0.18
 
 Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
 
@@ -174,3 +174,16 @@ actual expansion, compression or condensation. Exact applied energy is
 reported and included in the energy audit; rewind restores intervention
 accounting with earlier checkpoints, or reset to undo at initial time.
 The labels use normalized game units, not Kelvin or joules.
+
+## 0.18 — Live Approach Workshop
+
+Open Live approach & separation in a two-group scene. Approach faster
+reduces the radial relative velocity; Push apart increases it. Each
+action pauses the solver and shifts original A and B velocities along
+their instantaneous centroid separation, with unequal mass compensation
+to conserve total linear and angular momentum. The relative change is
+limited to 0.50 normalized units per action. Positions, internal energy,
+composition and identity do not change; the applied kinetic work is
+included in the energy audit alongside the thermal tool and rewinds with
+the simulation. The groups include dispersed debris, not detected rigid
+objects. Coincident centers and single-body scenes cannot be kicked.

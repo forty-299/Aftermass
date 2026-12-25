@@ -1,6 +1,6 @@
-# Aftermass Particle Lab 0.12
+# Aftermass Particle Lab 0.13
 
-Open Aftermass-3D-Particle-Lab-0.12.html in a WebGL-capable browser. The HTML includes its own simulation, surface reconstruction and fictional terrain generator. This is a normalized experimental fluid simulator, not an exact physical prediction.
+Open the standalone HTML in a WebGL-capable browser. The test entry point is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
 Run `node test-particle-lab.cjs` from the project root. The tests exercise the embedded solver and mesh workers, transition weights, terrain generation, impact heating, quiet planets, dry worlds and mass conservation. Use a WebGL browser to check shader compilation and motion.
 
@@ -114,3 +114,13 @@ from the same snapshot, including dispersed material after an impact. They
 are not rigid-body positions, predicted orbits or measurements in km/s.
 Single-body scenes hide the readout. Coincident centers have no defined radial
 direction. These diagnostics do not modify particles or the solver.
+
+## 0.13 — Contact Workshop
+
+Live measurements reports the share of A and B parcels with at least one
+neighbor of the other original body within the solver's smoothing radius h.
+It also reports the count and share of unique SPH neighbor pairs spanning
+different origins. Values come from the current accepted solver state,
+not overlapping visual spheres. This is a local proximity measurement, not
+proof of merging, chemical mixing or a bound remnant. Single-body scenes
+hide it. The measurements do not change forces or thermal behavior.

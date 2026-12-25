@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.22
+# Aftermass Particle Lab 0.23
 
 Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
 
@@ -247,3 +247,19 @@ is a diagnostic, not a physical phase or binding criterion; two bodies
 connected by a tenuous bridge can appear as one clump. Reported scan time
 identifies the snapshot, not a live classification. The scan changes no
 forces, mass, temperature, velocity, geometry or state history.
+## 0.23 — Faster Pressure
+
+The fluid derivative now computes each parcel's pressure divided by
+density squared once per evaluation, reusing the exact value in every
+neighbor interaction. Thermal and total pressure retain their original
+expressions, evaluation order and symmetric pair forces. The cache is
+refreshed for each midpoint, final accepted state, intervention and
+rewind. No approximate forces or larger time steps are introduced.
+
+Matched cloud CPU Node benchmark (48 steps, median of 18 timed steps
+after 30 warm-up steps, alternating execution): 3,072 rocky impact
+43.535 to 41.007 ms per solver step (5.8% shorter), 3,072 gas collision
+36.315 to 35.213 ms (3.0% shorter). At 768 parcels, differences were
+within about 2%. All four matched runs were bit-identical in position,
+velocity, temperature/internal energy, density, acceleration and
+adaptive time step. These are solver timings, not guaranteed FPS.

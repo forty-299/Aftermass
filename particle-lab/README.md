@@ -1,14 +1,45 @@
-# Aftermass 3D Particle Lab — experimental 0.4
+# Aftermass Particle Lab 0.6
 
-[Play in your browser](https://forty-299.github.io/Aftermass/particle-lab/) · [Choose an edition](https://forty-299.github.io/Aftermass/editions/)
+Open Aftermass-3D-Particle-Lab-0.6.html in a WebGL-capable browser. The HTML contains its own simulation, surface reconstruction and fictional terrain generator. This is a normalized experimental fluid simulator, not an exact physical prediction.
 
-AFTERMASS 3D — PARTICLE LAB 0.4 / Stable Starts
-Experimental edition; original Aftermass 2D and Aftermass 3D mesh 0.43 remain available separately.
-New: spawn initialization distributes a fixed mass into volume-weighted iron, silicate and water layers using their reference densities, rather than packing everything at one density. A wider initial radius and smoothing support (14%) provide a gentler numerical initial state, preserving starting separation between the two bodies. This changes the designed fixture, not the ongoing equations of motion or a new force. It is not an exact hydrostatic solution, but reduces premature material ejection. Continuous-surface geometry and parcel emergence now use the same filtered density field. A graded smooth opacity ramp exposes actual existing parcels as local render density falls; the shell and exposed material are derived from the same snapshot. There is no creation of new matter at the boundary. A lower rendering isovalue accommodates the less dense outer layer; it does not affect physical gravity or pressure. Show particles still reveals all individual simulated parcel centers.
-Isolated single-planet tests through 1.2 normalized simulated time: 768/1536/3072 old mass outside 1.2 times initial maximum radius 10.16%/13.02%/14.49%; new 0% in all three. At 3072, initial maximum radius 1.1398 to 1.1648 rather than 1.0003 to 1.9538. Total mass unchanged; no nonfinite values or energy floor events. The planet still evolves under real gravity and fluid pressure, and collisions still transfer energy and eject material. Six existing scenes and Earth skin retained. Earth skin is a visual test only. Models use normalized compressible-fluid approximations; no solid strength, phase change or exact real-world calibration yet. 
-Open the single HTML in a WebGL-capable browser, or play public Particle Lab in GitHub Pages. Default 3,072 parcels desktop / 1,536 phone-size; lower counts for slower devices. Press Play, Show particles to reveal centers, Show surface to return. Initial motion lets you vary impact speed, offset and spin; Apply/reset. Separate worker reconstruction is asynchronous, not a promise of real-time physics or all-device performance. Phone-sized Chromium tested, no physical iPhone test.
-Source: ui.html, solver.js, worker.js, surface.js, build.py; Node verify04.js compares isolated controls and emergence alpha against release03 baseline. Browser test-surface04.py exercises actual play/pause, switching and gas fallback. Credits: Solar System Scope / INOVE Earth texture (CC BY 4.0), see CREDITS.txt.
+Run `node test-particle-lab.cjs` from the project root. The tests exercise the embedded solver and mesh workers, transition weights, terrain generation, impact heating, quiet planets, dry worlds and mass conservation. Use a WebGL browser to check shader compilation and motion.
+
+## Surface and material behavior
+
+- Starting water sets the initial water mass fraction of each world, rounded to whole equal-mass particles. Dry impactor overrides the secondary body to zero water. Apply & reset replaces water with silicate or vice versa at fixed total mass. Starting layers are prescribed and then move freely.
+- The terrain worker generates spherical fields for elevation, humidity, relief and cloud cover plus a crater field. Shader color depends on local liquid water, terrain, sunlight and heat damage. Vegetation is visual. Rotate terrain changes the longitude offset. The planet maps are fictional.
+- Adjacent particles exchange thermal energy in equal and opposite amounts. Stored internal energy includes a simplified latent heat contribution. Normalized transition ranges are 0.061–0.108 for water vapor, 0.082–0.172 for silicate melt and 0.145–0.295 for iron melt. These are game parameters. The fluid solver has no solid fracture or calibrated planetary units.
+- The water vapor fraction raises thermal pressure. Vapor still contributes mass, gravity and pressure. Only the condensed share contributes to the surface. Its complementary share is drawn as a plume at the same particle position and velocity. Silicate melt contributes to the glowing crust. The maximum accepted heat damage stays with each mapped parcel for the run, including after cooling.
+- The two percentages under the scenario name describe all silicate and all water across the system. Surface damage in Live measurements is the average damage among initially mapped particles.
+- The mesh uses a world-aligned grid. The debris pass samples its filtered density continuously and fades debris in as local support decreases. It never spawns extra simulation particles. Split compares a surface and its exact input snapshot. While playing a surface scene, the solver advances at most two steps between mesh jobs. The particle and gas views run independently of surface reconstruction.
+
+## Data layout
+
+The particle snapshot uses 12 floats per record. Slots 0–2 are position, 3–5 internal energy, density and material, 6 the original body, 7 the surviving map weight, 8 the melt or vapor fraction and 9–11 the initial radial direction. A companion array holds three velocity components per particle.
+
+Surface vertices use 16 floats. The last three are heat, source mixture and liquid water share. The plume pass uses separate 12-float records for position, internal energy, vapor flag, material, opacity, phase, deterministic variation and velocity. These never feed back into the solver.
+
+## Visual checks
+
+1. In Equal worlds collide, leave both planets wet and press Play. Steam should form near contact. The lava front should spread into cooler terrain and erase local oceans and vegetation. Check that the plume can pass behind controls without clipping.
+2. Pause and switch between Surface, Split and Particles. Drag the divider and check the same time and orientation on both sides. Check the particle cross section while rotating.
+3. Set Starting water to zero and reset. Look for bare rock, zero water mass and no vapor. Switch back to a wet single planet and verify it keeps its surface in the quiet setup.
+4. Switch to a gas scenario and check Play, Step, the energy audit and Reset. Verify the mobile controls in portrait and landscape.
 
 
-## Asset attribution
-Earth color map: Solar System Scope / INOVE, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), source https://www.solarsystemscope.com/textures/ . Map based on NASA imagery, gap-filled and color-adjusted by the source. Existing Aftermass texture, resized in particle sampling and used as advected color/texture test. Original gravity, pressure, meshing and interface code; no imported SpaceSim game code or assets.
+## 0.6 — Collision mass workshop
+
+Rocky collision scenes support a 50–95% primary mass share. The UI displays
+the exact rounded particle split. Changing the ratio does not change total
+system mass; equal-mass parcels are assigned to the two initial bodies.
+Density-layered radii follow each body's material volumes. Uniform-seed radii
+scale by cube root of mass relative to the original scene defaults. Existing
+scenes retain their original defaults; gas-only and single-body scenes ignore
+the ratio. Apply & reset commits changes; the preview is the requested count,
+not a prediction of the collision outcome.
+
+
+[Play the experimental lab](https://forty-299.github.io/Aftermass/particle-lab/) · [Choose an edition](https://forty-299.github.io/Aftermass/editions/)
+
+## Verification
+Six presets and 384–3072 parcel counts passed. Default scenes match 0.5 exactly; custom 50%, 70%, and 95% primary shares preserve total mass and center-of-mass momentum. Browser test: 768 parcels, 70:30 impact and Split view; gas scenes hide the ratio control. Physical iPhone not tested. No external map assets or audio are needed.

@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.20
+# Aftermass Particle Lab 0.21
 
 Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
 
@@ -220,3 +220,15 @@ steps, alternating order): 768 rocky 11.072 → 10.342 ms, gas 13.098 →
 All four matched runs had bit-identical positions, velocities and internal
 energies through 42 steps. Timing varies by hardware and excludes
 rendering; this is not an FPS claim.
+
+## 0.21 — First Contact Workshop
+
+Arm Pause at next first contact, then play a two-group scenario. The
+solver checks the actual count of cross-origin smoothing neighbors after
+each accepted step, pausing immediately on a zero-to-positive transition
+even if the visible surfaces have not reached each other. The displayed
+time and pair count are the accepted state, not an estimated encounter.
+The checkbox disarms at the event; play to continue or rewind and rearm
+to inspect a different setup. If already touching, rearming waits for
+separation and a new contact. Single-body scenes hide the control.
+No force, integration, thermal or geometry change.

@@ -91,7 +91,7 @@ details[open] summary:after{transform:rotate(225deg);margin-top:6px}
 <body>
 <canvas id="sky" aria-hidden="true"></canvas><canvas id="view" aria-label="3D simulation. Drag to orbit and pinch or scroll to zoom."></canvas>
 <header id="top">
- <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17.5" stroke-width="1.5"/><ellipse cx="24" cy="24" rx="25" ry="6.3" transform="rotate(-36 24 24)"/><circle cx="37" cy="7" r="2.2" stroke="none" fill="currentColor"/></svg><div>AFTERMASS<small>Particle Lab &nbsp; / &nbsp; 0.7</small></div></div>
+ <div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17.5" stroke-width="1.5"/><ellipse cx="24" cy="24" rx="25" ry="6.3" transform="rotate(-36 24 24)"/><circle cx="37" cy="7" r="2.2" stroke="none" fill="currentColor"/></svg><div>AFTERMASS<small>Particle Lab &nbsp; / &nbsp; 0.8</small></div></div>
  <div class="actions"><span id="status">Loading simulation…</span>
  <button id="mobileToggle" aria-expanded="false" title="Controls" aria-label="Controls" aria-controls="panel"><svg viewBox="0 0 24 24"><path d="M4 7h5m5 0h6M4 17h9m5 0h2"/><circle cx="11.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></svg></button>
  <button id="hide" title="Hide tools" aria-label="Hide tools"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
@@ -114,7 +114,9 @@ details[open] summary:after{transform:rotate(225deg);margin-top:6px}
  <label for="initialU">Initial thermal energy <output id="uOut">0.045</output></label><input type="range" id="initialU" min=".02" max="2" step=".005" value=".045">
  <div id="motion"><label for="speed">Collision speed <output id="speedOut">1.80</output></label><input id="speed" type="range" min=".15" max="3" step=".05" value="1.8">
  <label for="offset">Impact offset <output id="offsetOut">0.60</output></label><input id="offset" type="range" min="0" max="1.8" step=".05" value=".6"></div>
- <label for="spin">Initial spin <output id="spinOut">0.00</output></label><input id="spin" type="range" min="-.8" max=".8" step=".05" value="0">
+ <label for="spin"><span id="spinLabel">Primary spin</span> <output id="spinOut">0.00</output></label><input id="spin" type="range" min="-.8" max=".8" step=".05" value="0">
+ <div id="spinBSetup"><label for="spinB">Impactor spin <output id="spinBOut">0.00</output></label><input id="spinB" type="range" min="-.8" max=".8" step=".05" value="0"></div>
+ <p>Positive and negative spin rotate in opposite directions about the same axis. Both spins are independent of collision speed.</p>
  <p>Values use normalized units. Apply changes to restart the simulation.</p>
  </details>
  <button id="reset">Apply &amp; reset</button>
@@ -130,7 +132,7 @@ details[open] summary:after{transform:rotate(225deg);margin-top:6px}
  </details>
  <details id="metrics"><summary>Live measurements</summary>
  <div id="phaseData"><div class="stat">Molten silicate<strong id="melt">—</strong></div><div class="stat">Water as vapor<strong id="steam">—</strong></div><div class="stat">Surface damage<strong id="damage">—</strong></div></div>
- <div class="stat">Surface triangles<strong id="triangles">—</strong></div><div class="stat">Mass<strong id="mass">—</strong></div><div class="stat">Iron / rock / water<strong id="materials">—</strong></div><div class="stat" id="waterByOrigin">Water by original body<strong id="originWater">—</strong></div><div class="stat">Mean radius<strong id="radius">—</strong></div><div class="stat">Mean thermal energy<strong id="avg">—</strong></div><div class="stat">Peak density<strong id="peak">—</strong></div><div class="stat">Peak pressure<strong id="pressure">—</strong></div><div class="stat">Momentum error<strong id="momentum">—</strong></div><div class="stat">Solver step<strong id="ms">—</strong></div><div class="stat">Sim. units / second<strong id="rate">—</strong></div>
+ <div class="stat">Surface triangles<strong id="triangles">—</strong></div><div class="stat">Mass<strong id="mass">—</strong></div><div class="stat">Iron / rock / water<strong id="materials">—</strong></div><div class="stat" id="waterByOrigin">Water by original body<strong id="originWater">—</strong></div><div class="stat">Mean radius<strong id="radius">—</strong></div><div class="stat">Mean thermal energy<strong id="avg">—</strong></div><div class="stat">Peak density<strong id="peak">—</strong></div><div class="stat">Peak pressure<strong id="pressure">—</strong></div><div class="stat">Momentum error<strong id="momentum">—</strong></div><div class="stat">Total angular momentum (z)<strong id="angmom">—</strong></div><div class="stat">Internal angular momentum by origin (z)<strong id="spinMom">—</strong></div><div class="stat">Solver step<strong id="ms">—</strong></div><div class="stat">Sim. units / second<strong id="rate">—</strong></div>
  <button id="energy">Pause &amp; audit energy</button><p id="audit"></p>
  <p>The fluid model uses simplified melting and boiling ranges. Percentages show the molten share of silicate, the vaporized share of water and heat damage to mapped layers.</p>
  </details>
@@ -216,11 +218,13 @@ class GasLab {
     radA=first.radius;radB=second?.radius||0;
     this.h=radA*Math.cbrt(42/na);this.eps=this.h*.28;
   }
-  let speed=opts.speed??1.8,offset=opts.offset??.26,spin=opts.spin??0,sep=this.rock&&two?(radA+radB+.48):2.04;
+  const spinRate=(value,fallback)=>Number.isFinite(value)?Math.max(-.8,Math.min(.8,value)):fallback;
+  let speed=opts.speed??1.8,offset=opts.offset??.26,spin=spinRate(opts.spin,0),spinB=spinRate(opts.spinB,spin),sep=this.rock&&two?(radA+radB+.48):2.04;
   for(let i=0;i<n;i++){let half=i<na,j=half?i:i-na,radius=half?radA:radB,rr=radius*Math.cbrt(halton(j+1,2)),c=2*halton(j+1,3)-1,t=2*PI*halton(j+1,5),s=rr*Math.sqrt(1-c*c),x=s*Math.cos(t),y=rr*c,z=s*Math.sin(t);
    if(layered)[x,y,z,this.kind[i],rr]=(half?first:second).points[j];
    this.p[3*i]=x+(two?(half?-sep*.5:sep*.5):0);this.p[3*i+1]=y+(two?(half?-offset*.5:offset*.5):0);this.p[3*i+2]=z;
-   this.v[3*i]=(two?(half?speed*.5:-speed*.5):0)-spin*y;this.v[3*i+1]=spin*x;
+   const omega=half?spin:spinB;
+   this.v[3*i]=(two?(half?speed*.5:-speed*.5):0)-omega*y;this.v[3*i+1]=omega*x;
    this.u[i]=opts.temp===undefined?(scenario==='hot'?1.65:scenario==='cold'?.035:this.rock?.045:.14):+opts.temp;
    this.origin[i]=two&&!half?1:0;
    let fraction=rr/radius;if(!layered)this.kind[i]=this.rock?(fraction<.56?3:fraction**3>1-(half?this.water:this.secondaryWater)?4:2):this.origin[i];if(this.rock&&fraction>.70){this.skinDepth[i]=fraction;this.skinDir.set([x/rr,y/rr,z/rr],3*i)}
@@ -330,7 +334,8 @@ class GasLab {
  }
  measure(energy=false){
   let {n,p,v,u,m,rho,press}=this,com=[0,0,0],P=[0,0,0],L=[0,0,0],K=0,U=0,W=0,peak=0,meanR=0,avg=0,peakP=0,finite=true;
-  for(let i=0;i<n;i++){let o=3*i,x=p[o],y=p[o+1],z=p[o+2],vx=v[o],vy=v[o+1],vz=v[o+2];com[0]+=m*x;com[1]+=m*y;com[2]+=m*z;P[0]+=m*vx;P[1]+=m*vy;P[2]+=m*vz;L[0]+=m*(y*vz-z*vy);L[1]+=m*(z*vx-x*vz);L[2]+=m*(x*vy-y*vx);K+=.5*m*(vx*vx+vy*vy+vz*vz);U+=m*(u[i]+this.coldEnergy[i]);peak=Math.max(peak,rho[i]);peakP=Math.max(peakP,press[i]);avg+=u[i]*m;finite=finite&&Number.isFinite(x+y+z+vx+vy+vz+u[i]+rho[i])}
+  const provenance=[[0,0,0,0,0,0],[0,0,0,0,0,0]];
+  for(let i=0;i<n;i++){let o=3*i,x=p[o],y=p[o+1],z=p[o+2],vx=v[o],vy=v[o+1],vz=v[o+2];com[0]+=m*x;com[1]+=m*y;com[2]+=m*z;P[0]+=m*vx;P[1]+=m*vy;P[2]+=m*vz;L[0]+=m*(y*vz-z*vy);L[1]+=m*(z*vx-x*vz);L[2]+=m*(x*vy-y*vx);const q=provenance[this.origin[i]];q[0]+=m;q[1]+=m*x;q[2]+=m*y;q[3]+=m*vx;q[4]+=m*vy;q[5]+=m*(x*vy-y*vx);K+=.5*m*(vx*vx+vy*vy+vz*vz);U+=m*(u[i]+this.coldEnergy[i]);peak=Math.max(peak,rho[i]);peakP=Math.max(peakP,press[i]);avg+=u[i]*m;finite=finite&&Number.isFinite(x+y+z+vx+vy+vz+u[i]+rho[i])}
   for(let i=0;i<n;i++){let o=3*i;meanR+=m*Math.hypot(p[o]-com[0],p[o+1]-com[1],p[o+2]-com[2])}
   if(energy&&this.G){let eps2=this.eps**2,k=this.G*m*m;for(let i=0;i<n;i++){let o=i*3;for(let j=i+1;j<n;j++){let q=j*3,x=p[o]-p[q],y=p[o+1]-p[q+1],z=p[o+2]-p[q+2];W-=k/Math.sqrt(x*x+y*y+z*z+eps2)}}}
   let materialMass=[0,0,0,0,0],materialRadius=[0,0,0,0,0],maxR=0;for(let i=0;i<n;i++){let k=this.kind[i],r=Math.hypot(p[3*i]-com[0],p[3*i+1]-com[1],p[3*i+2]-com[2]);materialMass[k]+=m;materialRadius[k]+=r*m;maxR=Math.max(maxR,r)}for(let k=0;k<5;k++)if(materialMass[k])materialRadius[k]/=materialMass[k];let rockMelt=0,vapor=0,burned=0,mapped=0,originWater=[0,0],originMass=[0,0];
@@ -340,7 +345,8 @@ class GasLab {
     if(this.kind[i]===4){vapor+=this.phase[i]*m;originWater[this.origin[i]]+=m;}
     if(this.skinDepth[i]>0){mapped++;burned+=this.damage[i]}
   }
-  return {melt:rockMelt/(materialMass[2]||1),steam:vapor/(materialMass[4]||1),damage:burned/(mapped||1),t:this.time,n,mass:n*m,meanR,avgU:avg,peakRho:peak,peakP,K,U,W,E:K+U+W,P,L,finite,step:this.steps,ms:this.ms,dt:this.dt,pairs:this.pairCount,floor:this.floorCount,materialMass,materialRadius,maxR,originWater,originMass}
+  const internalLz=provenance.filter(q=>q[0]>0).map(q=>q[5]-(q[1]*q[4]-q[2]*q[3])/q[0]);
+  return {melt:rockMelt/(materialMass[2]||1),steam:vapor/(materialMass[4]||1),damage:burned/(mapped||1),t:this.time,n,mass:n*m,meanR,avgU:avg,peakRho:peak,peakP,K,U,W,E:K+U+W,P,L,finite,step:this.steps,ms:this.ms,dt:this.dt,pairs:this.pairCount,floor:this.floorCount,materialMass,materialRadius,maxR,originWater,originMass,internalLz}
  }
  // Snapshot stride 12. Position, (u, density, material), (source world, surviving map weight, phase fraction), initial radial direction.
  pack(){let out=new Float32Array(this.n*12);for(let i=0;i<this.n;i++){let k=i*12,o=i*3;out[k]=this.p[o];out[k+1]=this.p[o+1];out[k+2]=this.p[o+2];out[k+3]=this.u[i];out[k+4]=this.rho[i];out[k+5]=this.kind[i];out[k+6]=this.origin[i];out[k+7]=this.skinDepth[i]>0?1-this.damage[i]:0;out[k+8]=this.phase[i];out[k+9]=this.skinDir[o];out[k+10]=this.skinDir[o+1];out[k+11]=this.skinDir[o+2]}return out}
@@ -903,6 +909,8 @@ function renderStats(s){
  $('peak').textContent=s.peakRho.toFixed(3);
  $('pressure').textContent=s.peakP.toFixed(3);
  $('momentum').textContent=Math.hypot(...s.P).toExponential(2);
+ $('angmom').textContent=s.L[2].toFixed(4);
+ $('spinMom').textContent=s.internalLz.map(l=>Math.abs(l)<.00005?'0.0000':l.toFixed(4)).join(' / ');
  $('ms').textContent=s.step?s.ms.toFixed(1)+' ms':'—';
 }
 worker.onmessage=e=>{
@@ -930,7 +938,7 @@ function reset(){
  const sc=$('scene').value;
  const wasRock=rocky;
  rocky=['planet','giantImpact','planetImpact'].includes(sc);pair=['collision','giantImpact','planetImpact'].includes(sc);
- $('waterSetup').hidden=!rocky; $('massSetup').hidden=!rocky||!pair;updateMassControls(); $('motion').hidden=!pair;$('layerOption').hidden=!rocky;
+ $('waterSetup').hidden=!rocky; $('massSetup').hidden=!rocky||!pair;updateMassControls(); $('motion').hidden=!pair;$('spinBSetup').hidden=!pair;$('spinLabel').textContent=pair?'Primary spin':'Initial spin';$('layerOption').hidden=!rocky;
  $('textures').hidden=!rocky;
  const customPair=rocky&&pair&&(+$('massRatio').value!==(sc==='giantImpact'?86:50)||+$('water').value!==25||+$('waterB').value!==(sc==='giantImpact'?0:25));
  $('sceneName').textContent=customPair?'Custom rocky collision':scenarios[sc][0];$('desc').textContent=customPair?'Two deformable fluid worlds with custom mass and material composition. Compare collision outcomes at the same speed and offset.':scenarios[sc][1];
@@ -938,7 +946,7 @@ function reset(){
  water=+$('water').value*.01;waterB=pair?+$('waterB').value*.01:0;
  setView(view);
  $('phases').hidden=true;
- post('reset',{sync:wantsMesh(),n:+$('count').value,scene:sc,opts:{water,secondaryWater:waterB,massRatio:+$('massRatio').value/100,mode:$('gravity').value==='exact'?'exact':'tree',gravity:$('gravity').value!=='off',layers:$('layers').checked,temp:+$('initialU').value,speed:+$('speed').value,offset:+$('offset').value,spin:+$('spin').value}});
+ post('reset',{sync:wantsMesh(),n:+$('count').value,scene:sc,opts:{water,secondaryWater:waterB,massRatio:+$('massRatio').value/100,mode:$('gravity').value==='exact'?'exact':'tree',gravity:$('gravity').value!=='off',layers:$('layers').checked,temp:+$('initialU').value,speed:+$('speed').value,offset:+$('offset').value,spin:+$('spin').value,spinB:pair?+$('spinB').value:0}});
 }
 function legend(){
  const mode=$('color').value,skin=$('earthSkin').checked;
@@ -981,7 +989,7 @@ $('massRatio').oninput=()=>{updateMassControls();$('reset').textContent='Apply c
 function updateWaterControls(){for(const id of ['water','waterB'])$(id+'Out').textContent=+$(id).value?$(id).value+'% by mass':'Dry rock';}
 for(const id of ['water','waterB'])$(id).oninput=()=>{updateWaterControls();$('reset').textContent='Apply changes & reset'};
 $('reroll').onclick=()=>{orientation=(orientation+2.39996)%6.2831853;dirty=true};
-for(const id of ['speed','offset','spin','initialU','layers','count','gravity'])$(id).oninput=()=>{
+for(const id of ['speed','offset','spin','spinB','initialU','layers','count','gravity'])$(id).oninput=()=>{
  if(id==='count')updateMassControls();
  if($(id).type==='range')$(id==='initialU'?'uOut':id+'Out').textContent=Number($(id).value).toFixed(id==='initialU'?3:2);
  $('reset').textContent='Apply changes & reset';

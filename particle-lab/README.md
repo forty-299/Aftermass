@@ -1,6 +1,6 @@
-# Aftermass Particle Lab 0.7
+# Aftermass Particle Lab 0.8
 
-Open Aftermass-3D-Particle-Lab-0.7.html in a WebGL-capable browser. The HTML includes its own simulation, surface reconstruction and fictional terrain generator. This is a normalized experimental fluid simulator, not an exact physical prediction.
+Open Aftermass-3D-Particle-Lab-0.8.html in a WebGL-capable browser. The HTML includes its own simulation, surface reconstruction and fictional terrain generator. This is a normalized experimental fluid simulator, not an exact physical prediction.
 
 Run `node test-particle-lab.cjs` from the project root. The tests exercise the embedded solver and mesh workers, transition weights, terrain generation, impact heating, quiet planets, dry worlds and mass conservation. Use a WebGL browser to check shader compilation and motion.
 
@@ -50,3 +50,16 @@ views use the same initial water composition and transported liquid material.
 A dry body can receive water from another body during simulation; the
 origin readout describes material provenance, not the current geographic
 distribution. As before, temperatures and units are simplified.
+
+## 0.8 — Spin workshop
+
+Set each starting body's signed angular rate in Physics & motion. The actual
+initial particle velocities receive independent rotations around their own
+body's center in the simulation x-y plane; spin is not a texture animation.
+A single world ignores the impactor slider. A single previous solver spin
+argument still rotates both bodies for backwards compatibility. Live
+measurements show the signed total angular momentum around z, including
+orbital motion, and internal angular momentum about each provenance
+group's moving center of mass. After mixing, the latter tracks the angular
+momentum of particles with the same initial origin, not rigid-body spin.
+The normalized experimental solver is not a calibrated model of a real impact.

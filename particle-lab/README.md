@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.21
+# Aftermass Particle Lab 0.22
 
 Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
 
@@ -232,3 +232,18 @@ The checkbox disarms at the event; play to continue or rewind and rearm
 to inspect a different setup. If already touching, rearming waits for
 separation and a new contact. Single-body scenes hide the control.
 No force, integration, thermal or geometry change.
+
+## 0.22 — Material Clump Scanner
+
+Open Material clump scan and press Pause & scan clumps. It scans actual
+accepted parcel positions and constructs the connected components of
+the current SPH neighbor graph (separation less than smoothing radius).
+Reports the number of distinct groups and isolated parcels, up to five
+largest groups by actual mass share and their original A/B proportions.
+Remaining groups and any excluded matter are counted separately. In
+rocky scenes, exclude water parcels whose actual vapor fraction is at
+least 50% to see what happens when vapor links are ignored. The threshold
+is a diagnostic, not a physical phase or binding criterion; two bodies
+connected by a tenuous bridge can appear as one clump. Reported scan time
+identifies the snapshot, not a live classification. The scan changes no
+forces, mass, temperature, velocity, geometry or state history.

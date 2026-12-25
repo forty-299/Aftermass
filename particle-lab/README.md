@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.23
+# Aftermass Particle Lab 0.24
 
 Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
 
@@ -263,3 +263,12 @@ after 30 warm-up steps, alternating execution): 3,072 rocky impact
 within about 2%. All four matched runs were bit-identical in position,
 velocity, temperature/internal energy, density, acceleration and
 adaptive time step. These are solver timings, not guaranteed FPS.
+
+
+## 0.24 — Faster Deforming Surfaces
+
+The density-mesh worker classifies each grid point once, reuses cell faces and
+uses a precomputed ordered tetrahedron case table. Vertex reconstruction avoids
+temporary coordinate arrays. This preserves the density threshold, triangle
+order, normals, texture weights and debris exactly for the same snapshot. It
+does not change the physics, resolution, particle count or material behavior.

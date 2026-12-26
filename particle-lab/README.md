@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.27
+# Aftermass Particle Lab 0.28
 
 Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
 
@@ -310,3 +310,25 @@ move freely. The Live measurements panel reports actual iron fractions by
 origin; material phase and temperature continue to be determined by the
 solver. These are prescribed initial materials, not chemical reactions or
 a calibrated model of Earth's interior.
+
+## 0.28 — Impact Trials
+
+Select Impact trial · Head-on or Impact trial · Grazing. Both load the
+same 384 parcels, even mass split, 25% water in each world, standard iron
+content, density-spaced layers, tree gravity, energy 0.045, speed 1.8 and
+zero spin. Only the initial offset differs: 0.00 or 1.60. These presets
+run the existing free fluid solver; the results are not scripted. All
+settings remain editable. Apply & reset retains your edits; selecting
+a trial reloads its comparison setup. Live measurements reports the
+actual angle between relative velocity and the inward line between
+original material centroids (0° directly inward, 90° tangent); it is
+undefined once separating or there is no valid velocity/direction.
+Pause at next first contact reports this angle at the actual detected
+cross-origin neighbor event. It is not a local surface impact angle.
+
+Matched 384-parcel tests at normalized time 1.680: head-on reached
+100% rock melt and 100% water vapor, while grazing reached 0.4% rock melt
+and 25.0% water vapor. The grazing trial had one connected group with
+all parcels and two 180-parcel groups when vapor-dominated water was
+excluded; that is connectivity, not proof of bound bodies. Browser
+first-contact pauses occurred at 0.132 (0.0°) and 0.540 (51.8°).

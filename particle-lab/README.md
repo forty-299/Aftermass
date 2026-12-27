@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.43
+# Aftermass Particle Lab 0.44
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -429,4 +429,8 @@ Open Phases by original world to compare the actual molten silicate, molten iron
 
 ## 0.43 — Particle Probe
 
-Pause and use Particle probe → Switch to Particles, enable Inspect a parcel, and tap near a visible projected parcel center. The readout gives its original body, material, current normalized specific energy, density, speed and the fractional melt/vapor phase where applicable. The indicator respects the particle cross-section. Selection is by nearest center within a 16 CSS-pixel tolerance (not a physical raycast); ties prefer the nearest camera depth. Step and rewind update the same parcel index while the current run exists. Reset, switching away, or resuming clears the selection. Dragging still orbits. No physics changes.
+Pause and use Particle probe → Switch to Particles, enable Inspect a parcel, and tap near a visible projected parcel center. The readout gives its original body, material, current normalized specific energy, density, speed and the fractional melt/vapor phase where applicable. The indicator respects the particle cross-section. Selection is by nearest center within a 16 CSS-pixel tolerance (not a physical raycast); ties prefer the nearest camera depth. Step and rewind update the same parcel index while the current run exists. Reset and switching away clear the selection. Resuming without following clears it. Dragging still orbits. No physics changes.
+
+## 0.44 — Parcel Camera
+
+Pause in Particles, enable the probe, tap a parcel and click Follow selected parcel. The camera centers its exact position from every displayed solver snapshot during playback, step, rewind and live thermal edits. The readout and marker keep following that parcel index, even if it changes phase or leaves a remnant. The cut still controls marker visibility. Release parcel camera, Fit view, another camera target, reset or leaving Particles stops following. No physics changes or extra solver scans.

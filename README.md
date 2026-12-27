@@ -34,15 +34,19 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ## Aftermass 2D — Magma (original particle edition)
 
-The original 2D cross-section sandbox remains available and now includes Precision Time. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
+The original 2D cross-section sandbox remains available and now includes Motion Trace. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=precision-time)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=motion-trace)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: Precision Time
+## Latest update: Motion Trace
+
+Choose Trace and click a grain to see its actual speed, displacement from selection and elapsed simulated time. A cyan dashed trail follows recent positions (sampled every six physics ticks, limited to 180 samples); heat and phase changes remain visible. Esc or Reset clears tracking. The tracer does not change the solver, particle counts or time step.
+
+## Precision Time
 
 In **Scene → Simulated time to advance**, choose a single physics tick (1/90 simulated second) or 10 seconds, in addition to the previous 0.2, 1 and 5 second options. The panel displays the current simulation time, exact target and ticks remaining while advancing. Stop advancing pauses early; Reset clears the trial. The original timestep, physics and scene availability are unchanged. The full Forty Studios logo rotates slowly in the upper-left of the simulation with reduced-motion support, and is included in saved PNGs.
 

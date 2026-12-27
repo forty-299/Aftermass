@@ -41,7 +41,9 @@ input[type=range]{width:100%;height:18px;margin:3px 0 0;accent-color:var(--accen
 .stack,.presets{display:grid;gap:5px}
 #drawerTools .stack,#quickStart,#collapseSetup .presets{grid-template-columns:1fr 1fr}
 .stack button,.presets button{text-align:left}.presets button,#quickStart button{font-size:12px}
-#drawerView .stack{grid-template-columns:repeat(2,minmax(0,1fr))}#heatKey{grid-column:1/-1}
+#drawerView .stack{grid-template-columns:repeat(2,minmax(0,1fr))}#heatKey,#phaseKey{grid-column:1/-1}
+#phaseKey:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 9px;font-size:11px;color:#b8c6d9}
+#phaseKey span{display:flex;align-items:center;gap:5px;line-height:1.25}#phaseKey i{flex:none;width:9px;height:9px;border-radius:50%;border:1px solid #8292a8}
 #objectSettings,#brushSettings,#collapseSetup,#strikeSetup,#diskSetup,#debrisSetup,#oceanSetup,#planetBuilder,#quickStart,.shots,#moreShots{display:grid;gap:7px}
 .shots,#moreShots{display:flex;flex-wrap:wrap}.shots button,#moreShots button{flex:1}
 #drawerScene:has(#collapseSetup:not([hidden]))>div:has(#angle),#drawerScene:has(#collapseSetup:not([hidden]))>div:has(#speed){display:none}
@@ -140,7 +142,7 @@ body.nursery #palette,body.nursery .dock [data-drawer="tools"]{display:none}
 body.scale72 button[data-drawer=tools],body.scale72 button[data-drawer=data]{display:none}
 body.scale72 #quickStart,body.scale72 #drawerScene:has(#scaleSetup72:not([hidden]))>div:has(#angle),
 body.scale72 #drawerScene:has(#scaleSetup72:not([hidden]))>div:has(#speed){display:none}
-body.scale72 #drawerView .stack>:is(#thermal,#paths,#spaceGrid,#fieldMap,#particles,#impactMap,#heatKey,#sharpTerrain){display:none}
+body.scale72 #drawerView .stack>:is(#thermal,#phaseMap,#phaseKey,#paths,#spaceGrid,#fieldMap,#particles,#impactMap,#heatKey,#sharpTerrain){display:none}
 body.scale72 #fieldState{display:none}
 #scaleSetup72{display:grid;gap:8px}
 #scaleSetup72 .stack{grid-template-columns:1fr 1fr}
@@ -463,7 +465,7 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div class="stack"><button id="centerHole" type="button">Center black hole</button><button id="centerPulsar" type="button">Center pulsar</button></div>
 <p class="hint">Recenter the current view without pausing, restarting or changing zoom.</p>
 </div>
-<div class="stack"><button id="fineLight" aria-pressed="true" style="grid-column:1/-1">Detailed lighting · On</button><button id="fastGraphics" aria-pressed="false">Fast graphics: Off</button><button id="sharpTerrain" aria-pressed="false" title="More detailed terrain edges and shading. Costs more rendering time.">Sharp terrain: Off</button><button id="lens80" aria-pressed="true" title="Bends background starlight; does not change gravity or add an accretion disk.">Black-hole lensing: On</button><button id="cutView80" aria-pressed="true">Material cutaway</button><p id="cutHint80" class="hint">Tap or hover in Pan mode to read the material, heat and local composition. Switch off Material cutaway for the surface.</p><button id="close80" hidden>Focus a cutaway spot</button><button id="thermal" aria-pressed="false">Temperature view</button><div id="heatKey" hidden><div class="legend"></div><div class="legendLabels"><span>0 · Cold</span><span>100 · Hot</span></div></div><button id="paths" aria-pressed="true">Orbital trails</button><button id="spaceGrid" aria-pressed="false" onclick='this.setAttribute("aria-pressed",String(this.getAttribute("aria-pressed")!=="true"))'>Grid overlay</button><button id="fitAll">Fit all bodies</button><button id="startingView" type="button" title="Restore the starting camera position and zoom without restarting the simulation.">Return to starting view</button><button id="impactMap" aria-pressed="false" hidden>Impact history</button><button id="fieldMap" aria-pressed="false">Gravity contours</button><button id="particles" aria-pressed="false">Show grains</button><button id="clean">Capture view</button><button id="snap">Save PNG</button><button id="reopenOnboard">Replay tutorial</button><button id="backToTitle">Main menu</button></div>
+<div class="stack"><button id="fineLight" aria-pressed="true" style="grid-column:1/-1">Detailed lighting · On</button><button id="fastGraphics" aria-pressed="false">Fast graphics: Off</button><button id="sharpTerrain" aria-pressed="false" title="More detailed terrain edges and shading. Costs more rendering time.">Sharp terrain: Off</button><button id="lens80" aria-pressed="true" title="Bends background starlight; does not change gravity or add an accretion disk.">Black-hole lensing: On</button><button id="cutView80" aria-pressed="true">Material cutaway</button><p id="cutHint80" class="hint">Tap or hover in Pan mode to read the material, heat and local composition. Switch off Material cutaway for the surface.</p><button id="close80" hidden>Focus a cutaway spot</button><button id="thermal" aria-pressed="false">Temperature view</button><button id="phaseMap" aria-pressed="false" title="Color each actual parcel by its present phase">Material phase view</button><div id="phaseKey" hidden aria-label="Material phase legend"></div><div id="heatKey" hidden><div class="legend"></div><div class="legendLabels"><span>0 · Cold</span><span>100 · Hot</span></div></div><button id="paths" aria-pressed="true">Orbital trails</button><button id="spaceGrid" aria-pressed="false" onclick='this.setAttribute("aria-pressed",String(this.getAttribute("aria-pressed")!=="true"))'>Grid overlay</button><button id="fitAll">Fit all bodies</button><button id="startingView" type="button" title="Restore the starting camera position and zoom without restarting the simulation.">Return to starting view</button><button id="impactMap" aria-pressed="false" hidden>Impact history</button><button id="fieldMap" aria-pressed="false">Gravity contours</button><button id="particles" aria-pressed="false">Show grains</button><button id="clean">Capture view</button><button id="snap">Save PNG</button><button id="reopenOnboard">Replay tutorial</button><button id="backToTitle">Main menu</button></div>
 <p class="hint" id="fieldState">Contours show equal gravitational potential from the current rock positions. The map doesn’t apply any force.</p>
 </div>
 <div id="drawerData" class="drawer" hidden><h3 class="sectionLabel">Live simulation</h3>
@@ -3204,6 +3206,7 @@ function censusMaterial(p){
  if(p.mat==="rock")return 0;if(p.mat==="iron")return 1;if(p.mat==="ice")return 2;
  return 10;
 }
+const PHASE_MAP_COLORS=["#a58a6f","#ff6a32","#ecf7ff","#276bf2","#65d18c","#75edf4","#e5b764","#b5a1e6","#ff76da","#677595","#a8aeb4"];
 const PHASE_CENSUS_LABELS=["Solid rock / iron","Molten rock / iron","Ice / frost","Liquid water","Other liquids","Water vapor","Rock vapor","Other gas","Plasma","Compact remnants","Unknown phase"];
 function censusPhase(p){
  if(p.compact||p.stellarType==="blackHole")return 9;
@@ -3979,7 +3982,7 @@ function reset(fromSlider=false){
   b.setAttribute("aria-pressed",String(kind==="capture"&&o.angle===Number(b.dataset.captureAim)&&o.speed===PRESETS.capture.speed&&o.gravity===PRESETS.capture.gravity));
  if(!fromSlider)cam={x:COLLAPSE_SCENES.has(kind)?0:kind==="oceanImpact"?-38:kind==="capture"?-24:kind==="pulsarOrbit80"?0:kind==="collapseGas"?0:kind==="strike"?-30:12,y:0,z:NOVA_SCENES.has(kind)?1.35:kind==="oceanImpact"?1.22:kind==="protoDisk"?1.18:kind==="pulsarDebris"?1.25:kind==="holeBound"?.95:kind==="holeFlyby"?1.7:kind==="capture"?1.55:kind==="pulsarOrbit80"?1.55:kind==="sandbox"?1.04:kind==="collapseGas"?1.84:kind==="strike"?1.16:kind==="asteroid"?1.29:1};if(!fromSlider&&kind==='accretion')cam={x:0,y:0,z:[1,2.27,1.38,.98,.73][o.rings]};
  if(!fromSlider&&kind==='theia')cam={x:-5,y:19,z:1.43};if(kind==='theia'&&e("scenePick").value==='interior')o.preset="interior";
- w=create(o);if(w.scale72)fitScale72();if(!fromSlider||!startingPose)startingPose={...cam};interp();
+ w=create(o);if(phaseMap&&(w.scale72||w.disk))setGrainMap(null);if(w.scale72)fitScale72();if(!fromSlider||!startingPose)startingPose={...cam};interp();
 }
 function pick(k){
  if(!["accretion", "collapseHeavy", "scaleSun", "shockDemo", "oceanImpact", "holeBound", "empty", "capture", "stellarLife"].includes(k))return;
@@ -3988,12 +3991,11 @@ function pick(k){
  if(k==="accretion"){
   e("rockRings").value="2";e("rockSweep").value="0";e("rockHeatMode").value="on";preferCut=true;
   if(grains)e("particles").click();
-  if(thermal)e("thermal").click();
+  if(thermal)setGrainMap(null);
   setCut80(true);
  }
  if(k==="interior"){
-  k="theia";thermal=false;grains=false;
-  e("thermal").setAttribute("aria-pressed","false");e("heatKey").hidden=true;
+  k="theia";thermal=false;phaseMap=false;grains=false;syncGrainMap();
   e("particles").textContent="Show grains";e("particles").setAttribute("aria-pressed","false");
   preferCut=true;if(w)setCut80(true);
  }
@@ -5332,6 +5334,18 @@ function renderScale72(){
 // Skip circles that cannot affect the canvas, with a conservative extra
 // two CSS pixels for antialiasing at fractional device pixel ratios.
 // Preserve parcel order, temperature colors, radii and edge overlap exactly.
+function drawPhaseGrains(){
+ const scale=sc(),cx=centerX(),cy=H/2,gasR=Math.max(1.1,scale*3.4),solidR=Math.max(1.1,scale*2.24);
+ const jets=w.jets||[],mainCount=w.v.length,total=mainCount+jets.length;
+ for(let i=0;i<total;i++){
+  const p=i<mainCount?w.v[i]:jets[i-mainCount];
+  const x=(p.x-cam.x)*scale+cx,y=(p.y-cam.y)*scale+cy,radius=p.mat==="gas"?gasR:solidR;
+  const edge=radius+2;
+  if(x<-edge||y<-edge||x>W+edge||y>H+edge)continue;
+  g.fillStyle=PHASE_MAP_COLORS[censusPhase(p)];
+  g.beginPath();g.arc(x,y,radius,0,Math.PI*2);g.fill();
+ }
+}
 function drawThermalGrains(){
  const scale=sc(),cx=centerX(),cy=H/2,gasR=Math.max(1.1,scale*3.4),solidR=Math.max(1.1,scale*2.24);
  const jets=w.jets||[],mainCount=w.v.length,total=mainCount+jets.length;
@@ -5350,7 +5364,7 @@ function render(){
  updateCenter();
  if(focusSlice80&&focusSlice80.world!==w)exitFocus80();
  e("interiorKey").hidden=!w.layered||!cutView80;
- const unavailable=!!(w.scale72||w.disk);e("close80").hidden=unavailable||!cutView80;e("cutView80").disabled=unavailable;e("cutHint80").hidden=!cutView80||unavailable;
+ const unavailable=!!(w.scale72||w.disk);e("phaseMap").disabled=unavailable;e("close80").hidden=unavailable||!cutView80;e("cutView80").disabled=unavailable;e("cutHint80").hidden=!cutView80||unavailable;
  if(followBound77&&!drag){const h=w.flybyRead?.hole;if(h&&w.v.includes(h)){cam.x=h.x;cam.y=h.y;}}
  if(w.disk?.follow&&!drag){
   const a=diskTarget(w);if(a){cam.x=a.x;cam.y=a.y;}else w.disk.follow=false;
@@ -5398,6 +5412,7 @@ function render(){
   const x=20,y=H-22,k=5000/kmPerUnit*sc();g.strokeStyle="#b4c9e1";g.fillStyle="#b4c9e1";g.lineWidth=1.2;g.beginPath();g.moveTo(x,y-3);g.lineTo(x,y);g.lineTo(x+k,y);g.lineTo(x+k,y-3);g.stroke();g.font="11px system-ui";g.fillText("5,000 km",x,y-8);
  }
  if(!thermal)drawStellarObjects();
+ else if(phaseMap)drawPhaseGrains();
  else drawThermalGrains();
  if(kind==="theia")drawMoonLab();
  if(kind==="accretion")drawBoundVolatiles();
@@ -5462,7 +5477,7 @@ function fit(){
  const r=cv.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);const d=dpr();
  cv.width=Math.round(W*d);cv.height=Math.round(H*d);g.setTransform(d,0,0,d,0,0);
 }
-let following=false,thermal=false;
+let following=false,thermal=false,phaseMap=false;
 new ResizeObserver(fit).observe(cv);fit();pick("capture");
 function openDrawer(name){
  document.body.dataset.drawer=name;
@@ -5526,11 +5541,11 @@ function setCut80(on){
 }
 e("cutView80").onclick=()=>{
  const next=!cutView80;
- if(next){if(thermal)e("thermal").click();if(grains)e("particles").click();}
+ if(next){if(thermal)setGrainMap(null);if(grains)e("particles").click();}
  preferCut=next;setCut80(next);interp();
 };
 e("particles").onclick=()=>{grains=!grains;
- if(grains&&thermal){thermal=false;e("heatKey").hidden=true;e("thermal").setAttribute("aria-pressed","false");}
+ if(grains&&thermal){thermal=false;phaseMap=false;syncGrainMap();}
  setCut80(!grains&&preferCut);e("particles").textContent=grains?"Show surface":"Show grains";e("particles").setAttribute("aria-pressed",String(grains));};
 e("clean").onclick=()=>{captureMode(true);e("panelToggle").focus();};
 e("snap").onclick=()=>{render();
@@ -5592,11 +5607,19 @@ e("orbitCenter").onchange=()=>{w.orbitCenter=e("orbitCenter").value;placementNot
 e("autoOrbit").onclick=()=>insertOrbit();
 e("toOrbit").onclick=orbitTool;
 e("blank").onclick=()=>{pick("empty");showShelf("matter")};
-e("thermal").onclick=()=>{
- thermal=!thermal;
+function syncGrainMap(){
+ e("thermal").setAttribute("aria-pressed",String(thermal&&!phaseMap));
+ e("phaseMap").setAttribute("aria-pressed",String(thermal&&phaseMap));
+ e("heatKey").hidden=!thermal||phaseMap;e("phaseKey").hidden=!thermal||!phaseMap;
+}
+function setGrainMap(mode){
+ thermal=mode=== "heat"||mode==="phase";phaseMap=mode==="phase";
  if(thermal&&grains){grains=false;e("particles").setAttribute("aria-pressed","false");e("particles").textContent="Show grains";}
- setCut80(!thermal&&preferCut);e("heatKey").hidden=!thermal;e("thermal").setAttribute("aria-pressed",String(thermal));
-};
+ setCut80(!thermal&&preferCut);syncGrainMap();viewDirty=true;
+}
+e("phaseKey").innerHTML=PHASE_CENSUS_LABELS.map((label,i)=>'<span><i style="background:'+PHASE_MAP_COLORS[i]+'"></i>'+label+'</span>').join("");
+e("thermal").onclick=()=>setGrainMap(thermal&&!phaseMap?null:"heat");
+e("phaseMap").onclick=()=>{if(!w.scale72&&!w.disk)setGrainMap(thermal&&phaseMap?null:"phase");};
 e("paths").onclick=()=>e("paths").setAttribute("aria-pressed",String(e("paths").getAttribute("aria-pressed")!=="true"));
 e("startingView").onclick=()=>{
  releaseTraceFollow();

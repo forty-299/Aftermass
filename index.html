@@ -246,6 +246,8 @@ body:is(.closed,.clean) #rockMeter{display:none}
 @keyframes fortyTurn{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){#fortyMark{animation:none}}
 #advanceStatus{font-variant-numeric:tabular-nums;color:var(--teal);min-height:2.8em;margin:0}
+
+.censusTable{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums;margin:8px 0}.censusTable th,.censusTable td{padding:5px 3px;border-bottom:1px solid #405068;text-align:right}.censusTable th:first-child{text-align:left;font-weight:500}.censusTable tfoot{color:#f6d6aa;font-weight:700}.censusTable thead{color:var(--muted)}
 </style><style id="forty-opening-style">
 #fortyOpening{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;z-index:2147483647;display:grid;place-items:center;background:#070b12;color:#f2f5fa;font-family:system-ui,sans-serif;isolation:isolate;animation:fortyOpenOut 2.8s both;overflow:hidden;touch-action:none}
 #fortyOpening .fo-core{position:relative;display:grid;place-items:center;width:min(82vw,26rem);margin:0;text-align:center;gap:12px}
@@ -464,7 +466,7 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div class="field"><span>Hydrogen &amp; helium</span><output id="diskGasRead"></output></div>
 </div>
 <button id="diskFollow" aria-pressed="false" hidden>Follow body</button>
-</section><dl class="telemetry" aria-label="Simulation readings"><div><dt>Particles</dt><dd id="count">—</dd></div><div><dt>Molten</dt><dd id="melt">—</dd></div><div><dt id="metricLabel">Body shape</dt><dd id="visc">—</dd></div><div id="phaseRoot" hidden><dt>Water · Gas · Plasma</dt><dd id="phases">—</dd></div><div id="silicateRoot" hidden><dt>Rock vapor</dt><dd id="silicateCount">—</dd></div><div id="condRoot" hidden><dt>Ice · Frost · Liquefied gas</dt><dd id="condensed">—</dd></div></dl><section class="divider" id="stellarFuelRead" hidden><h3 class="sectionLabel">Stellar lifetime fuel</h3><p class="hint" id="stellarFuelLine">—</p><p class="hint">Final-stage evolution uses fuel exhaustion, actual contraction and mass; game units, not an astrophysical stellar structure model.</p></section><section class="divider" id="novaRead" hidden aria-labelledby="novaHeading">
+</section><dl class="telemetry" aria-label="Simulation readings"><div><dt>Particles</dt><dd id="count">—</dd></div><div><dt>Molten</dt><dd id="melt">—</dd></div><div><dt id="metricLabel">Body shape</dt><dd id="visc">—</dd></div><div id="phaseRoot" hidden><dt>Water · Gas · Plasma</dt><dd id="phases">—</dd></div><div id="silicateRoot" hidden><dt>Rock vapor</dt><dd id="silicateCount">—</dd></div><div id="condRoot" hidden><dt>Ice · Frost · Liquefied gas</dt><dd id="condensed">—</dd></div></dl><details id="materialCensus" class="divider"><summary>Material census</summary><p class="hint">All current parcels, including those outside the camera. Mass is in game units; condensed and vapor phases of the same material share a row. Compact and mixed stellar material are separate.</p><table class="censusTable"><thead><tr><th scope="col">Material</th><th scope="col">Parcels</th><th scope="col">Mass</th></tr></thead><tbody id="materialCensusRows"></tbody><tfoot><tr><th scope="row">Total</th><td id="materialCensusCount">—</td><td id="materialCensusMass">—</td></tr></tfoot></table></details><section class="divider" id="stellarFuelRead" hidden><h3 class="sectionLabel">Stellar lifetime fuel</h3><p class="hint" id="stellarFuelLine">—</p><p class="hint">Final-stage evolution uses fuel exhaustion, actual contraction and mass; game units, not an astrophysical stellar structure model.</p></section><section class="divider" id="novaRead" hidden aria-labelledby="novaHeading">
 <h3 class="sectionLabel" id="novaHeading">Stellar remnants · latest event</h3>
 <p class="hint" id="novaEvent">—</p>
 <div class="field"><span>Original core mass</span><output id="novaCoreStart">—</output></div>
@@ -3173,6 +3175,27 @@ function aspect(w){
  xx-=x*x/n;xy-=x*y/n;yy-=y*y/n;
  const d=Math.hypot(xx-yy,2*xy);return Math.sqrt((xx+yy+d)/Math.max(1,xx+yy-d));
 }
+const CENSUS_LABELS=["Rock / silicate","Iron","Water","Hydrogen","Nitrogen","Carbon dioxide","Argon","Mixed stellar material","Stellar ejecta / wind","Compact remnants","Other / unlabelled"];
+function censusMaterial(p){
+ if(p.compact||p.stellarType==="blackHole")return 9;
+ switch(p.species){
+  case "silicate":return 0;case "water":return 2;case "hydrogen":return 3;
+  case "nitrogen":return 4;case "co2":return 5;case "argon":return 6;
+  case "starBody":return 7;
+  case "jet":case "wind":case "supernova":case "kilonova":case "envelope":return 8;
+ }
+ if(p.species)return 10;
+ if(p.mat==="rock")return 0;if(p.mat==="iron")return 1;if(p.mat==="ice")return 2;
+ return 10;
+}
+function materialCensus(world){
+ const rows=CENSUS_LABELS.map(label=>({label,count:0,mass:0}));
+ let count=0,mass=0;
+ const add=p=>{const r=rows[censusMaterial(p)],m=particleMass(p);r.count++;r.mass+=m;count++;mass+=m;};
+ for(const p of world.v)add(p);
+ for(const p of world.jets||[])add(p);
+ return {rows,count,mass};
+}
 function stats(w){
  let mean=0,flow=0,melt=0,speed=0,finite=true;
  for(const p of w.v){mean+=p.temp;flow+=grainViscosity(p);speed+=Math.hypot(p.vx,p.vy);if(p.mat!=="gas"&&p.mat!=="ice"&&p.temp>=(p.mat==="iron"?.92:.68))melt++;if(!Number.isFinite(p.x+p.y+p.temp))finite=false;}
@@ -3670,8 +3693,19 @@ function showNovaRemnants(){
  if(w.novaRead.collapse)e("novaLaterCollapse").textContent="Fallback collapsed the "+(w.novaRead.collapse.fromType==="pulsar"?"pulsar":"neutron star")+" into a black hole at "+w.novaRead.collapse.time.toFixed(2)+" s (core mass "+mass(w.novaRead.collapse.mass)+").";
  e("novaSpread").textContent=a.spread==null?"—":a.spread.toFixed(1)+" u";
 }
+function refreshMaterialCensus(){
+ const panel=e("materialCensus");
+ if(!panel.open||document.body.dataset.drawer!=="data"||document.body.classList.contains("closed")||document.body.classList.contains("clean"))return;
+ const report=materialCensus(w),fmt=v=>v.toLocaleString("en-US",{maximumFractionDigits:2});
+ const body=e("materialCensusRows");
+ const html=report.rows.filter(r=>r.count).map(r=>"<tr><th scope='row'>"+r.label+"</th><td>"+fmt(r.count)+"</td><td>"+fmt(r.mass)+"</td></tr>").join("");
+ if(body.dataset.render!==html){body.innerHTML=html;body.dataset.render=html;}
+ e("materialCensusCount").textContent=fmt(report.count);e("materialCensusMass").textContent=fmt(report.mass);
+}
+e("materialCensus").addEventListener("toggle",refreshMaterialCensus);
 function interp(){
  viewDirty=true;
+ refreshMaterialCensus();
  monitor();showOutflowBudget();showNovaRemnants();
  if(kind==="oceanImpact"&&w.sea){
   const s=w.sea,hit=s.hit,first=!s.shots?"No impactor":hit==null?"Not yet":hit.toFixed(2)+" s";
@@ -5372,6 +5406,7 @@ function openDrawer(name){
  document.body.dataset.drawer=name;
  for(const k of ["scene","tools","view","data"]){e("drawer"+k[0].toUpperCase()+k.slice(1)).hidden=k!==name;}
  for(const b of document.querySelectorAll("button[data-drawer]"))b.setAttribute("aria-pressed",String(b.dataset.drawer===name));
+ if(name==="data")refreshMaterialCensus();
  if(name!=="none")e("drawerTitle").textContent={scene:"Scene setup",tools:"Tools & materials",view:"View options",data:"Readings"}[name];
 }
 for(const b of document.querySelectorAll("button[data-drawer]"))b.onclick=()=>openDrawer(document.body.dataset.drawer===b.dataset.drawer?"none":b.dataset.drawer);

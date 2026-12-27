@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.35
+# Aftermass Particle Lab 0.36
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -401,3 +401,6 @@ first-contact pauses occurred at 0.132 (0.0°) and 0.540 (51.8°).
 
 ## 0.35 — Forty Studios Opening
 - A short animated opening reveals the original Forty Studios logo and game title, then dismisses automatically. Skip intro / Escape / Enter continues immediately. Reduced-motion preference uses a brief static logo. No physics, saved settings or particle-count changes. Tested automatic dismissal, skip and existing gameplay controls in Chrome.
+
+## 0.36 — Material Camera
+- Display → Camera target can follow iron, condensed water, water vapor or molten rock. The camera uses the actual displayed particle snapshot (including mesh input in Surface/Split), weighted by the continuous material phase fraction. Missing material leaves the camera at its last position until that phase appears. Fit returns to free view. Gas-only scenarios hide material targets. No physics or particle count changes.

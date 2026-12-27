@@ -69,6 +69,7 @@ summary{cursor:pointer;color:#ddd1c3}.legend,.phaseBar{height:5px;background:lin
 kbd{font:10px ui-monospace,monospace;margin-left:8px;color:#e7d9cc;background:#2c2929;border:1px solid #4c4440;border-radius:3px;padding:2px 4px}
 #probe.sliceProbe80{white-space:pre-wrap;max-width:min(300px,calc(100vw - 16px));border-radius:6px}
 #probe{position:fixed;white-space:pre;pointer-events:none;background:#201c1a;border:1px solid #4b3a31;font:11px ui-monospace,monospace;padding:6px 9px;z-index:4}
+#traceRead{white-space:pre-line;line-height:1.4}
 #traceRead,#frameIssue{position:fixed;border:1px solid #5a493a;background:#201c1a;bottom:calc(var(--footer) + 12px);right:12px;max-width:75vw;padding:6px 9px;pointer-events:none;z-index:4;font:12px system-ui}
 #frameIssue{bottom:calc(var(--footer) + 48px);color:#ffc78e}
 body:is(.closed,.clean) .ui{display:none}body:is(.closed,.clean) .stage{inset:0}body:is(.closed,.clean) #closeBack80{display:none}body.clean #panelToggle{opacity:.55}body.clean #panelToggle:hover{opacity:1}
@@ -3282,6 +3283,10 @@ function traceTick(){
  if(!trace||!trace.p)return;
  const p=trace.p;
  if(w.v[p.id]!==p&&!w.v.includes(p)){trace.p=null;return;}
+ if(w.tick-trace.sampleTick>=6){
+  trace.path.push([p.x,p.y]);trace.sampleTick=w.tick;
+  if(trace.path.length>180)trace.path.shift();
+ }
  const phase=tracePhase(p);
  if(phase!==trace.last){trace.changes.push((w.tick*DT).toFixed(2)+" s "+trace.last+" → "+phase);trace.last=phase;if(trace.changes.length>2)trace.changes.shift();}
 }
@@ -3289,12 +3294,12 @@ function traceHud(){
  const out=e("traceRead"),p=trace?.p;
  out.hidden=!trace&&mode!==5;
  if(out.hidden)return;
- out.textContent=p?(p.species||p.mat)+" · "+trace.last+" · Heat "+Math.round(p.temp*100)+"/100"+(trace.changes.length?"  |  "+trace.changes.join("  ·  "):""):trace?"Tracked grain is gone. Select Trace to pick another.":"Trace: click a grain to watch its phase and heat. Esc clears.";
+ out.textContent=p?(p.species||p.mat)+" · "+trace.last+" · Heat "+Math.round(p.temp*100)+"/100"+"\nSpeed "+Math.hypot(p.vx,p.vy).toFixed(1)+" u/s · Displacement "+Math.hypot(p.x-trace.start[0],p.y-trace.start[1]).toFixed(1)+" u · Tracked "+Math.max(0,(w.tick-trace.startTick)*DT).toFixed(2)+" s"+(trace.changes.length?"  |  "+trace.changes.join("  ·  "):""):trace?"Tracked grain is gone. Select Trace to pick another.":"Trace: click a grain to track phase, speed and its recent path. Esc clears.";
 }
 function traceSelect(x,y){
  let best=null,d=14*14;
  for(const p of w.v){const [px,py]=P(p.x,p.y),r=(x-px)**2+(y-py)**2;if(r<d){d=r;best=p;}}
- trace=best?{p:best,last:tracePhase(best),changes:[]}:null;
+ trace=best?{p:best,last:tracePhase(best),changes:[],startTick:w.tick,sampleTick:w.tick,start:[best.x,best.y],path:[[best.x,best.y]]}:null;
  traceHud();
 }
 function updateHud(){
@@ -5213,7 +5218,14 @@ function render(){
  if(kind==="theia")drawMoonLab();
  if(kind==="accretion")drawBoundVolatiles();
  if(trace?.p&&!document.body.classList.contains("clean")&&!document.body.classList.contains("closed")){
-  const [x,y]=P(trace.p.x,trace.p.y);if(x>=0&&y>=0&&x<W&&y<H){
+  const [x,y]=P(trace.p.x,trace.p.y);
+  // Recent sampled world-space path; purely visual, never changes simulation.
+  if(trace.path.length>1){
+   g.save();g.strokeStyle="rgba(177,255,241,.72)";g.lineWidth=1.25;g.setLineDash([4,3]);g.beginPath();
+   for(let i=0;i<trace.path.length;i++){const [a,b]=P(...trace.path[i]);if(i===0)g.moveTo(a,b);else g.lineTo(a,b);}
+   g.lineTo(x,y);g.stroke();g.restore();
+  }
+  if(x>=0&&y>=0&&x<W&&y<H){
    g.save();g.strokeStyle="#b1fff1";g.lineWidth=1.6;g.beginPath();g.arc(x,y,8,0,2*Math.PI);g.stroke();g.restore();
   }
  }

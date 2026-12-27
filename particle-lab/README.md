@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.41
+# Aftermass Particle Lab 0.42
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -422,3 +422,7 @@ first-contact pauses occurred at 0.132 (0.0°) and 0.540 (51.8°).
 ## 0.41 — Faster Clump Scans
 - Automatic aftermath and manual clump scans reuse the exact neighbor distances from the current accepted derivative, avoiding a duplicate spatial search. No change to group definitions, parcel count, force computation or integration. The general scan function still searches fresh when called directly without an accepted list. The automatic scan duration and manual scan duration are visible in the controls; these numbers measure the scan only, not FPS.
 - In an isolated three-scan CPU benchmark on accepted layered worlds, the 6,144-parcel scan averaged 19.28 → 6.71 ms, and 24,576 averaged 58.42 → 14.83 ms, with identical full reports. Tested initial, impact, heating, spin, radial impulse and rewound states. Timing is hardware- and scene-dependent, not a whole-game frame-rate claim.
+
+## 0.42 — World Phase Comparison
+
+Open Phases by original world to compare the actual molten silicate, molten iron and vaporized water fractions separately for A and B. Totals use accepted solver phase weights and each original group's mass of that material (including detached debris). A dash indicates material is absent. Single planets show A only; gas-only scenes hide this panel. Heating, cooling, rewinding and resets update from the accepted solver state. Physics and global phase measurements are unchanged.

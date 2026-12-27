@@ -48,13 +48,17 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=trace-export)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=phase-map)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: Grain Trace Export
+## Latest update: Material Phase View
+
+Open View → Material phase view. Each visible simulated grain and active stellar jet is colored by its actual phase using the same classification as the Phase Census: solid and molten rock/iron, ice, liquid water, other liquids, water vapor, rock vapor, other gas, plasma and compact remnants. Colors change as the material changes; the legend explains every category. Off-screen parcels remain simulated. Switch back to the ordinary cutaway or temperature view without resetting. No physics changes.
+
+## Grain Trace Export
 
 Tools → Actions → Trace, select a grain, run or step the experiment, and choose Export trace CSV. The last 180 sampled observations (one per six physics ticks, about 12 simulated seconds) include elapsed time, position, velocity, speed, heat, mass, material and phase in game units. Export is available even if the tracked grain was removed; selecting another grain or resetting clears it. Physics is unchanged.
 

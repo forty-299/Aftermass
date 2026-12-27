@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.44
+# Aftermass Particle Lab 0.45
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -434,3 +434,9 @@ Pause and use Particle probe → Switch to Particles, enable Inspect a parcel, a
 ## 0.44 — Parcel Camera
 
 Pause in Particles, enable the probe, tap a parcel and click Follow selected parcel. The camera centers its exact position from every displayed solver snapshot during playback, step, rewind and live thermal edits. The readout and marker keep following that parcel index, even if it changes phase or leaves a remnant. The cut still controls marker visibility. Release parcel camera, Fit view, another camera target, reset or leaving Particles stops following. No physics changes or extra solver scans.
+
+## 0.45 — Heat Comparison
+
+Choose Heat trial · Cold impactor or Heat trial · Molten impactor. Both are the same 384-parcel equal-mass wet worlds (25% water on each), standard iron, speed 1.80, offset 0.60, zero spin, tree gravity and radiative cooling. Only impactor B’s initial normalized thermal energy changes from 0.045 to 0.300; A begins at 0.045 in both. The hot impactor has fully molten rock and iron and vaporized water initially by the existing model, not a scripted explosion. All parcels evolve from the same positions and velocities. Compare actual phases by original world, and adjust the controls to create a custom run.
+
+At normalized t=1.680 in the matched 384-parcel solver run, the cold-impactor trial had 24.2% molten iron and the molten-impactor trial 89.2% molten iron; both retained total mass of 1. These are outcomes of this experimental setup, not physical predictions. Browser tests verified both presets at t0, actual first contact at t0.144, material phase readouts and the legacy head-on controls.

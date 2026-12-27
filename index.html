@@ -70,7 +70,11 @@ kbd{font:10px ui-monospace,monospace;margin-left:8px;color:#e7d9cc;background:#2
 #probe.sliceProbe80{white-space:pre-wrap;max-width:min(300px,calc(100vw - 16px));border-radius:6px}
 #probe{position:fixed;white-space:pre;pointer-events:none;background:#201c1a;border:1px solid #4b3a31;font:11px ui-monospace,monospace;padding:6px 9px;z-index:4}
 #traceRead{white-space:pre-line;line-height:1.4;display:block}
-#tracePanel[hidden],#traceRead[hidden],#traceFollow[hidden]{display:none}
+#tracePanel[hidden],#traceRead[hidden],#traceFollow[hidden],#traceHeat[hidden]{display:none}
+#traceHeat{margin-top:5px;max-width:260px;color:#ffcea2;font-size:11px}
+#traceHeat svg{display:block;width:100%;height:38px;background:#0d1721;border:1px solid #425364;border-radius:4px;margin:3px 0}
+#traceHeat polyline{fill:none;stroke:#f6ad72;stroke-width:1.7;vector-effect:non-scaling-stroke}
+#traceHeat small{color:#a6b9c9;display:block}
 #traceFollow{pointer-events:auto;margin-top:6px;padding:5px 9px;min-height:30px;font:600 12px system-ui;border:1px solid #557b82;color:#d6fff5;border-radius:5px;background:#1b313d;cursor:pointer}
 #traceFollow[aria-pressed=true]{background:#28574e;border-color:#8cf7d6}
 #tracePanel,#frameIssue{position:fixed;border:1px solid #5a493a;background:#201c1a;bottom:calc(var(--footer) + 12px);right:12px;max-width:75vw;padding:6px 9px;pointer-events:none;z-index:4;font:12px system-ui}
@@ -518,7 +522,7 @@ body:is(.closed,.clean) #rockMeter{display:none}
 
 
 <output id="probe" aria-live="off" hidden></output>
-<button id="closeBack80" hidden style="position:fixed;right:12px;bottom:calc(var(--footer) + 14px);z-index:4">Back to overview</button><div id="tracePanel" hidden><output id="traceRead" hidden></output><button id="traceFollow" hidden type="button" aria-pressed="false">Follow traced grain</button></div><output id="frameIssue" role="status" hidden></output><div class="transport"><span id="state" class="state">READY</span><button id="play" class="primary"><svg class="uiGlyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg><span id="playText">Run</span></button><button id="step"><svg class="uiGlyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l9 6-9 6zm12 0v12"/></svg>Step</button><button id="jumpTen" hidden>+10 s</button><button id="reset"><svg class="uiGlyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7 7 0 1 1 0 5M5 5v5h5"/></svg>Reset</button>
+<button id="closeBack80" hidden style="position:fixed;right:12px;bottom:calc(var(--footer) + 14px);z-index:4">Back to overview</button><div id="tracePanel" hidden><output id="traceRead" hidden></output><div id="traceHeat" hidden><span id="traceHeatRange"></span><svg viewBox="0 0 240 38" preserveAspectRatio="none" role="img" aria-label="Recent grain heat history"><path d="M0 19H240" stroke="#32435a" stroke-dasharray="3 4"/><polyline id="traceHeatLine"/></svg><small id="traceHeatWindow"></small></div><button id="traceFollow" hidden type="button" aria-pressed="false">Follow traced grain</button></div><output id="frameIssue" role="status" hidden></output><div class="transport"><span id="state" class="state">READY</span><button id="play" class="primary"><svg class="uiGlyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l11 7-11 7z"/></svg><span id="playText">Run</span></button><button id="step"><svg class="uiGlyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l9 6-9 6zm12 0v12"/></svg>Step</button><button id="jumpTen" hidden>+10 s</button><button id="reset"><svg class="uiGlyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10a7 7 0 1 1 0 5M5 5v5h5"/></svg>Reset</button>
 <select id="time" aria-label="Simulation speed"><option value=".05">0.05×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select><span id="clock" class="clock">0.00 s</span><div class="footerHelp"><kbd>Space</kbd> Play / pause <kbd>R</kbd> Reset <kbd>Wheel</kbd> Zoom</div></div>
 </div></main>
 <dialog id="titleScreen" aria-labelledby="titleName">
@@ -3304,12 +3308,35 @@ function traceTick(){
  if(!trace||!trace.p)return;
  const p=trace.p;
  if(w.v[p.id]!==p&&!w.v.includes(p)){trace.p=null;return;}
+ if(Number.isFinite(p.temp)){
+  trace.heatMin=Math.min(trace.heatMin,p.temp);
+  trace.heatMax=Math.max(trace.heatMax,p.temp);
+ }
  if(w.tick-trace.sampleTick>=6){
   trace.path.push([p.x,p.y]);trace.sampleTick=w.tick;
   if(trace.path.length>180)trace.path.shift();
+  if(Number.isFinite(p.temp)){
+   trace.heatHistory.push([w.tick,p.temp]);
+   if(trace.heatHistory.length>180)trace.heatHistory.shift();
+  }
  }
  const phase=tracePhase(p);
  if(phase!==trace.last){trace.changes.push((w.tick*DT).toFixed(2)+" s "+trace.last+" → "+phase);trace.last=phase;if(trace.changes.length>2)trace.changes.shift();}
+}
+function traceHeatHud(p){
+ const box=e("traceHeat");box.hidden=!p||!trace?.heatHistory.length;
+ if(box.hidden)return;
+ const history=trace.heatHistory,first=history[0][0],last=history.at(-1)[0];
+ const range="Heat range "+(trace.heatMin*100).toFixed(1)+"–"+(trace.heatMax*100).toFixed(1)+" / 100";
+ if(e("traceHeatRange").textContent!==range)e("traceHeatRange").textContent=range;
+ const line=e("traceHeatLine");
+ if(line._history!==history||line._last!==last){
+  const scale=Math.max(1,Math.ceil(Math.max(...history.map(h=>h[1]))*10)/10);
+  line._history=history;line._last=last;
+  const span=Math.max(6,last-first);
+  line.setAttribute("points",(history.length===1?[history[0],[last+.15,history[0][1]]]:history).map(([tick,temp])=>((tick-first)/span*234+3).toFixed(1)+","+(35-clamp(temp/scale,0,1)*32).toFixed(1)).join(" "));
+  e("traceHeatWindow").textContent="Last "+((last-first)*DT).toFixed(2)+" simulated s · scale 0–"+Math.round(scale*100);
+ }
 }
 function traceHud(){
  const out=e("traceRead"),p=trace?.p,button=e("traceFollow");
@@ -3317,8 +3344,9 @@ function traceHud(){
  button.hidden=!p||!!w.disk||!!w.scale72;
  button.textContent=trace?.follow?"Release grain camera":"Follow traced grain";
  button.setAttribute("aria-pressed",String(!!trace?.follow));
+ traceHeatHud(p);
  if(out.hidden)return;
- out.textContent=p?(p.species||p.mat)+" · "+trace.last+" · Heat "+Math.round(p.temp*100)+"/100"+"\nSpeed "+Math.hypot(p.vx,p.vy).toFixed(1)+" u/s · Displacement "+Math.hypot(p.x-trace.start[0],p.y-trace.start[1]).toFixed(1)+" u · Tracked "+Math.max(0,(w.tick-trace.startTick)*DT).toFixed(2)+" s"+(trace.changes.length?"  |  "+trace.changes.join("  ·  "):""):trace?"Tracked grain is gone. Select Trace to pick another.":"Trace: click a grain to track phase, speed and its recent path. Esc clears.";
+ out.textContent=p?(p.species||p.mat)+" · "+trace.last+" · Heat "+Math.round(p.temp*100)+"/100"+"\nSpeed "+Math.hypot(p.vx,p.vy).toFixed(1)+" u/s · Displacement "+Math.hypot(p.x-trace.start[0],p.y-trace.start[1]).toFixed(1)+" u · Tracked "+Math.max(0,(w.tick-trace.startTick)*DT).toFixed(2)+" s"+(trace.changes.length?"  |  "+trace.changes.join("  ·  "):""):trace?"Tracked grain is gone. Select Trace to pick another.":"Trace: click a grain to track phase, speed, heat history and recent path. Esc clears.";
 }
 function releaseTraceFollow(){if(trace?.follow){trace.follow=false;traceHud();viewDirty=true}}
 e("traceFollow").onclick=()=>{
@@ -3332,7 +3360,7 @@ e("traceFollow").onclick=()=>{
 function traceSelect(x,y){
  let best=null,d=14*14;
  for(const p of w.v){const [px,py]=P(p.x,p.y),r=(x-px)**2+(y-py)**2;if(r<d){d=r;best=p;}}
- trace=best?{p:best,last:tracePhase(best),changes:[],startTick:w.tick,sampleTick:w.tick,start:[best.x,best.y],path:[[best.x,best.y]]}:null;
+ trace=best?{p:best,last:tracePhase(best),changes:[],startTick:w.tick,sampleTick:w.tick,start:[best.x,best.y],path:[[best.x,best.y]],heatMin:best.temp,heatMax:best.temp,heatHistory:[[w.tick,best.temp]]}:null;
  traceHud();
 }
 function updateHud(){

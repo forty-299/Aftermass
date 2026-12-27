@@ -56,17 +56,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v9.0 (original particle edition)
+## Aftermass 2D — v9.1 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=9.0)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=9.1)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v9.0 Cutaway Identity & Gas Rendering
+## Latest update: v9.1 Terrain Shading Reuse
+
+Fast graphics and fallback terrain reuse exact static mineral texture shading while temperature, density, lighting and grain motion continue updating. A matched 8,000-grain moving terrain test eliminated over 99% of repeated texture trigonometry after warmup with identical pixels and ejecta. No particles, resolution, scenarios or physics removed. This measures rendering work, not FPS.
+
+## v9.0 Cutaway Identity & Gas Rendering
 
 A distinct cross-section icon and visible header version badge. Gas drawing caches projection and skips spectral processing for wholly offscreen natural hydrogen. In matched synthetic 8,000-grain cutaway views, spectrum calculations fell from 8,000 to 80 with identical rendered pixels, opacity and uploads. The full game still has 36 scenes and demo nine. No physics or parcel count change.
 

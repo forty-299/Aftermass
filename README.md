@@ -34,15 +34,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ## Aftermass 2D — Magma (original particle edition)
 
-The original 2D cross-section sandbox remains available, unchanged. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
+The original 2D cross-section sandbox remains available and now includes Precision Time. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=optical-culling)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=precision-time)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: Optical Culling
+## Latest update: Precision Time
+
+In **Scene → Simulated time to advance**, choose a single physics tick (1/90 simulated second) or 10 seconds, in addition to the previous 0.2, 1 and 5 second options. The panel displays the current simulation time, exact target and ticks remaining while advancing. Stop advancing pauses early; Reset clears the trial. The original timestep, physics and scene availability are unchanged. The full Forty Studios logo rotates slowly in the upper-left of the simulation with reduced-motion support, and is included in saved PNGs.
+
+Browser verification: the demo reached tick 1, then tick 19 after 0.2 seconds, stopped a long advance early and reset to tick 0. The full game HTML reached tick 91 after one tick plus one second, and a blank trial reached exactly tick 900 at 10.000 simulated seconds. PNG export verified. The Windows package retains the original direct executable and WebView2 loader; native Windows launch was not re-tested.
+
+## Optical Culling
 
 In both editions, the radiation-screen solver now skips only material provably outside the outermost optical-depth bands before doing distance calculations. This reduces unnecessary work in wide, crowded sandboxes without changing the radiation or shielding model, the gravity solver or any particle state. In an isolated 8,000-grain wide-field benchmark, the same 250-screen calculation had median times of 101.85 to 70.10 ms for a pulsar and 58.40 to 21.10 ms for an ordinary stellar source. Every sampled transmission result was identical. These are screen-solver timings, not whole-game FPS.
 

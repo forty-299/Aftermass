@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.33
+# Aftermass Particle Lab 0.34
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -385,3 +385,16 @@ first-contact pauses occurred at 0.132 (0.0°) and 0.540 (51.8°).
   All texture changes preserved t=0.000; head-on collision reached 99% molten
   silicate and 99% vaporized water and showed the molten surface rather than
   retaining the unheated textures. Existing numerical regression passed.
+
+## 0.34 — Fragment Census
+- Impact aftermath lists the four largest detached condensed fragments at the
+  current live scan, ranked by actual parcel mass. Each shows equal-mass parcel
+  count, share of the whole system, mean heat, rotation index, and relative
+  center distance and speed from the largest clump, plus its estimated fate.
+- The display uses the existing sampled neighbor graph. Rankings can change;
+  these are not persistent body IDs or guaranteed moons. Nothing changes
+  particle states, forces, particle count or reconstruction.
+- Verified a 384-parcel grazing trial in the browser: the largest departed
+  group contained 187 parcels (48.7% total mass) at t≈5.28, with smaller
+  groups listed separately; tracking off/on and reset passed. No app errors.
+  Full solver regression and aftermath bookkeeping tests passed.

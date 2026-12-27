@@ -1,12 +1,92 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><title>Aftermass 3D — Beta 0.47</title><link rel="icon" type="image/svg+xml" href="mesh-icon.svg?build=0.47"><link rel="stylesheet" href="game.css?build=0.47"></head><body><canvas id="view"></canvas><div id="labels"></div><img id="fortyWatermark" src="forty.png" alt="Forty Studios"><section id="meshStartup" role="dialog" aria-modal="true" aria-labelledby="meshStartupTitle" aria-describedby="meshStatus" tabindex="-1">
-<div class="meshStartupCard">
-<div class="meshStudio"><span>FORTY STUDIOS · PRESENTS</span></div>
-<div class="meshCubeStage" aria-hidden="true"><div class="meshOrbitalLight"></div><div class="meshCube"><div class="meshCubeFace meshCubeFront"><img id="meshSplashLogo" alt="" draggable="false"></div><div class="meshCubeFace meshCubeRight"></div><div class="meshCubeFace meshCubeLeft"></div><div class="meshCubeFace meshCubeTop"></div><div class="meshCubeFace meshCubeBottom"></div><div class="meshCubeFace meshCubeBack"></div></div></div>
-<h1 id="meshStartupTitle">AFTERMASS <span>3D</span></h1><p class="meshStartupEdition">GRAVITY LAB / BETA 0.47</p>
-<div class="meshMeter"><progress id="meshLoadProgress" max="100" value="10" aria-label="Startup calibration progress"></progress><span id="meshLoadPercent">10%</span></div>
-<div id="meshStatus" role="status" aria-live="polite">Loading the 3D renderer…</div><p id="meshStartupInfo">Calibrating orbital visuals on this device. Planetary physics, particles and surface data stay intact.</p>
-<button id="meshSkip" type="button">Skip calibration</button>
-</div></section>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"><title>Aftermass 3D — Beta 0.47</title><link rel="icon" type="image/svg+xml" href="mesh-icon.svg?build=0.47"><link rel="stylesheet" href="game.css?build=0.47"><style>#meshStartup#meshStartup{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;max-width:none!important;max-height:none!important;padding:0!important;margin:0!important;overflow:auto!important;border:none!important;background:radial-gradient(ellipse at 50% 30%,#082830,#030912 68%)!important;--ice:#82f6df;color:white!important;animation:none!important}
+ #meshStartup#meshStartup[hidden]{display:none!important}
+ #meshStartup#meshStartup::before,#meshStartup#meshStartup::after{display:none!important}
+ #meshStartup#meshStartup .am{display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;min-height:100dvh;width:min(92vw,620px);padding:2vh 0;margin:auto;text-align:center;font:500 clamp(12px,2.5vh,17px)/1.25 'Segoe UI',sans-serif;color:#f6faff;gap:1vh}
+ #meshStartup#meshStartup .am canvas{position:static!important;display:block!important;width:min(90vw,85vh,600px)!important;height:auto!important;aspect-ratio:500/230;background:none!important;transform:none!important;inset:auto!important;pointer-events:none}
+ #meshStartup#meshStartup .am strong{font:800 min(9vw,8vh,62px)/1 Arial,sans-serif;letter-spacing:.12em;white-space:nowrap}
+ #meshStartup#meshStartup .am .studio{font:bold clamp(10px,2.1vh,14px)/1.2 Arial;letter-spacing:.09em;color:var(--ice)}
+ #meshStartup#meshStartup .am .edition{color:#b9cce0;font-size:1em;letter-spacing:.2em}
+ #meshStartup#meshStartup .am .meter{width:min(88vw,520px);margin:3vh 0 1vh;display:flex;align-items:center;gap:14px;color:var(--ice);font-variant-numeric:tabular-nums}
+ #meshStartup#meshStartup .am progress{appearance:none;display:block;flex:1;width:0;min-width:0;height:7px;border:0;border-radius:6px;overflow:hidden;background:#24384a;margin:0}
+ #meshStartup#meshStartup .am progress::-webkit-progress-bar{background:#24384a}
+ #meshStartup#meshStartup .am progress::-webkit-progress-value{background:linear-gradient(90deg,var(--ice),#fff);border-radius:6px;transition:width .12s linear}
+ #meshStartup#meshStartup .am progress::-moz-progress-bar{background:var(--ice)}
+ #meshStartup#meshStartup .am [role=status]{font:600 1.06em/1.25 'Segoe UI',sans-serif;color:white;margin:0}
+ #meshStartup#meshStartup .am .note{font:400 .87em/1.35 'Segoe UI',sans-serif;color:#afc6d9;min-height:2.7em;margin:0;max-width:90%}
+ #meshStartup#meshStartup .am button{position:static!important;display:block;transform:none!important;margin:1vh auto;padding:.7em 1.7em;border:1px solid #547084;background:#102031;color:white;border-radius:24px;font:600 .94em/1.2 'Segoe UI',sans-serif;cursor:pointer;min-height:0;width:auto;height:auto}
+ #meshStartup#meshStartup .am button:hover,#meshStartup#meshStartup .am button:focus-visible{border-color:var(--ice);background:#193049;outline:none}
+ @media(max-height:490px){#meshStartup#meshStartup .am canvas{width:65vh!important}#meshStartup#meshStartup .am .meter{margin:1vh 0}#meshStartup#meshStartup .am button{padding:.45em 1.2em}}
+ @media(prefers-reduced-motion:reduce){#meshStartup#meshStartup .am progress::-webkit-progress-value{transition:none}}</style></head><body><canvas id="view"></canvas><div id="labels"></div><img id="fortyWatermark" src="forty.png" alt="Forty Studios"><section id="meshStartup" role="dialog" aria-modal="true" aria-labelledby="meshStartupTitle" aria-describedby="meshStatus" tabindex="-1"><div class="am"><canvas width="1000" height="460" aria-hidden="true"></canvas>
+ <div class="studio">FORTY STUDIOS · PRESENTS</div>
+ <strong id="meshStartupTitle">AFTERMASS 3D</strong>
+ <div class="edition">GRAVITY LAB / BETA 0.47</div>
+ <div class="meter"><progress aria-label="Calibration" id="meshLoadProgress" max="100" value="0"></progress><span id="meshLoadPercent">0%</span></div>
+ <div role="status" id="meshStatus">Preparing renderer</div>
+ <div class="note" id="meshStartupInfo">Checking graphics locally on this device.</div>
+ <button type="button" id="meshSkip">Skip calibration</button></div><img id="meshSplashLogo" hidden alt=""></section><script>(kind=>{
+ const root=document.getElementById(kind===2?'meshStartup':'fortyOpening'),cv=root.querySelector('canvas'),g=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const {sin,cos,PI}=Math,T=2*PI;
+ function line(points,c,w=1){g.beginPath();for(let p of points)g.lineTo(...p);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+ function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,T);g.fill()}
+ function haze(x,y,r,c){let b=g.createRadialGradient(x,y,0,x,y,r);b.addColorStop(0,c);b.addColorStop(1,c.slice(0,7)+'00');dot(x,y,r,b)}
+ function planet(t){
+  let pulse=sin(5*t),r=79;
+  haze(12,0,136,'#ff501533');
+  for(let i=0;i<3;i++){g.strokeStyle='#ffc99344';g.beginPath();g.arc(0,0,92+i*7,t+i,t+i+4.8);g.stroke()}
+  for(let i=0;i<4;i++){let a=t*.55+i*PI/2;dot(99*cos(a),99*sin(a),2,'#ffac59')}
+  let rock=g.createRadialGradient(-42,-58,3,0,0,r);['#a4b4c2','#3e4755','#171c27','#060912'].forEach((c,i)=>rock.addColorStop(i/3,c));dot(0,0,r,rock);
+  g.save();g.beginPath();g.arc(0,0,r,0,T);g.clip();
+  for(let i=0;i<175;i++){let a=i*2.4,d=78*Math.sqrt(i/175),x=d*cos(a),y=d*sin(a);dot(x,y,1+i%6,'#00000021');dot(x-1,y-1,1+i%5,'#c9daf00d')}
+  for(let i=0;i<7;i++){let a=i*1.6+t*.08;line(Array.from({length:14},(_,j)=>[-10-j*6,50*cos(a)+sin(j*2+i)*3+j*sin(a)]),'#ff6429aa',.7)}
+  g.beginPath();g.arc(0,0,r,-PI/2,PI/2);g.bezierCurveTo(-36,65,-36,-65,0,-r);g.clip();
+  let lava=g.createRadialGradient(8,0,1,0,0,80);
+  ['#fffecd','#ffdc45','#ff9420','#ff5314','#a01709','#420d0d','#120d12'].forEach((c,i)=>lava.addColorStop(i/6,c));dot(0,0,r,lava);
+  for(let i=0;i<90;i++){let d=5+i*.81+sin(t*3+i*.24)*1.4,a=i*2.4+t*(i%2?1:-1)*.28;g.beginPath();g.ellipse(5,0,d*.89,d,0,a,a+2.7);g.strokeStyle=i%13===0?'#ffce67':'#ffca522f';g.lineWidth=i%13===0?1.6:.8;g.stroke()}
+  haze(7,0,35+pulse*6,'#fffba4ff');g.restore();
+  for(let i=0;i<31;i++){let u=(i*.618+t*.22)%1;g.globalAlpha=sin(u*PI);dot((i%2?1:-1)*(74+i%59+30*u),88-180*u,1+i%3*.35,'#ff9038')}g.globalAlpha=1
+ }
+ function cube(t,X,h,k,c){
+  const a=t*.74+k,b=.38+.12*sin(t*1.7),Y=5*sin(t*2+k);
+  function p(x,y,z){let d=x*sin(a)+z*cos(a);return [X+h*(x*cos(a)-z*sin(a)),Y+h*(y*cos(b)-d*sin(b)),d*cos(b)+y*sin(b)]}
+  haze(X,Y,h*2.3,c+'32');
+  if(kind===2){
+   for(let axis=0;axis<3;axis++)for(let u of [-1,1]){
+    let face=(v,w)=>{let q=[v,w];q.splice(axis,0,u);return p(...q)};
+    if(face(0,0)[2]<0)continue;
+    line([face(-1,-1),face(1,-1),face(1,1),face(-1,1),face(-1,-1)],'#aafff6',1.4);
+    let f=g.createLinearGradient(...face(-1,-1).slice(0,2),...face(1,1).slice(0,2));f.addColorStop(0,'#bdfffdbb');f.addColorStop(.45,'#28dec641');f.addColorStop(1,'#08737477');g.fillStyle=f;g.fill();
+    for(let l of [-.333,.333]){line([face(l,-1),face(l,1)],'#bcfff872');line([face(-1,l),face(1,l)],'#bcfff872')}
+   }
+  }
+    if(kind===1)for(let axis=0;axis<3;axis++)for(let u of [-1,1])for(let v of [-1,1]){
+    let edge=w=>{let q=[u,v];q.splice(axis,0,w);return p(...q)};
+    line([edge(-1),edge(1)],c+'88',1);
+    for(let j=0;j<=8;j++){let [x,y]=edge(j/4-1);dot(x,y,1.6,'#edffff')}
+  }
+  let n=kind===2?3:8;
+  for(let i=0;i<=n;i++)for(let j=0;j<=n;j++)for(let l=0;l<=n;l++){
+   let [x,y,z]=p(i*2/n-1,j*2/n-1,l*2/n-1);g.globalAlpha=Math.min(1,.54+z*.26);dot(x,y,kind===2?1.65:1.35+.32*z,c)
+  }g.globalAlpha=1
+ }
+ function draw(t){
+  g.setTransform(2,0,0,2,500,230);g.clearRect(-250,-115,500,230);
+  if(!kind)planet(t);
+  if(kind===1){
+   for(let i=0;i<128;i++){let u=(t*.39+i*.618)%1,x=290*u-145,y=15-45*sin(PI*u)+12*sin(23*i+t*3)+5*cos(10*u+i);dot(x,y,.7+i%4*.31,'hsl('+(186+184*u)+' 92% 76%)')}
+   cube(t,-147,44,.7,'#73faff');cube(-t,147,44,-.7,'#ff917e')
+  }
+  if(kind===2){
+   for(let i=0;i<2;i++){let path=a=>[145*cos(a),32*sin(a)+(i?40:-40)*cos(a)];line(Array.from({length:121},(_,j)=>path(j*T/120)),'#64ffee77');let [x,y]=path(t*2+i*3);haze(x,y,10,'#51fffabb');dot(x,y,2.6,'#aefff8')}
+   cube(t,0,52,.43,'#9cfff2')
+  }
+ }
+ let frame=0,start=0;
+ function tick(ms){frame=0;if(!root.isConnected||root.hidden||!root.getClientRects().length)return;draw((ms-start)/1000);if(!still)frame=requestAnimationFrame(tick)}
+ function launch(){if(!frame){start=performance.now();frame=requestAnimationFrame(tick)}}
+ new MutationObserver(launch).observe(root,{attributes:true,attributeFilter:['open','hidden']});launch()
+})
+
+(2)</script>
 <script>(function(){var s=document.getElementById('meshStartup');s.dataset.started=String(performance.now());var image=document.getElementById('meshSplashLogo');image.src=document.getElementById('fortyWatermark').src;document.getElementById('meshSkip').onclick=function(){s.dataset.skipped='1';s.hidden=true;};})();</script><header id="top"><div class="brand"><img src="mesh-icon.svg" class="editionIcon" alt="" width="34" height="34"><div><div class="brandTitle">AFTERMASS <span class="editionVersion">v0.47</span></div><div class="muted">3D GRAVITY LAB · BETA</div></div></div><div id="selectionBadge"><span class="statusDot"></span><span id="selectedName">Earth</span><button id="showInspect" title="Inspect selected world">Inspect ›</button></div><span class="tag">MESH SIMULATION</span></header>
 <aside class="pane drawer" id="left"><div class="drawerHead"><h2>Simulation library</h2><button class="close" data-close="left" aria-label="Close simulation library">×</button></div><select id="scene"><option value="impact">Earth–Theia impact</option><option value="moonForm30">Moon formation · 30°</option><option value="moonForm45">Moon formation · 45°</option><option value="moonForm55">Moon formation · 55°</option><option value="graze">Grazing planetary encounter</option><option value="energetic">Energetic rocky collision</option><option value="crater">Asteroid impact</option><option value="gasMerge">Gas giant collision</option><option value="gasDive">Rocky world enters Jupiter</option><option value="tidal">Close Moon flyby</option><option value="moon">Earth & Moon</option><option value="heating">Stellar heating experiment</option><option value="windSun">Solar wind at Earth orbit</option><option value="windPulsar">Pulsar wind and planet</option><option value="retention">Atmosphere retention trial</option><option value="steamRain">Steam atmosphere · rainfall</option><option value="steamFrost">Cold steam · ice deposition</option><option value="waterEscape">Water escape · hot asteroid</option><option value="waterCycle">Ocean boiling and steam pressure</option><option value="livingEarth">Living Earth · climate lab</option><option value="extremeSeasons">Extreme seasons · tilted Earth</option><option value="lockedClimate">Tidally locked climate lab</option><option value="binaryLighting">Two suns · illumination lab</option><option value="tidalLock">Tidal evolution · close Moon</option><option value="eclipse">Solar eclipse · Earth &amp; Moon</option><option value="rockVaporEarth">Silicate vapor: massive world</option><option value="rockVaporAsteroid">Silicate vapor: small asteroid</option><option value="compactBinary">Pulsar–black hole binary</option><option value="compactMerger">Kilonova: pulsar collision</option><option value="compactLow">Low-mass neutron collision</option><option value="blackHoleOptics">Black hole optics</option><option value="rocheEarth">Planet tidal disruption</option><option value="rocheStar">Star tidal disruption</option><option value="stellarPair">Binary red dwarfs</option><option value="stellarMerger">Red dwarf collision</option><option value="stellarDive">Earth enters a star</option><option value="sunLife">Sun-like star evolution</option><option value="blueLife">Massive star evolution</option><option value="collapseLife">Very massive star collapse</option><option value="supernovaShock">Supernova shock hits Earth</option><option value="starFormation">Hydrogen cloud ignition</option><option value="brownFormation">Substellar contraction</option><option value="rockRelax">Natural rocky rounding</option><option value="rockAccrete">Asteroid accretion</option><option value="rockEarth">Earth-mass silicate accretion</option><option value="rockMetal">Rock and metal differentiation</option><option value="interiorEarth">Earth interior</option><option value="system">Solar system</option><option value="blank">Empty space</option></select><p id="sceneInfo" class="hint"></p><div class="row"><button id="reset">Reset scene</button></div><details open class="hint"><summary>Local checkpoint</summary><p>Save one experiment at this physics detail, including terrain, climate, water, collisions and orbital state. Stored in this browser only.</p><div class="row"><button id="saveCheckpoint">Save / replace</button><button id="loadCheckpoint" disabled>Restore</button></div><p id="checkpointStatus" role="status" aria-live="polite">Checking saved world…</p><p class="hint">Restoring replaces the current simulation and pauses it. A new browser/device will not share this save.</p></details><details class="hint"><summary>Map sources & credits</summary><p>Planet imagery: Solar System Scope / INOVE, <a style="color:#8bdcf0" href="https://www.solarsystemscope.com/textures/" target="_blank">CC BY 4.0</a>, recompressed and shaded. Lunar maps: NASA SVS CGI Moon Kit / LROC and LOLA. Terrain: SRTM15, MOLA, MESSENGER and Magellan (GMT grids), resampled onto the deformable meshes. Gas-giant cloud motion is procedural.</p></details></aside><aside class="pane drawer" id="addPanel"><div class="drawerHead"><h2>Add object</h2><button class="close" data-close="addPanel" aria-label="Close add objects">×</button></div><select id="preset"><option>Earth</option><option>Moon</option><option>Mars</option><option>Mercury</option><option>Venus</option><option>Jupiter</option><option>Saturn</option><option>Uranus</option><option>Neptune</option><option>Sun</option><option>Red dwarf</option><option>Orange dwarf</option><option>White main-sequence</option><option>Blue star</option><option>Massive blue star</option><option>Red giant</option><option>Red supergiant</option><option>White dwarf</option><option>Neutron star</option><option>Light neutron star</option><option>Pulsar</option><option>Black hole</option><option>Hydrogen cloud</option><option>Brown dwarf cloud</option><option>Asteroid</option><option>Iron asteroid</option><option>Theia</option></select><div class="row"><button id="spawn">Spawn</button><button id="impactor">Launch at target</button></div><div class="field"><label>Impact speed <b id="speedOut">12 km/s</b></label><input type="range" id="speed" min="2" max="40" value="12"></div><div class="field"><label>Impact offset <b id="offsetOut">35%</b></label><input type="range" id="offset" min="0" max="95" value="35"></div><p class="hint">Drag to orbit · Shift/right-drag to pan · pinch / scroll to zoom · tap to select. Quick launch at target creates a real moving body.</p>
 <details id="launchPlanner"><summary>Plan a custom orbit / launch</summary><p class="hint">Plan relative to the selected target. Opening the planner pauses time. The preview is a two-body estimate; all bodies interact after launch.</p>

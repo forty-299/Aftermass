@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.36
+# Aftermass Particle Lab 0.37
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -404,3 +404,6 @@ first-contact pauses occurred at 0.132 (0.0°) and 0.540 (51.8°).
 
 ## 0.36 — Material Camera
 - Display → Camera target can follow iron, condensed water, water vapor or molten rock. The camera uses the actual displayed particle snapshot (including mesh input in Surface/Split), weighted by the continuous material phase fraction. Missing material leaves the camera at its last position until that phase appears. Fit returns to free view. Gas-only scenarios hide material targets. No physics or particle count changes.
+
+## 0.37 — Reusable Point Buffers
+- Particle and debris rendering cache depth-sorted graphics data from the exact displayed snapshot and viewing direction. Zoom, color/texture changes and split-divider motion no longer repeat point sorting or GPU upload when the snapshot and viewing direction are unchanged. Moving simulations and orbit rotations refresh the buffers; preprojected depths avoid redundant comparator math. Live measurements shows cumulative point uploads and reuses since reset. No solver, counts, material states, quality or surface reconstruction changes.

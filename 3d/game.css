@@ -23,14 +23,18 @@ body.clean #toolDock,body.clean .drawer,body.clean #selectionBadge,body.clean #n
 #meshStartup[hidden]{display:none!important}#error{z-index:10001}
 .meshStartupCard{width:min(440px,100%);text-align:center;margin:auto;padding:18px 18px 24px;display:grid;justify-items:center;gap:8px}
 .meshStudio{display:flex;align-items:center;gap:12px;color:#bedadf;letter-spacing:.18em;font-size:11px;font-weight:700;margin-bottom:4px}
-#meshSplashLogo{width:76px;height:76px;object-fit:contain;animation:meshLogoAppear .7s ease-out both}
-.meshOrbitVisual{position:relative;width:148px;height:148px;display:grid;place-items:center;margin:0 auto 4px}
-.meshGlobe{position:absolute;width:94px;height:94px;border-radius:50%;border:1px solid #9cc9cb;background:radial-gradient(circle at 29% 22%,#b1f9e6 0%,#33978e 16%,#21728d 43%,#14354d 70%,#091526 90%);box-shadow:0 0 25px #46cfcd52,inset -14px -9px 20px #04131eab;overflow:hidden}
-.meshGlobe:after{content:'';position:absolute;inset:-2px;background:repeating-linear-gradient(150deg,transparent 0 16px,#98e9dc28 17px 19px,transparent 20px 29px);border-radius:50%;transform:rotate(-10deg)}
-.meshOrbitRing{position:absolute;inset:36px 1px;border:1px solid #9ee9ef99;border-radius:50%;transform:rotate(-32deg);box-shadow:0 0 11px #52d9de38}
-.meshOrbitRingTwo{inset:21px 12px;border-color:#84b7c65e;transform:rotate(57deg)}
-.meshOrbitMoon{position:absolute;inset:0;animation:meshOrbitMotion 5s linear infinite}
-.meshOrbitMoon:after{content:'';position:absolute;top:19px;left:74px;width:13px;height:13px;border-radius:50%;background:#cef2e8;box-shadow:0 0 11px #85e5df}
+/* Six-sided cube using the supplied full logo on the front face. */
+.meshCubeStage{position:relative;width:230px;height:202px;margin:0 auto 8px;display:grid;place-items:center;perspective:540px;isolation:isolate}
+.meshOrbitalLight{position:absolute;left:6px;right:6px;bottom:12px;height:65px;border:1px solid #62c9d348;border-radius:50%;transform:rotate(-13deg);box-shadow:0 0 20px #64cfd02a,inset 0 0 18px #86f9eb10;background:radial-gradient(ellipse at center,#55b8a52c,transparent 70%)}
+.meshCube{position:relative;width:128px;height:128px;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transform:rotateX(-13deg) rotateY(-18deg);animation:meshCubeTurn 1.72s cubic-bezier(.2,.65,.2,1) both}
+.meshCubeFace{position:absolute;inset:0;box-sizing:border-box;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid #9bc9cb;background:linear-gradient(145deg,#28444e,#0c202d);box-shadow:inset 0 0 8px #82d4db47}
+.meshCubeFront{transform:translateZ(64px);display:grid;place-items:center;background:#0c1520;border-color:#a9ecdf;box-shadow:0 0 18px #6bdac640}
+#meshSplashLogo{width:calc(100% - 8px);height:calc(100% - 8px);object-fit:contain;display:block}
+.meshCubeRight{transform:rotateY(90deg) translateZ(64px);background:repeating-linear-gradient(90deg,transparent 0 19px,#82d4de14 20px 21px),linear-gradient(145deg,#2d6264,#12303f 65%,#0b192a)}
+.meshCubeLeft{transform:rotateY(-90deg) translateZ(64px);background:linear-gradient(145deg,#32545c,#0c2031)}
+.meshCubeTop{transform:rotateX(90deg) translateZ(64px);background:repeating-linear-gradient(45deg,transparent 0 18px,#d6fffb22 19px 20px),linear-gradient(135deg,#7bb6ad,#2b6265 64%,#214352)}
+.meshCubeBottom{transform:rotateX(-90deg) translateZ(64px);background:#081923}
+.meshCubeBack{transform:rotateY(180deg) translateZ(64px);background:#102935}
 #meshStartupTitle{font-size:clamp(26px,7vw,43px);letter-spacing:.14em;margin:0;font-weight:800;line-height:1.2}
 #meshStartupTitle span{color:#83ead9}
 .meshStartupEdition{font-size:10px;letter-spacing:.26em;color:#a6c5ce;margin:0 0 15px}
@@ -44,7 +48,6 @@ body.clean #toolDock,body.clean .drawer,body.clean #selectionBadge,body.clean #n
 #meshSkip:focus-visible, #graphicsProfile:focus-visible{outline:2px solid #83ead9;outline-offset:3px}
 .meshGraphicsSetting{padding:8px;background:#10212d;border:1px solid #2c4353;border-radius:8px;margin:8px 0}
 .meshGraphicsSetting label{font-size:11px;font-weight:700;color:#b8e4e1;display:block;margin-bottom:6px}.meshGraphicsSetting p{margin-top:6px;margin-bottom:5px}
-@keyframes meshLogoAppear{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-@keyframes meshOrbitMotion{to{transform:rotate(360deg)}}
-@media(max-height:520px){.meshStartupCard{padding:8px;gap:4px}.meshOrbitVisual{width:112px;height:112px;transform:scale(.75);margin:-12px auto}.meshStudio{margin:0}#meshSplashLogo{width:52px;height:52px}.meshStartupEdition{margin-bottom:7px}}
-@media(prefers-reduced-motion:reduce){#meshSplashLogo,.meshOrbitMoon{animation:none}}
+@keyframes meshCubeTurn{0%{transform:rotateX(-30deg) rotateY(-78deg) scale(.80)}48%{transform:rotateX(-21deg) rotateY(-35deg) scale(1.02)}100%{transform:rotateX(-13deg) rotateY(-18deg) scale(1)}}
+@media(max-height:520px){.meshStartupCard{padding:8px;gap:4px}.meshCubeStage{height:148px;transform:scale(.80);margin:-9px auto}.meshStudio{margin:0}.meshStartupEdition{margin-bottom:7px}}
+@media(prefers-reduced-motion:reduce){.meshCube{animation:none}}

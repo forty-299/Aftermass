@@ -492,3 +492,9 @@ The redesigned startup screen shows a cloud of 48 lightweight, differently timed
 A visible progress indicator reports preparation, warm-up and measured renders. Skip immediately for Balanced; unavailable/background/overlong tests use Balanced after a 3.2-second asynchronous deadline, with a short ready message. In **Simulation controls → Display → Device graphics profile**, select Automatic (the last startup result), Smooth, Balanced or Detail. Surface quality can also be overridden directly. Profiles do not reset the scene, change the simulation count or gravity accuracy, or alter the phase/terrain solver. DPR-only changes preserve the camera. All particle-count options up to 24,576 remain available. Existing explicit scenario and high-count presets are preserved; the manual surface quality override takes priority during the session.
 
 Run `node test-particle-calibration.cjs` for the classification, lifecycle and manual settings regressions. Both inline solver and surface-worker scripts are byte-identical to 0.50. The profile is remeasured on each page load and is an estimate, not an FPS guarantee.
+
+## 0.52 — Particle Collision Opening
+
+The lab's themed introduction now shows two dotted material cubes colliding and releasing a small cloud of stylized debris before reassembling into a 3D cube with the official Forty Studios logo on its front face. The animation is decorative CSS, not a solver event, and does not depend on shader compilation or additional simulated particles. The normal opening allows time for the roughly 2.18-second animation to complete alongside actual device calibration; Skip still enters immediately, and reduced-motion displays the assembled cube with no extra animation delay.
+
+The 0.51 renderer measurements, profiles, timeout, manual override and full simulation particle count are unchanged. The solver and surface worker are byte-identical to the previous release.

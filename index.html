@@ -4885,7 +4885,10 @@ function drawGas(){
  gasField.dirty=null;
  let x0=sw,y0=sh,x1=-1,y1=-1;
  const kScale=sc();
- for(const p of w.jets?.length?w.v.concat(w.jets):w.v){
+ // Iterate the two existing arrays without making a combined scene-sized copy.
+ const jets=w.jets||[],mainCount=w.v.length,totalCount=mainCount+jets.length;
+ for(let pi=0;pi<totalCount;pi++){
+  const p=pi<mainCount?w.v[pi]:jets[pi-mainCount];
   if(p.mat!=="gas")continue;
   const [xp,yp]=P(p.x,p.y),cx=xp/pix,cy=yp/pix,hot=p.phase==="plasma";
   const ignitionLight=w.naturalCloud&&p.species==="hydrogen"?hydrogenLight60(p):null;
@@ -4928,10 +4931,10 @@ function drawGas(){
   const j=(y*sw+x)*4,i=(y*sw+x)*8,density=v[i];if(!density){d[j+3]=0;continue;}
   const ion=v[i+4]/density, t=v[i+5]/density;
   const share=1-Math.exp(-density*.85);
-  const dx=x>0&&x+1<sw?v[i+8]-v[i-8]:0, dy=y>0&&y+1<sh?v[i+sw*8]-v[i-sw*8]:0;
+  const dx=!fastGraphics&&x>0&&x+1<sw?v[i+8]-v[i-8]:0, dy=!fastGraphics&&y>0&&y+1<sh?v[i+sw*8]-v[i-sw*8]:0;
   const sculpt=fastGraphics?0:(dx*.65+dy*.72)/(Math.sqrt(dx*dx+dy*dy)+.18)*.15;
   const starShare=fastGraphics?0:v[i+7]/density*share;
-  const sx=x*pix/kScale+cam.x,sy=y*pix/kScale+cam.y;
+  const sx=lit||starShare>0?x*pix/kScale+cam.x:0,sy=lit||starShare>0?y*pix/kScale+cam.y:0;
   const granule=starShare>0?Math.sin(sx*.77+1.9*Math.sin(sy*.47))*Math.cos(sy*.63-1.6*Math.sin(sx*.41))*.11+Math.sin(sx*.23+sy*.18)*.055:0;
   const stellarCoverage=clamp(v[i+7]/density,0,1);
   const base=.70+.30*share+sculpt+starShare*granule-.13*stellarCoverage;
@@ -4943,7 +4946,13 @@ function drawGas(){
   if(lit)light2.plume(d,j,sx-centerX()/kScale,sy-H*.5/kScale,stellarCoverage,density,ion,t,w.time*22);
  }
  const dw=x1-x0+1,dh=y1-y0+1;
- mg.clearRect(0,0,sw,sh);mg.putImageData(im,0,0,x0,y0,dw,dh);
+ // The canvas outside the previous upload is already transparent;
+ // keep the one-pixel filtering margin and clear only that old footprint.
+ // An empty frame draws nothing, so retain its old footprint until reused.
+ const previous=gasField.uploaded;
+ if(previous)mg.clearRect(...previous);
+ mg.putImageData(im,0,0,x0,y0,dw,dh);
+ gasField.uploaded=[x0,y0,dw,dh];
  g.save();g.imageSmoothingEnabled=true;g.drawImage(mist,x0,y0,dw,dh,x0*pix,y0*pix,dw*pix,dh*pix);g.restore();
  }
  g.save();

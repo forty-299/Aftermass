@@ -40,13 +40,17 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=material-census)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=phase-census)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: Material Census
+## Latest update: Phase Census
+
+Readings → Material census → Group by Phase now reports mass and parcel counts for solid and molten rock/iron, ice/frost, liquid water, other liquids, water vapor, rock vapor, gas, plasma and compact remnants. Rock and iron melting follows the existing normalized heat thresholds. Tested the ocean impact at one simulated second: 21 water parcels (9.03 mass units) vaporized while total mass remained 755.2. In the full Earth–Theia trial 237 parcels (215.92 mass units) became molten by one second; total remained 1,536. No physics, particle count or scene changes.
+
+## Material Census
 
 Open Readings → Material census for actual parcel counts and mass in game units, grouped by material across the entire scene, including off-camera material and active ejecta. Water/rock vapor stay in their material categories; compact remnants and mixed stellar matter have separate rows. Unknown composition is labelled other/unlabelled rather than guessed. Updates only while open; no physics or scene-limit changes. Tested full Comet & atmosphere and demo pulsar flyby, including transfer of 1.9 mass units into 79 jet parcels with total mass 10,200 unchanged at one simulated second.
 

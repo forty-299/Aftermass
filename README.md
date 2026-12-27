@@ -38,13 +38,17 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=atmosphere-regions)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=material-census)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: Atmosphere Regions
+## Latest update: Material Census
+
+Open Readings → Material census for actual parcel counts and mass in game units, grouped by material across the entire scene, including off-camera material and active ejecta. Water/rock vapor stay in their material categories; compact remnants and mixed stellar matter have separate rows. Unknown composition is labelled other/unlabelled rather than guessed. Updates only while open; no physics or scene-limit changes. Tested full Comet & atmosphere and demo pulsar flyby, including transfer of 1.9 mass units into 79 jet parcels with total mass 10,200 unchanged at one simulated second.
+
+## Atmosphere Regions
 
 Gas and plasma rendering now clears only the prior visible gas footprint, avoids copying the combined particle array when ejecta is present, and skips unused calculations in Fast graphics. In 13 controlled frames covering moving, disappearing and returning clouds, resize, grain view, hot ejecta and two detail modes, the rendered rasters and draw calls were identical; cleared pixels dropped from 1,560,560 to 208,910 per build (86.6% less). This is a synthetic canvas-work reduction, not a measured FPS gain. Particle physics and scene limits are unchanged.
 

@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.39
+# Aftermass Particle Lab 0.40
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -415,3 +415,6 @@ first-contact pauses occurred at 0.132 (0.0°) and 0.540 (51.8°).
 - Scenario → Spin trial · Same direction / Opposite directions starts two equal wet rocky worlds with identical deterministic parcel positions, composition, normalized initial energy, mass, approach speed (1.80), offset (1.00), gravity, cooling and particle count (384). The primary spin is +0.60 in both; only the impactor spin changes from +0.60 to −0.60. These are normalized game units, not a calibrated planetary spin rate.
 - Both presets run the existing particle solver; the different collision and fragment trajectories are not scripted. Switching between them restores the matched starting controls. Editing these values and applying reset changes the scenario label to Custom rocky collision. The existing head-on/grazing trials and legacy scenarios remain available.
 - At normalized t=1.68 in one 384-parcel comparison, the same-direction run had 27.1% of silicate molten and 78.6% of water vaporized; the reversed-impactor run had 77.6% molten silicate and 96.5% water vaporized. Both conserved total parcel mass; these results describe this setup only. Browser first-contact pause measured t=0.240 and t=0.228 respectively, reset and custom labels worked, and the original head-on settings were preserved.
+
+## 0.40 — Phase Timeline
+- Open Phase timeline to graph actual measured molten silicate, molten iron and vaporized water. Uses existing solver measurements (not delayed mesh input); latest observation per 0.06 normalized-time bin, up to 120 bins. Missing materials have no plotted line. No extra solver scan, no changed physics. Reset clears the chart, gas-only scenarios hide it, rewind removes future observations, and interventions at the same time replace the current sample.

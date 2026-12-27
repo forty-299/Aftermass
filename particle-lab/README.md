@@ -1,6 +1,6 @@
-# Aftermass Particle Lab 0.28
+# Aftermass Particle Lab 0.32
 
-The experimental lab runs directly from `dist/particle-lab.html` in the offline archive and `particle-lab/index.html` on GitHub Pages. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
+The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
 Run `node test-particle-lab.cjs` from the project root. The tests exercise the embedded solver and mesh workers, transition weights, terrain generation, impact heating, quiet planets, dry worlds and mass conservation. Use a WebGL browser to check shader compilation and motion.
 
@@ -352,3 +352,19 @@ first-contact pauses occurred at 0.132 (0.0°) and 0.540 (51.8°).
 - Surface build time is displayed so players can distinguish the reconstruction cost from the physics step. The fast mode uses 1.45× grid spacing; detailed is still the default.
 - Same-state automated checks at 384, 6,144 and 24,576 parcels verified less mesh geometry, finite attributes and unchanged input/state. The full worker regression passed.
 - Browser preview at 6,144 particles: 31,588 detailed vs 15,180 fast triangles, 238 vs 142 ms reconstruction on the cloud test; switching quality did not reset t=0.000 and stepping, split, changing back, play and pause worked. This is a rendering benchmark, not a physics-speed or iPhone performance guarantee.
+
+## 0.32 — Material Aftermath
+- Impact aftermath now shows where each material resides: largest condensed
+  clump, other condensed groups, or excluded vapor-dominated water.
+- Percentages are of each material's actual equal-mass parcel inventory.
+  They sum to 100% before rounding; missing materials display a dash.
+  Water parcels at least half vapor count in the excluded column, not as
+  exact vapor mass. Detached material is not necessarily escaping.
+- The table follows the same sampled clump graph and time as the existing
+  aftermath report, resets with the scene, and hides when tracking is off.
+  It changes no forces, heat, or particle states.
+- Browser verified a wet 384-parcel planet with all three materials in
+  its main clump, tracking off/on, and head-on collision at t=0.648:
+  iron/rock 100% in the largest clump, water 51% there and 49% excluded
+  as vapor-dominated parcels. Full solver regression and material inventory
+  conservation passed; no change to physics.

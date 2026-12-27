@@ -46,13 +46,17 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=thermal-culling)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=trace-export)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: Thermal View Culling
+## Latest update: Grain Trace Export
+
+Tools → Actions → Trace, select a grain, run or step the experiment, and choose Export trace CSV. The last 180 sampled observations (one per six physics ticks, about 12 simulated seconds) include elapsed time, position, velocity, speed, heat, mass, material and phase in game units. Export is available even if the tracked grain was removed; selecting another grain or resetting clears it. Physics is unchanged.
+
+## Thermal View Culling
 
 Temperature view skips off-camera parcels that cannot overlap the screen, retaining a two-pixel edge margin, original particle draw order, colors and radii. Camera scale and center are computed once per frame, and active gas jets are drawn without copying the particle array. All particles remain in the simulation. Matched draw-call tests verify visible output and edge overlap while zooming and panning; this is not a measured frame-rate claim.
 

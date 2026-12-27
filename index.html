@@ -4637,10 +4637,18 @@ function drawSurface(){
   fld={den:new Float32Array(sw*sh), heat:new Float32Array(sw*sh),tone:new Float32Array(sw*sh),ice:new Float32Array(sw*sh),iron:new Float32Array(sw*sh),rgba:fg.createImageData(sw,sh)};
  }
  const {den,heat,tone,ice,iron,rgba}=fld;
- const cutRGB=cutView80?(fld.cutRGB??=new Float32Array(sw*sh*3)):null;if(cutRGB)cutRGB.fill(0);
+ const cutRGB=cutView80?(fld.cutRGB??=new Float32Array(sw*sh*3)):null;
  const hasFrost=w.v.some(frostTint74), frost=hasFrost?(fld.frost??=new Float32Array(sw*sh*4)):null;
- if(frost)frost.fill(0);
- den.fill(0);heat.fill(0);tone.fill(0);rgba.data.fill(0);if(w.materials||cutRGB){ice.fill(0);iron.fill(0);}
+ // Accumulators and the image were zero outside the previous footprint.
+ // Clear that footprint, including inactive optional layers, so switches,
+ // panning and completely offscreen particles cannot leave ghost terrain.
+ const previous=fld.dirty;
+ if(previous){
+  const [l,t,r,b]=previous,large=(r-l+1)*(b-t+1)>sw*sh*.55;
+  const clear=(a,stride)=>{if(!a)return;if(large)a.fill(0);else for(let y=t;y<=b;y++)a.fill(0,(y*sw+l)*stride,(y*sw+r+1)*stride);};
+  for(const a of [den,heat,tone,ice,iron])clear(a,1);
+  clear(fld.cutRGB,3);clear(fld.frost,4);clear(rgba.data,4);
+ }
  const terrainRad=Math.max(1.05,sc()*5.2/pix);
  let x0=sw,y0=sh,x1=0,y1=0;
  for(const p of w.v){
@@ -4699,7 +4707,15 @@ function drawSurface(){
   d[q]=rgb[0]*shade+rim*22;d[q+1]=rgb[1]*shade+rim*38;d[q+2]=rgb[2]*shade+rim*50;
   d[q+3]=255*clamp((rho-cut)/(frozen>0?.37:.20),0,1);
  }
- fg.putImageData(rgba,0,0);g.imageSmoothingEnabled=true;g.drawImage(surface,0,0,W,H);
+ // Upload the union of the old and current footprints: the old part
+ // must be transparent when the body moves or disappears from view.
+ const current=x0<=x1&&y0<=y1?[x0,y0,x1,y1]:null;
+ fld.dirty=current;
+ if(previous||current){
+  const a=previous||current,b=current||previous,l=Math.min(a[0],b[0]),t=Math.min(a[1],b[1]),r=Math.max(a[2],b[2]),bottom=Math.max(a[3],b[3]);
+  fg.putImageData(rgba,0,0,l,t,r-l+1,bottom-t+1);
+ }
+ g.imageSmoothingEnabled=true;g.drawImage(surface,0,0,W,H);
  // Only tiny resolved grains above the density threshold are omitted; draw these
  // separately so isolated ejecta stays visible without peppering the main surface.
  for(const p of w.v){

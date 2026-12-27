@@ -42,13 +42,17 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=phase-census)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=scene-library)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: Phase Census
+## Latest update: Scene Library
+
+Open Scene → Find an experiment to search by name or category across your edition’s existing scene list. Filter without restarting the current simulation, then click a result to load it. The selected experiment is marked current. All 36 full-game and nine demo scenarios remain available. No physics or scene changes.
+
+## Phase Census
 
 Readings → Material census → Group by Phase now reports mass and parcel counts for solid and molten rock/iron, ice/frost, liquid water, other liquids, water vapor, rock vapor, gas, plasma and compact remnants. Rock and iron melting follows the existing normalized heat thresholds. Tested the ocean impact at one simulated second: 21 water parcels (9.03 mass units) vaporized while total mass remained 755.2. In the full Earth–Theia trial 237 parcels (215.92 mass units) became molten by one second; total remained 1,536. No physics, particle count or scene changes.
 

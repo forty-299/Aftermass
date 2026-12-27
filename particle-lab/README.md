@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.38
+# Aftermass Particle Lab 0.39
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -410,3 +410,8 @@ first-contact pauses occurred at 0.132 (0.0°) and 0.540 (51.8°).
 
 ## 0.38 — Fragment Markers
 - Impact aftermath → Mark sampled fragments in view shows up to four ranked detached condensed clump centers with F1–F4 labels and the sampled simulation time. Uses the same scan and camera projection as the displayed frame, including Split. Places no markers behind the camera or outside the usable area; turning tracking off, cross section, reset or Hide UI hides markers. Rankings are per-scan, not persistent identities, and positions may lag the current frame by the scan interval. No physics or parcel count change.
+
+## 0.39 — Spin Comparison
+- Scenario → Spin trial · Same direction / Opposite directions starts two equal wet rocky worlds with identical deterministic parcel positions, composition, normalized initial energy, mass, approach speed (1.80), offset (1.00), gravity, cooling and particle count (384). The primary spin is +0.60 in both; only the impactor spin changes from +0.60 to −0.60. These are normalized game units, not a calibrated planetary spin rate.
+- Both presets run the existing particle solver; the different collision and fragment trajectories are not scripted. Switching between them restores the matched starting controls. Editing these values and applying reset changes the scenario label to Custom rocky collision. The existing head-on/grazing trials and legacy scenarios remain available.
+- At normalized t=1.68 in one 384-parcel comparison, the same-direction run had 27.1% of silicate molten and 78.6% of water vaporized; the reversed-impactor run had 77.6% molten silicate and 96.5% water vaporized. Both conserved total parcel mass; these results describe this setup only. Browser first-contact pause measured t=0.240 and t=0.228 respectively, reset and custom labels worked, and the original head-on settings were preserved.

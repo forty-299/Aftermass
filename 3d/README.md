@@ -1,6 +1,10 @@
-# Aftermass 3D — Beta 0.45
+# Aftermass 3D — Beta 0.46
 
 [Play in your browser](https://forty-299.github.io/Aftermass/3d/) · [Aftermass 2D](https://forty-299.github.io/Aftermass/)
+
+## Beta 0.46 / Orbital Calibration
+
+A new Forty Studios orbital opening measures up to six draws of the real paused WebGL scene, excluding the warm-up from the median and synchronizing queued drawing during the test. On-screen progress and the chosen profile reflect completed measurements; a short deadline, hidden-tab fallback and skip button prevent an indefinite startup. The benchmark is local, not a GPU identity check. Auto selects Performance, Balanced or High detail to adjust framebuffer resolution and distant adaptive mesh detail. Surface → Startup graphics profile allows a manual, locally saved override, while your existing adaptive mesh and display FPS settings stay separate. Physics grid, body material/temperature, scene data, maps, and simulation time are unchanged. A startup test is only a snapshot, not a zero-lag or FPS guarantee.
 
 ## Beta 0.45 / Smooth Orbits
 

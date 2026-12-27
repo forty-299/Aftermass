@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.48
+# Aftermass Particle Lab 0.51
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -479,3 +479,16 @@ On one matched CPU benchmark, median solver step time fell from 159.0 to 97.2 ms
 ## 0.50 — Surface Kernel Speed
 
 The surface worker reuses world-grid axis coordinates, avoids per-parcel temporary bounds/color arrays and alternates the same Float32 filter passes instead of copying every intermediate grid. This does not change the solver, parcel count, mesh detail level, textures or ejecta. Both Fast and Detailed reconstruction produced exactly matching vertex, index and ejecta buffers against 0.49 for 768, 6,144, 12,288 and 24,576-particle moving wet-world snapshots. On a matched CPU benchmark at 12,288/24,576, Fast reconstruction was approximately 15–20% shorter and Detailed approximately 6–18% shorter across repeated sessions. Actual device results vary; these are mesh-worker timings, not guaranteed FPS. No additional loss of gravity precision.
+
+
+## 0.51 — Device Rendering Calibration
+
+The redesigned startup screen shows a cloud of 48 lightweight, differently timed decorative particles assembling around the full Forty Studios logo; reduced-motion mode shows the settled cloud without animation. The screen prepares the paused lab, waits for its actual initial particle/surface snapshot and measures real WebGL rendering. Two warm-up renders are followed by four timed renders with GPU completion; the median render cost, frame interval and reported first surface-worker time choose a display profile. The test runs locally with no device identity collection or network dependency, and adds no solver steps. It times this starting scene, not a guarantee of future performance on every device or high-particle-count scene.
+
+- **Smooth:** up to 1× device-pixel-ratio rendering with Fast reconstruction.
+- **Balanced:** up to 1.25× rendering with Detailed reconstruction.
+- **Detail:** up to 1.75× rendering with Detailed reconstruction.
+
+A visible progress indicator reports preparation, warm-up and measured renders. Skip immediately for Balanced; unavailable/background/overlong tests use Balanced after a 3.2-second asynchronous deadline, with a short ready message. In **Simulation controls → Display → Device graphics profile**, select Automatic (the last startup result), Smooth, Balanced or Detail. Surface quality can also be overridden directly. Profiles do not reset the scene, change the simulation count or gravity accuracy, or alter the phase/terrain solver. DPR-only changes preserve the camera. All particle-count options up to 24,576 remain available. Existing explicit scenario and high-count presets are preserved; the manual surface quality override takes priority during the session.
+
+Run `node test-particle-calibration.cjs` for the classification, lifecycle and manual settings regressions. Both inline solver and surface-worker scripts are byte-identical to 0.50. The profile is remeasured on each page load and is an estimate, not an FPS guarantee.

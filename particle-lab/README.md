@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.32
+# Aftermass Particle Lab 0.33
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -368,3 +368,20 @@ first-contact pauses occurred at 0.132 (0.0°) and 0.540 (51.8°).
   iron/rock 100% in the largest clump, water 51% there and 49% excluded
   as vapor-dominated parcels. Full solver regression and material inventory
   conservation passed; no change to physics.
+
+## 0.33 — Planet Texture Workshop
+- Display → Primary / Impactor surface texture: Earthlike (unchanged default),
+  Rust desert, Basalt, Lunar, Mineral strata, and Pale stone. Each nondefault
+  profile combines the existing transported procedural height, moisture,
+  roughness and crater fields with different spatial patterns and colors.
+- Switch either world without resetting. Both Surface and individual particle
+  rendering sample the same appearance at the same original material direction.
+  Mixed-origin mesh vertices blend profiles. Diagnostics and cross sections
+  retain their material colors. Water, cloud, heat and damage gates remain
+  active; appearance does not change composition, forces or temperature.
+- Profiles are fictional lithologies, not calibrated maps of real planets.
+- Browser playtest: two wet 1,536-parcel worlds with Rust and Lunar surfaces,
+  Basalt and Mineral in Split, and Pale stone and Earthlike in particle view.
+  All texture changes preserved t=0.000; head-on collision reached 99% molten
+  silicate and 99% vaporized water and showed the molten surface rather than
+  retaining the unheated textures. Existing numerical regression passed.

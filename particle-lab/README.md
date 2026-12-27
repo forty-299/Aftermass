@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.34
+# Aftermass Particle Lab 0.35
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -398,3 +398,6 @@ first-contact pauses occurred at 0.132 (0.0°) and 0.540 (51.8°).
   group contained 187 parcels (48.7% total mass) at t≈5.28, with smaller
   groups listed separately; tracking off/on and reset passed. No app errors.
   Full solver regression and aftermath bookkeeping tests passed.
+
+## 0.35 — Forty Studios Opening
+- A short animated opening reveals the original Forty Studios logo and game title, then dismisses automatically. Skip intro / Escape / Enter continues immediately. Reduced-motion preference uses a brief static logo. No physics, saved settings or particle-count changes. Tested automatic dismissal, skip and existing gameplay controls in Chrome.

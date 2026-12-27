@@ -4762,15 +4762,19 @@ function drawSurface(){
   for(const a of [den,heat,tone,ice,iron])clear(a,1);
   clear(fld.cutRGB,3);clear(fld.frost,4);clear(rgba.data,4);
  }
- const terrainRad=Math.max(1.05,sc()*5.2/pix);
+ const scale=sc(),cx=centerX(),cy=H/2;
+ const terrainRad=Math.max(1.05,scale*5.2/pix),frostRad=Math.max(1.45,scale*9.1/pix),grainRad=Math.max(.75,scale*1.24);
  let x0=sw,y0=sh,x1=0,y1=0;
  for(const p of w.v){
   if(p.mat==="gas")continue;
-  const tint=frost?frostTint74(p):null, color=cutRGB?cutColor80(p):null;
-  const rad=tint?Math.max(1.45,sc()*9.1/pix):terrainRad,rr=rad*rad;
-  const [ax,ay]=P(p.x,p.y),x=ax/pix-.5,y=ay/pix-.5;
+  const tint=frost?frostTint74(p):null;
+  const rad=tint?frostRad:terrainRad,rr=rad*rad;
+  const ax=(p.x-cam.x)*scale+cx,ay=(p.y-cam.y)*scale+cy,x=ax/pix-.5,y=ay/pix-.5;
   const l=Math.max(1,Math.ceil(x-rad)),r=Math.min(sw-2,Math.floor(x+rad)),t=Math.max(1,Math.ceil(y-rad)),b=Math.min(sh-2,Math.floor(y+rad));
   if(l>r||t>b)continue;
+  // Color derivation can allocate arrays or parse hex values. Only do it
+  // for grains whose complete kernel can contribute to the visible raster.
+  const color=cutRGB?cutColor80(p):null;
   x0=Math.min(x0,l);y0=Math.min(y0,t);x1=Math.max(x1,r);y1=Math.max(y1,b);
   for(let yy=t;yy<=b;yy++)for(let xx=l;xx<=r;xx++){
    let f=1-((xx-x)**2+(yy-y)**2)/rr;if(f<=0)continue;f*=f;
@@ -4833,9 +4837,9 @@ function drawSurface(){
  // separately so isolated ejecta stays visible without peppering the main surface.
  for(const p of w.v){
   if(p.mat==="gas")continue;
-  const [x,y]=P(p.x,p.y), ix=Math.floor(x/pix),iy=Math.floor(y/pix),k=iy*sw+ix;
+  const x=(p.x-cam.x)*scale+cx,y=(p.y-cam.y)*scale+cy, ix=Math.floor(x/pix),iy=Math.floor(y/pix),k=iy*sw+ix;
   if(ix<0||iy<0||ix>=sw||iy>=sh||den[k]>.78||frostTint74(p))continue;
-  g.fillStyle=cutView80?"rgb("+cutColor80(p).join(",")+")":w.materials?particleColor(p):rgb(p.temp,p.shade);g.beginPath();g.arc(x,y,Math.max(.75,sc()*1.24),0,Math.PI*2);g.fill();
+  g.fillStyle=cutView80?"rgb("+cutColor80(p).join(",")+")":w.materials?particleColor(p):rgb(p.temp,p.shade);g.beginPath();g.arc(x,y,grainRad,0,Math.PI*2);g.fill();
  }
 }
 const crustStops=[[0,[68,79,99]],[.22,[127,139,154]],[.42,[157,92,75]],[.61,[233,65,31]],[.76,[255,121,29]],[.91,[255,191,88]],[1,[255,246,198]]];

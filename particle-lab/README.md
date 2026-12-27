@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.46
+# Aftermass Particle Lab 0.47
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -444,3 +444,9 @@ At normalized t=1.680 in the matched 384-parcel solver run, the cold-impactor tr
 ## 0.46 — Follow Camera Reuse
 
 Camera-only redraws now reuse the last mass-weighted center computed for the exact immutable displayed particle snapshot and selected follow mode. A new worker or surface snapshot, different material/origin, or reset invalidates that cache. Missing-material results are cached too, and the camera receives a separate copy so manual camera movement cannot modify the cached center. Parcel follow remains direct indexing. The Live measurements panel reports center scans and reused calculations. No change to particle counts, physics, surface reconstruction, or camera target.
+
+## 0.47 — Particle Identity / Inspector Reuse
+
+A dedicated dark navy icon with cyan, violet and amber particles identifies this edition in the browser tab and beside its title. The title has a visible v0.47 build badge. The existing Forty Studios animated opening and watermark remain.
+
+Live measurement values only write to the DOM when the formatted text or visibility actually changes. The detached-fragment census keeps its existing rows while the sample's ranked fragments change and removes only surplus rows, rather than replacing every row with each worker frame. A matched 37-frame solver-backed test from a real grazing impact, including repeated reports, changes, disappearing fragments, gas and reset, displayed the same text, hidden states, and row contents as 0.46. Instrumented DOM setter calls fell from 1,785 to 348 (80.5% fewer), element creations from 396 to 36 (90.9% fewer), and visibility setters from 367 to 24. These are measured interface operations, not a claimed whole-game frame-rate improvement. Physics, particle counts, simulation time, and surface reconstruction remain unchanged.

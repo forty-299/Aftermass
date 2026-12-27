@@ -1,8 +1,12 @@
-# Aftermass 3D — Beta 0.43
+# Aftermass 3D — Beta 0.45
 
 [Play in your browser](https://forty-299.github.io/Aftermass/3d/) · [Aftermass 2D](https://forty-299.github.io/Aftermass/)
 
-AFTERMASS 3D — Beta 0.43 / Terrain Survey
+## Beta 0.45 / Smooth Orbits
+
+A distinct teal orbital globe icon and visible version badge identify this mesh edition. Reuses render-frame lighting, eclipse and body orientation calculations across transparent layers, caches background shader locations, and streams line geometry without temporary flattened arrays. All geometry uploads and physics behaviors remain unchanged. The measured result is lower CPU preparation time, not a claim about GPU FPS or iPhone speed. The tested 0.44 aftermath features also reach the public edition: retained fragments, radiative cooling, secondary interactions and debris accounting.
+
+## Beta 0.43 / Terrain Survey
 Surface > Terrain slope displays real regional steepness from the simulation's underlying elevation, crater and indentation fields, independent of exaggerated display relief. Probe surface now reports slope in degrees, sampling distance in kilometers and signed impact/sculpt relief. Dark blue is flat, teal is gentle, yellow is steeper, red is steepest. The map includes submerged terrain and excludes global tidal/rotational shape and the height of water; the coarse physics grid cannot resolve local cliffs.
 Test: the Asteroid impact scene's largest sampled terrain slope rose from 0.426° to 1.505° in two simulated hours. Matched before/after physics with the map on/off and against Beta 0.42 were identical. Analytic flat sphere, smooth ramp, pole and longitude seam tests passed. All 49 scenes start and advance; desktop and mobile-sized actual probe taps passed. No physical iPhone test.
 

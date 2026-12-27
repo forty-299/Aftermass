@@ -58,17 +58,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v9.1 (original particle edition)
+## Aftermass 2D — v9.2 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=9.1)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=9.2)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v9.1 Terrain Shading Reuse
+## Latest update: v9.2 Cutaway Kernel Speed
+
+The default material cutaway now bypasses the unused temperature raster and reuses row geometry per grain. Matched tests with 8,000 grains preserved rendered pixels, scan data, ejecta and upload bounds through 39 frames (including view and quality switches). Heat accumulation in the cutaway fell from over 22 million redundant raster writes to zero across those frames. Temperature visualization and shaded terrain still update normally; no particle, physics, resolution or scene count changes. Rendering CPU measurement only, not device FPS.
+
+## v9.1 Terrain Shading Reuse
 
 Fast graphics and fallback terrain reuse exact static mineral texture shading while temperature, density, lighting and grain motion continue updating. A matched 8,000-grain moving terrain test eliminated over 99% of repeated texture trigonometry after warmup with identical pixels and ejecta. No particles, resolution, scenarios or physics removed. This measures rendering work, not FPS.
 

@@ -44,13 +44,17 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=scene-library)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=thermal-culling)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: Scene Library
+## Latest update: Thermal View Culling
+
+Temperature view skips off-camera parcels that cannot overlap the screen, retaining a two-pixel edge margin, original particle draw order, colors and radii. Camera scale and center are computed once per frame, and active gas jets are drawn without copying the particle array. All particles remain in the simulation. Matched draw-call tests verify visible output and edge overlap while zooming and panning; this is not a measured frame-rate claim.
+
+## Scene Library
 
 Open Scene → Find an experiment to search by name or category across your edition’s existing scene list. Filter without restarting the current simulation, then click a result to load it. The selected experiment is marked current. All 36 full-game and nine demo scenarios remain available. No physics or scene changes.
 

@@ -1,6 +1,6 @@
 # Aftermass Particle Lab 0.28
 
-Open the standalone HTML in a modern WebGL browser, or play the public experimental Particle Lab. The source test entry is `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. No other edition is included in this download.
+The experimental lab runs directly from `dist/particle-lab.html` in the offline archive and `particle-lab/index.html` on GitHub Pages. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
 Run `node test-particle-lab.cjs` from the project root. The tests exercise the embedded solver and mesh workers, transition weights, terrain generation, impact heating, quiet planets, dry worlds and mass conservation. Use a WebGL browser to check shader compilation and motion.
 
@@ -332,3 +332,23 @@ and 25.0% water vapor. The grazing trial had one connected group with
 all parcels and two 180-parcel groups when vapor-dominated water was
 excluded; that is connectivity, not proof of bound bodies. Browser
 first-contact pauses occurred at 0.132 (0.0°) and 0.540 (51.8°).
+
+## 0.29 — Particle Aftermath
+- Rocky collisions enable optional normalized radiative loss after the first accepted cross-origin contact. A single rocky world can cool immediately. Density and vapor fraction estimate exposure; no extra particles, mass changes or direct momentum change. The legacy solver remains unchanged when cooling is off.
+- The energy audit accounts for the cumulative radiated energy; rewind restores it and the accepted-contact state.
+- The live aftermath readout samples every 0.25 simulation units. Condensed parcels are grouped with a shorter neighbor link (0.68 h); vapor-dominated parcels are counted separately. The largest clump, detached mass, normalized heat, rotation index and approximate two-body trajectories are derived from actual particle positions and velocities. A candidate is not a confirmed moon. The original one-smoothing-radius manual scan remains available.
+- The live scan is optional, does not alter physics/particles, and can be disabled for performance.
+- Tested with the existing full worker regression and test-particle-aftermath.cjs. Grazing trial in Chrome: 384 parcels, live temperature loss and detached material, pause and surface/particle view transitions. No stable moon claimed.
+
+## 0.30 — Higher particle counts
+- Added 6,144, 12,288, and 24,576 actual equal-mass SPH parcels. Previous mobile and desktop defaults remain. Highest setting is experimental and desktop recommended; CPU step time increases considerably.
+- High-count neighbor lists reuse a growing Float64 buffer with identical pair ordering and distances. The original lower-count path remains available. Rewind keeps a bounded approximate 32 MiB parcel-state budget with longer sample intervals at high counts.
+- Exact pair gravity is intentionally unavailable in the UI above 3,072; mutual octree remains the active gravity solver. The explicit energy audit is still exact and can take longer.
+- Browser high-count smoke check: 24,576 parcels initialized, 48,036 initial surface triangles, progressed to t 0.006 with 48,132 triangles, mass 1, and switched to particle mode. Mobile physical testing not done.
+- Solver capacity test advanced 6,144, 12,288 and 24,576 through first contact, verified finite real states, mass/momentum, mesh reconstruction and rewind. The 6,144 run was bit-identical to the old allocation strategy (138.8 vs 158.7 ms/step in this matched test); the largest contact step took about 620 ms in the cloud CPU, so it is not a real-time promise.
+
+## 0.31 — Surface Quality
+- Display → Surface quality switches between the existing detailed reconstruction and a coarser fast reconstruction without restarting or changing simulated particle count, material, position, heat, or momentum. Mesh and Split snapshots remain synchronized.
+- Surface build time is displayed so players can distinguish the reconstruction cost from the physics step. The fast mode uses 1.45× grid spacing; detailed is still the default.
+- Same-state automated checks at 384, 6,144 and 24,576 parcels verified less mesh geometry, finite attributes and unchanged input/state. The full worker regression passed.
+- Browser preview at 6,144 particles: 31,588 detailed vs 15,180 fast triangles, 238 vs 142 ms reconstruction on the cloud test; switching quality did not reset t=0.000 and stepping, split, changing back, play and pause worked. This is a rendering benchmark, not a physics-speed or iPhone performance guarantee.

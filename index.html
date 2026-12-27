@@ -466,7 +466,7 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div class="field"><span>Hydrogen &amp; helium</span><output id="diskGasRead"></output></div>
 </div>
 <button id="diskFollow" aria-pressed="false" hidden>Follow body</button>
-</section><dl class="telemetry" aria-label="Simulation readings"><div><dt>Particles</dt><dd id="count">—</dd></div><div><dt>Molten</dt><dd id="melt">—</dd></div><div><dt id="metricLabel">Body shape</dt><dd id="visc">—</dd></div><div id="phaseRoot" hidden><dt>Water · Gas · Plasma</dt><dd id="phases">—</dd></div><div id="silicateRoot" hidden><dt>Rock vapor</dt><dd id="silicateCount">—</dd></div><div id="condRoot" hidden><dt>Ice · Frost · Liquefied gas</dt><dd id="condensed">—</dd></div></dl><details id="materialCensus" class="divider"><summary>Material census</summary><p class="hint">All current parcels, including those outside the camera. Mass is in game units; condensed and vapor phases of the same material share a row. Compact and mixed stellar material are separate.</p><table class="censusTable"><thead><tr><th scope="col">Material</th><th scope="col">Parcels</th><th scope="col">Mass</th></tr></thead><tbody id="materialCensusRows"></tbody><tfoot><tr><th scope="row">Total</th><td id="materialCensusCount">—</td><td id="materialCensusMass">—</td></tr></tfoot></table></details><section class="divider" id="stellarFuelRead" hidden><h3 class="sectionLabel">Stellar lifetime fuel</h3><p class="hint" id="stellarFuelLine">—</p><p class="hint">Final-stage evolution uses fuel exhaustion, actual contraction and mass; game units, not an astrophysical stellar structure model.</p></section><section class="divider" id="novaRead" hidden aria-labelledby="novaHeading">
+</section><dl class="telemetry" aria-label="Simulation readings"><div><dt>Particles</dt><dd id="count">—</dd></div><div><dt>Molten</dt><dd id="melt">—</dd></div><div><dt id="metricLabel">Body shape</dt><dd id="visc">—</dd></div><div id="phaseRoot" hidden><dt>Water · Gas · Plasma</dt><dd id="phases">—</dd></div><div id="silicateRoot" hidden><dt>Rock vapor</dt><dd id="silicateCount">—</dd></div><div id="condRoot" hidden><dt>Ice · Frost · Liquefied gas</dt><dd id="condensed">—</dd></div></dl><details id="materialCensus" class="divider"><summary>Material census</summary><p class="hint">All current parcels, including those outside the camera. Mass is in game units. Group parcels by material or current phase. Rock and iron melt use the game heat thresholds; compact remnants are listed separately.</p><div class="field"><label for="censusMode">Group by</label><select id="censusMode"><option value="material">Material</option><option value="phase">Phase</option></select></div><table class="censusTable"><thead><tr><th id="censusHeading" scope="col">Material</th><th scope="col">Parcels</th><th scope="col">Mass</th></tr></thead><tbody id="materialCensusRows"></tbody><tfoot><tr><th scope="row">Total</th><td id="materialCensusCount">—</td><td id="materialCensusMass">—</td></tr></tfoot></table></details><section class="divider" id="stellarFuelRead" hidden><h3 class="sectionLabel">Stellar lifetime fuel</h3><p class="hint" id="stellarFuelLine">—</p><p class="hint">Final-stage evolution uses fuel exhaustion, actual contraction and mass; game units, not an astrophysical stellar structure model.</p></section><section class="divider" id="novaRead" hidden aria-labelledby="novaHeading">
 <h3 class="sectionLabel" id="novaHeading">Stellar remnants · latest event</h3>
 <p class="hint" id="novaEvent">—</p>
 <div class="field"><span>Original core mass</span><output id="novaCoreStart">—</output></div>
@@ -3188,10 +3188,22 @@ function censusMaterial(p){
  if(p.mat==="rock")return 0;if(p.mat==="iron")return 1;if(p.mat==="ice")return 2;
  return 10;
 }
-function materialCensus(world){
- const rows=CENSUS_LABELS.map(label=>({label,count:0,mass:0}));
+const PHASE_CENSUS_LABELS=["Solid rock / iron","Molten rock / iron","Ice / frost","Liquid water","Other liquids","Water vapor","Rock vapor","Other gas","Plasma","Compact remnants","Unknown phase"];
+function censusPhase(p){
+ if(p.compact||p.stellarType==="blackHole")return 9;
+ if(p.phase==="plasma")return 8;
+ if(p.phase==="gas"||(!p.phase&&p.mat==="gas"))return p.species==="water"?5:p.species==="silicate"?6:7;
+ if(p.phase==="liquid")return p.species==="water"?3:p.mat==="rock"||p.mat==="iron"?1:4;
+ if(p.phase==="molten")return 1;
+ if(p.phase==="solid")return p.mat==="rock"||p.mat==="iron"?0:2;
+ if(p.mat==="rock"||p.mat==="iron")return !Number.isFinite(p.temp)?10:p.temp>=(p.mat==="iron"?.92:.68)?1:0;
+ if(p.mat==="ice"&&Number.isFinite(p.temp))return p.temp>=.27?3:2;
+ return 10;
+}
+function materialCensus(world,byPhase=false){
+ const rows=(byPhase?PHASE_CENSUS_LABELS:CENSUS_LABELS).map(label=>({label,count:0,mass:0}));
  let count=0,mass=0;
- const add=p=>{const r=rows[censusMaterial(p)],m=particleMass(p);r.count++;r.mass+=m;count++;mass+=m;};
+ const add=p=>{const r=rows[byPhase?censusPhase(p):censusMaterial(p)],m=particleMass(p);r.count++;r.mass+=m;count++;mass+=m;};
  for(const p of world.v)add(p);
  for(const p of world.jets||[])add(p);
  return {rows,count,mass};
@@ -3696,13 +3708,15 @@ function showNovaRemnants(){
 function refreshMaterialCensus(){
  const panel=e("materialCensus");
  if(!panel.open||document.body.dataset.drawer!=="data"||document.body.classList.contains("closed")||document.body.classList.contains("clean"))return;
- const report=materialCensus(w),fmt=v=>v.toLocaleString("en-US",{maximumFractionDigits:2});
+ const byPhase=e("censusMode").value==="phase";e("censusHeading").textContent=byPhase?"Phase":"Material";
+ const report=materialCensus(w,byPhase),fmt=v=>v.toLocaleString("en-US",{maximumFractionDigits:2});
  const body=e("materialCensusRows");
  const html=report.rows.filter(r=>r.count).map(r=>"<tr><th scope='row'>"+r.label+"</th><td>"+fmt(r.count)+"</td><td>"+fmt(r.mass)+"</td></tr>").join("");
  if(body.dataset.render!==html){body.innerHTML=html;body.dataset.render=html;}
  e("materialCensusCount").textContent=fmt(report.count);e("materialCensusMass").textContent=fmt(report.mass);
 }
 e("materialCensus").addEventListener("toggle",refreshMaterialCensus);
+e("censusMode").onchange=refreshMaterialCensus;
 function interp(){
  viewDirty=true;
  refreshMaterialCensus();

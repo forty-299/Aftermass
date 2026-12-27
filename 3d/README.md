@@ -1,6 +1,10 @@
-# Aftermass 3D — Beta 0.46
+# Aftermass 3D — Beta 0.47
 
 [Play in your browser](https://forty-299.github.io/Aftermass/3d/) · [Aftermass 2D](https://forty-299.github.io/Aftermass/)
+
+## Beta 0.47 / Studio Cube
+
+The opening now reveals a dimensional six-face cube with the unchanged official Forty Studios logo on its front, illuminated teal top and side panels and a subtle orbital glow. The cube turns toward the viewer over 1.72 seconds while the actual WebGL calibration runs. A completed result stays visible during the short opening; skip and reduced-motion do not impose the animation delay. All gameplay, rendering-profile choices, maps and physics are unchanged.
 
 ## Beta 0.46 / Orbital Calibration
 

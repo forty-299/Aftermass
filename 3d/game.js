@@ -1399,6 +1399,8 @@ $('graphicsProfile').onchange=()=>applyGraphicsProfile($('graphicsProfile').valu
 function runStartupCalibration(){
  const overlay=$('meshStartup'),button=$('meshSkip');
  let dismissed=false,finished=false,running=false,watchdog,finishTimer;
+ const started=Number(overlay.dataset.started)||performance.now();
+ const reduceMotion=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  const controller=new AbortController();
  function progress(value,label){
   if(!finished&&!dismissed){$('meshLoadProgress').value=value;$('meshLoadPercent').textContent=value+'%';$('meshStatus').textContent=label;}
@@ -1413,7 +1415,12 @@ function runStartupCalibration(){
   }
   const dismiss=()=>{if(dismissed)return;dismissed=true;clearTimeout(finishTimer);overlay.hidden=true;document.removeEventListener('keydown',key,true);try{button.blur()}catch{}previous=performance.now();if(!running){running=true;requestAnimationFrame(loop)}};
   button.onclick=dismiss;
-  if(skipped)dismiss();else finishTimer=setTimeout(dismiss,750);
+  if(skipped)dismiss();else {
+   // Leave the truthful measured result visible while the cube finishes turning.
+   // Reduced motion and skip do not impose an animation delay.
+   const sinceStart=Math.max(0,performance.now()-started);
+   finishTimer=setTimeout(dismiss,reduceMotion?0:Math.max(230,Math.min(2000-sinceStart,2400-sinceStart)));
+  }
  }
  function key(event){if(dismissed)return;if(event.key==='Escape'||event.key==='Enter'||event.key===' '){event.preventDefault();event.stopImmediatePropagation();if(finished)button.click();else finish(null,true);}else if(event.key==='Tab'){event.preventDefault();event.stopImmediatePropagation();try{button.focus()}catch{}}else{event.stopImmediatePropagation()}}
  button.onclick=()=>finish(null,true);document.addEventListener('keydown',key,true);

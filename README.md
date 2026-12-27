@@ -34,15 +34,19 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ## Aftermass 2D — Magma (original particle edition)
 
-The original 2D cross-section sandbox remains available and now includes Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
+The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=grain-camera)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=terrain-regions)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: Grain Camera
+## Latest update: Terrain Regions
+
+The simplified terrain renderer clears and uploads only the rectangular area covered by the previous or current surface rather than the whole view. Moving, panning, off-screen bodies, material cutaway toggles, frost and resize preserve the same output. In 13 controlled renderer frames the raster bytes and ejecta calls were identical while the number of uploaded pixels declined from 995,400 to 11,992; this is a sparse-scene transfer test, not a whole-game FPS claim. Tested the demo ocean impact and full layered Earth–Theia through actual contact at 0.67 s with Fast graphics on. No changes to particle physics, limits, tools or the detailed-lighting path.
+
+## Grain Camera
 
 Choose Tools → Actions → Trace and click a grain. Follow traced grain locks the camera onto that actual moving particle while the cyan motion trail and live readings continue. Release grain camera, pan manually, or return to another camera view to unlock it. Reset and lost particles clear the lock. Physics and scene limits are unchanged.
 

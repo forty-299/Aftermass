@@ -50,13 +50,17 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=phase-map)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=terrain-colors)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: Material Phase View
+## Latest update: Terrain Color Culling
+
+The original terrain renderer now derives cutaway colors only for kernels that intersect the visible raster and projects grains with cached frame coordinates. In a controlled 8,000-grain sparse view, material-color calculations fell from 6,000 to 60, while 14 comparison frames retained identical raster bytes, upload bounds and ejecta draw calls. No physics, grain count or graphical quality changes. This is a renderer-work measurement, not an FPS claim.
+
+## Material Phase View
 
 Open View → Material phase view. Each visible simulated grain and active stellar jet is colored by its actual phase using the same classification as the Phase Census: solid and molten rock/iron, ice, liquid water, other liquids, water vapor, rock vapor, other gas, plasma and compact remnants. Colors change as the material changes; the legend explains every category. Off-screen parcels remain simulated. Switch back to the ordinary cutaway or temperature view without resetting. No physics changes.
 

@@ -248,6 +248,17 @@ body:is(.closed,.clean) #rockMeter{display:none}
 #advanceStatus{font-variant-numeric:tabular-nums;color:var(--teal);min-height:2.8em;margin:0}
 
 .censusTable{width:100%;border-collapse:collapse;font-size:11px;font-variant-numeric:tabular-nums;margin:8px 0}.censusTable th,.censusTable td{padding:5px 3px;border-bottom:1px solid #405068;text-align:right}.censusTable th:first-child{text-align:left;font-weight:500}.censusTable tfoot{color:#f6d6aa;font-weight:700}.censusTable thead{color:var(--muted)}
+
+#sceneLibrary{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#141e2d}
+#sceneLibrary summary{cursor:pointer;font-size:12px;font-weight:650;color:var(--accent)}
+#sceneLibraryFilter{display:grid;gap:7px;margin-top:10px}
+#sceneSearch{width:100%;padding:8px;border:1px solid #526078;background:#101c2e;color:#e5eaf2;border-radius:6px;font:inherit}
+#sceneResults{display:grid;gap:5px;max-height:min(36vh,270px);overflow-y:auto;padding-right:3px}
+#sceneResults button{display:grid;gap:3px;text-align:left;padding:7px 9px;min-height:42px;white-space:normal}
+#sceneResults small{font-size:10px;color:var(--muted);font-weight:400}
+#sceneResults button[aria-current=true]{border-color:var(--accent);color:var(--accent)}
+#sceneCount{font-size:11px;color:var(--muted)}
+
 </style><style id="forty-opening-style">
 #fortyOpening{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;z-index:2147483647;display:grid;place-items:center;background:#070b12;color:#f2f5fa;font-family:system-ui,sans-serif;isolation:isolate;animation:fortyOpenOut 2.8s both;overflow:hidden;touch-action:none}
 #fortyOpening .fo-core{position:relative;display:grid;place-items:center;width:min(82vw,26rem);margin:0;text-align:center;gap:12px}
@@ -280,6 +291,11 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div class="phead"><h2 id="drawerTitle">Scene setup</h2><button id="dismissDrawer" aria-label="Close inspector">×</button></div>
 <div class="drawer" id="drawerScene">
 <select aria-label="Scene" id="scenePick"><option value="collapseHeavy" selected>Black hole formation</option><option value="scaleSun">Solar Sandbox · 100:1</option><option value="shockDemo">Supernova shockwave</option><option value="oceanImpact">Asteroid hits ocean</option><option value="holeBound">Asteroid breaks into orbit</option><option value="capture">Pulsar meets black hole</option><optgroup label="Stars &amp; gas"><option value="stellarLife">Stellar evolution lab</option></optgroup><optgroup label="Impacts &amp; orbits"><option value="accretion">Asteroid accretion</option></optgroup><optgroup label="Sandbox &amp; tests"><option value="empty">Blank sim</option></optgroup></select>
+<details id="sceneLibrary"><summary>Find an experiment</summary><div id="sceneLibraryFilter">
+<label for="sceneSearch">Search experiments</label><input id="sceneSearch" type="search" placeholder="Moon, impact, gas…" autocomplete="off">
+<label for="sceneCategory">Category</label><select id="sceneCategory"><option value="">All categories</option></select>
+<p class="hint">Choose an experiment to replace the current scene.</p>
+<div id="sceneCount" role="status"></div><div id="sceneResults" aria-label="Matching experiments"></div></div></details>
 <div class="stack">
 <label for="advanceDuration">Simulated time to advance</label>
 <select id="advanceDuration" aria-describedby="advanceHint">
@@ -5578,8 +5594,43 @@ showShelf("matter");
 cv.addEventListener("pointerleave",()=>{if(!touchSlice80){hover=null;e("probe").hidden=true}});
 
 e("shockOn").onchange=()=>reset(true);
+// Use the existing edition-specific scene selector as the source of truth.
+const sceneLibraryEntries=Array.from(e("scenePick").options,op=>({
+ value:op.value,name:op.textContent.trim(),category:op.parentElement.tagName==="OPTGROUP"?op.parentElement.label:"Featured"
+}));
+function findSceneEntries(entries,query,category){
+ const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[–—-]/g," ");
+ const words=norm(query.trim()).split(/\s+/).filter(Boolean);
+ return entries.filter(r=>(!category||r.category===category)&&words.every(word=>norm(r.name+" "+r.category).includes(word)));
+}
+function refreshSceneLibrary(){
+ if(!e("sceneLibrary").open)return;
+ const selected=e("scenePick").value;
+ const rows=findSceneEntries(sceneLibraryEntries,e("sceneSearch").value,e("sceneCategory").value);
+ e("sceneCount").textContent=rows.length+" of "+sceneLibraryEntries.length+" experiments";
+ e("sceneResults").replaceChildren(...rows.map(r=>{
+  const b=document.createElement("button");b.type="button";
+  b.dataset.sceneChoice=r.value;b.setAttribute("aria-current",String(r.value===selected));
+  const title=document.createElement("span");title.textContent=r.name;
+  const cat=document.createElement("small");cat.textContent=r.category+(r.value===selected?" · current":"");
+  b.append(title,cat);return b;
+ }));
+ if(!rows.length){const p=document.createElement("p");p.className="hint";p.textContent="No matches. Try another search or category.";e("sceneResults").append(p);}
+}
+for(const category of new Set(sceneLibraryEntries.map(r=>r.category))){
+ const opt=document.createElement("option");opt.value=category;opt.textContent=category;e("sceneCategory").append(opt);
+}
+e("sceneLibrary").addEventListener("toggle",refreshSceneLibrary);
+e("sceneSearch").addEventListener("input",refreshSceneLibrary);
+e("sceneCategory").addEventListener("change",refreshSceneLibrary);
+e("sceneResults").addEventListener("click",event=>{
+ const button=event.target.closest("[data-scene-choice]");if(!button)return;
+ if(e("scenePick").value===button.dataset.sceneChoice){e("sceneLibrary").open=false;return;}
+ e("sceneLibrary").open=false;e("scenePick").value=button.dataset.sceneChoice;e("scenePick").dispatchEvent(new Event("change"));
+});
+
 e("scenePick").onchange=()=>{
- pick(e("scenePick").value);
+ pick(e("scenePick").value);refreshSceneLibrary();
  if(innerWidth<=740&&kind!=="empty"&&kind!=="forge")openDrawer("none");
  e("drawerTools").scrollTop=0;cv.focus({preventScroll:true});
 };

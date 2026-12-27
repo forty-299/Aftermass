@@ -5310,6 +5310,23 @@ function renderScale72(){
   g.fillStyle="#a8bad0";g.font="11px system-ui";g.fillText("SUN : EARTH = 100 : 1  ·  boxes mark tiny bodies, not their disks",20,H-16);g.restore();
  }
 }
+// Skip circles that cannot affect the canvas, with a conservative extra
+// two CSS pixels for antialiasing at fractional device pixel ratios.
+// Preserve parcel order, temperature colors, radii and edge overlap exactly.
+function drawThermalGrains(){
+ const scale=sc(),cx=centerX(),cy=H/2,gasR=Math.max(1.1,scale*3.4),solidR=Math.max(1.1,scale*2.24);
+ const jets=w.jets||[],mainCount=w.v.length,total=mainCount+jets.length;
+ for(let i=0;i<total;i++){
+  const p=i<mainCount?w.v[i]:jets[i-mainCount];
+  const x=(p.x-cam.x)*scale+cx,y=(p.y-cam.y)*scale+cy,radius=p.mat==="gas"?gasR:solidR;
+  const edge=radius+2;
+  if(x<-edge||y<-edge||x>W+edge||y>H+edge)continue;
+  g.fillStyle=heatColors[clamp(Math.round(p.temp*100),0,100)];
+  g.beginPath();g.arc(x,y,radius,0,Math.PI*2);g.fill();
+ }
+ // Match the prior drawing state even if the final parcel was culled.
+ if(total){const last=jets.length?jets[jets.length-1]:w.v[mainCount-1];g.fillStyle=heatColors[clamp(Math.round(last.temp*100),0,100)];}
+}
 function render(){
  updateCenter();
  if(focusSlice80&&focusSlice80.world!==w)exitFocus80();
@@ -5362,11 +5379,7 @@ function render(){
   const x=20,y=H-22,k=5000/kmPerUnit*sc();g.strokeStyle="#b4c9e1";g.fillStyle="#b4c9e1";g.lineWidth=1.2;g.beginPath();g.moveTo(x,y-3);g.lineTo(x,y);g.lineTo(x+k,y);g.lineTo(x+k,y-3);g.stroke();g.font="11px system-ui";g.fillText("5,000 km",x,y-8);
  }
  if(!thermal)drawStellarObjects();
- else for(const p of w.jets?.length?w.v.concat(w.jets):w.v){
-  const [x,y]=P(p.x,p.y),radius=Math.max(1.1,sc()*(p.mat==="gas"?3.4:2.24));
-  g.fillStyle=heatColors[clamp(Math.round(p.temp*100),0,100)];
-  g.beginPath();g.arc(x,y,radius,0,Math.PI*2);g.fill();
- }
+ else drawThermalGrains();
  if(kind==="theia")drawMoonLab();
  if(kind==="accretion")drawBoundVolatiles();
  if(trace?.p&&!document.body.classList.contains("clean")&&!document.body.classList.contains("closed")){

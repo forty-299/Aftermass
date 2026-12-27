@@ -233,10 +233,15 @@ input[type=range]{height:15px;cursor:pointer;margin-bottom:4px}
 body:is(.closed,.clean) #rockMeter{display:none}
 @media(max-width:450px){#rockMeter{font-size:11px;top:9px;padding:6px 9px}}
 
+
+#fortyMark{position:absolute;top:18px;left:18px;width:clamp(60px,9vw,108px);height:auto;opacity:.33;pointer-events:none;z-index:1;transform-origin:center;animation:fortyTurn 60s linear infinite;mix-blend-mode:screen}
+@keyframes fortyTurn{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#fortyMark{animation:none}}
+#advanceStatus{font-variant-numeric:tabular-nums;color:var(--teal);min-height:2.8em;margin:0}
 </style></head>
 <body data-drawer="scene">
 <button id="panelToggle" class="primary" aria-expanded="true" aria-controls="workspaceUI" type="button">Hide UI</button>
-<main><div class="stage"><output hidden id="rockMeter"></output><canvas id="canvas" tabindex="-1" aria-label="Aftermass particle simulation"></canvas></div>
+<main><div class="stage"><output hidden id="rockMeter"></output><canvas id="canvas" tabindex="-1" aria-label="Aftermass particle simulation"></canvas><img id="fortyMark" src="data:image/webp;base64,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" alt="Forty Studios"></div>
 <div class="ui" id="workspaceUI">
 <div id="workbar"><header class="brand"><img class="brandIcon" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2IiB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiI+CjxkZWZzPgogPGxpbmVhckdyYWRpZW50IGlkPSJwbGF0ZSIgeDI9Ii45IiB5Mj0iMSI+PHN0b3Agc3RvcC1jb2xvcj0iIzI1MzY1MCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwMTUyNCIvPjwvbGluZWFyR3JhZGllbnQ+CiA8bGluZWFyR3JhZGllbnQgaWQ9ImFyYyIgeDE9Ii4xIiB5MT0iLjEiIHgyPSIuOSIgeTI9Ii45Ij48c3RvcCBzdG9wLWNvbG9yPSIjZmZmMGJjIi8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI2ZmYjY2ZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZhNzg1YyIvPjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPHJlY3QgeD0iOCIgeT0iOCIgd2lkdGg9IjI0MCIgaGVpZ2h0PSIyNDAiIHJ4PSI1OSIgZmlsbD0idXJsKCNwbGF0ZSkiIHN0cm9rZT0iIzQ2NWE3MyIgc3Ryb2tlLXdpZHRoPSI0Ii8+CjxjaXJjbGUgY3g9IjEyNCIgY3k9IjEzMiIgcj0iNjAiIGZpbGw9IiMwYzEwMjAiIHN0cm9rZT0iI2UzOTM2NSIgc3Ryb2tlLXdpZHRoPSIxMCIvPgo8cGF0aCBkPSJNNzUgMTA2YTU2IDU2IDAgMCAxIDgyLTI1IDU0IDU0IDAgMCAwLTY1IDczIDU4IDU4IDAgMCAxLTE3LTQ4WiIgZmlsbD0idXJsKCNhcmMpIi8+CjxlbGxpcHNlIGN4PSIxMjQiIGN5PSIxMzIiIHJ4PSI5MSIgcnk9IjMwIiB0cmFuc2Zvcm09InJvdGF0ZSgtMjcgMTI0IDEzMikiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZlYWE3MCIgc3Ryb2tlLW9wYWNpdHk9Ii4yNCIgc3Ryb2tlLXdpZHRoPSI4Ii8+CjxwYXRoIGQ9Ik00NCAxNzNjNSAxMyA0NiAxMSA5NC0xNHM4MC01MiA3NC02NSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2FyYykiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8Y2lyY2xlIGN4PSIxOTYiIGN5PSI2OCIgcj0iMTQiIGZpbGw9IiM5MGYxZGYiIHN0cm9rZT0iIzIwMzE0OSIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjwvc3ZnPgo=" alt=""><span class="kicker">2D  /  CUTAWAY</span><h1>AFTERMASS</h1></header><nav class="dock" aria-label="Workbench panels">
 <button data-drawer="scene" aria-pressed="true" aria-controls="drawerScene"><svg class="uiGlyph" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h5v5H4zM15 5h5v5h-5zM4 15h5v5H4zM15 15h5v5h-5z"/></svg>Scene</button>
@@ -251,12 +256,15 @@ body:is(.closed,.clean) #rockMeter{display:none}
 <div class="stack">
 <label for="advanceDuration">Simulated time to advance</label>
 <select id="advanceDuration" aria-describedby="advanceHint">
+<option value="tick">1 physics tick (1/90 s)</option>
 <option value="0.2">0.2 seconds</option>
 <option value="1" selected>1 second</option>
 <option value="5">5 seconds</option>
+<option value="10">10 seconds</option>
 </select>
 <button id="advanceOne" type="button">Advance 1 simulated second</button>
 <p id="advanceHint" class="hint">The simulation pauses at the target time. Tap again to stop early.</p>
+<output id="advanceStatus" class="hint">Current: 0.000 s · tick 0</output>
 </div>
 <div id="stellarLifeSetup" hidden>
 <div class="field"><label for="lifePrimary">Primary star</label><select id="lifePrimary"><option value="yellowDwarf">Yellow dwarf</option><option value="redDwarf">Red dwarf</option><option value="redGiant">Red giant</option><option value="blueStar">Blue main-sequence</option><option value="blueGiant">Blue giant</option><option value="redSupergiant">Red supergiant</option><option value="blueSupergiant">Blue supergiant</option></select></div>
@@ -3703,8 +3711,10 @@ function interp(){
  const m=kind==="orbit"?orbitMarkers():null;
  e("visc").textContent=w.rift?w.rift.outside+" · "+w.rift.seen.size:w.nova?novaOutcome(w)+" · "+(100*w.nova.remnant/w.nova.m).toFixed(1)+"% at collapse":NOVA_SCENES.has(kind)?(w.collapse?"Core contracting":"Awaiting collision"):kind==="binary"?w.binary.signal:kind==="pressure"?Math.round(100*mainRemnant(w.v.slice(0,w.wallCount)).length/w.wallCount)+"%":kind==="theia"?(w.moon?.tracks[0]?((100*w.moon.tracks[0].ratio).toFixed(2)+"% · "+(Math.abs(w.moon.tracks[0].sweep)/(2*Math.PI)).toFixed(2)+" laps"):"—"):w.hasHydrogen?(w.star?.kind||"Cloud")+" · "+(w.star?.n||0)+" core":m?Math.round(Math.hypot(m[2]-m[0],m[3]-m[1]))+" u":shapeMode?aspect(w).toFixed(2)+"×":(100*s.visc).toFixed(0)+"%";
  e("advanceOne").textContent=advanceLabel();
+ const advancing=fastTo>w.tick;
+ e("advanceStatus").textContent=advancing?"Current: "+w.time.toFixed(3)+" s · target: "+(fastTo*DT).toFixed(3)+" s · "+(fastTo-w.tick)+" ticks left":"Current: "+w.time.toFixed(3)+" s · tick "+w.tick;
  e("jumpTen").hidden=kind!=="theia";e("jumpTen").textContent=fastTo>w.tick?"Stop jump":"+10 s";
- e("state").textContent=w.moon?.pass?"MOON CONFIRMED":run?(w.contactTick>=0?"AFTER CONTACT":"RUNNING"):(w.tick?"PAUSED":"READY");
+ e("state").textContent=w.moon?.pass?"MOON CONFIRMED":advancing?"ADVANCING":run?(w.contactTick>=0?"AFTER CONTACT":"RUNNING"):(w.tick?"PAUSED":"READY");
  e("clock").textContent=w.time.toFixed(2)+" s";
  e("playText").textContent=run?"Pause":w.tick?"Resume":"Run";
  const gplay=e("play").querySelector("svg");const iconName=run?"pause":"play";if(gplay.dataset.icon!==iconName){gplay.innerHTML=run?'<path d="M9 6v12m6-12v12"/>':'<path d="M8 5l11 7-11 7z"/>';gplay.dataset.icon=iconName;}
@@ -5296,15 +5306,19 @@ e("riftTrace").onclick=()=>e("riftTrace").setAttribute("aria-pressed",String(e("
 };
 e("compareHeadOn").onclick=()=>{e("angle").value=0;e("spin").value=0;reset(true);};
 e("fieldMap").onclick=()=>{fieldOn=!fieldOn;fieldCache=null;e("fieldMap").setAttribute("aria-pressed",String(fieldOn));interp();};
+function advanceTicks(value){
+ return value==="tick"?1:Math.round((["0.2","1","5","10"].includes(value)?Number(value):1)/DT);
+}
 function advanceLabel(){
  const d=e("advanceDuration").value;
- return fastTo>w.tick?"Stop advancing":"Advance "+d+" simulated second"+(d==="1"?"":"s");
+ if(fastTo>w.tick)return "Stop advancing";
+ return d==="tick"?"Advance 1 physics tick":"Advance "+d+" simulated second"+(d==="1"?"":"s");
 }
 e("advanceDuration").onchange=()=>{e("advanceOne").textContent=advanceLabel();};
 e("advanceOne").onclick=()=>{
  drag=null;run=false;carry=0;
- const d=Number(e("advanceDuration").value);
- fastTo=fastTo>w.tick?0:w.tick+Math.round((d===.2||d===5?d:1)/DT);
+ const d=e("advanceDuration").value;
+ fastTo=fastTo>w.tick?0:w.tick+advanceTicks(d);
  clearFrameIssue();interp();
 };
 e("jumpTen").onclick=()=>{drag=null;run=false;fastTo=fastTo>w.tick?0:w.tick+900;interp();};
@@ -5322,7 +5336,14 @@ e("particles").onclick=()=>{grains=!grains;
  if(grains&&thermal){thermal=false;e("heatKey").hidden=true;e("thermal").setAttribute("aria-pressed","false");}
  setCut80(!grains&&preferCut);e("particles").textContent=grains?"Show surface":"Show grains";e("particles").setAttribute("aria-pressed",String(grains));};
 e("clean").onclick=()=>{captureMode(true);e("panelToggle").focus();};
-e("snap").onclick=()=>{render();cv.toBlob(blob=>{if(!blob)return;const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Aftermass-Magma-"+w.tick+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);});};
+e("snap").onclick=()=>{render();
+ const shot=document.createElement("canvas");shot.width=cv.width;shot.height=cv.height;
+ const ctx=shot.getContext("2d");ctx.drawImage(cv,0,0);const logo=e("fortyMark");
+ if(logo.complete&&logo.naturalWidth){
+  const sx=cv.width/Math.max(1,cv.clientWidth),sy=cv.height/Math.max(1,cv.clientHeight);
+  ctx.globalAlpha=.33;ctx.globalCompositeOperation="screen";ctx.drawImage(logo,18*sx,18*sy,logo.offsetWidth*sx,logo.offsetHeight*sy);
+ }
+ shot.toBlob(blob=>{if(!blob)return;const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="Aftermass-Magma-"+w.tick+".png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);});};
 for(const b of document.querySelectorAll("[data-aim]"))b.onclick=()=>{
  e("angle").value=b.dataset.aim;e("speed").value=240;e("gravity").value=100;reset();
 };

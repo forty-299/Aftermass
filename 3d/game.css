@@ -17,3 +17,34 @@ body.clean #toolDock,body.clean .drawer,body.clean #selectionBadge,body.clean #n
 
 /* Mesh edition branding: globe logo distinct from particle editions. */
 .editionIcon{width:34px;height:34px;flex:none}.brandTitle{display:flex;align-items:center;gap:6px;white-space:nowrap}.editionVersion{font-size:10px;letter-spacing:.025em;font-weight:650;color:#a6f5e8;background:#102a32;border:1px solid #2a5960;border-radius:5px;padding:2px 5px;line-height:1.15}@media(max-width:760px){.editionIcon{width:25px;height:25px}.brandTitle{gap:4px}.editionVersion{font-size:9px;padding:2px 3px}}
+
+/* Mesh orbital startup. Unlike the particle lab, this screen benchmarks the live WebGL mesh renderer. */
+#meshStartup{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;overflow:auto;padding:16px;min-height:100%;background:radial-gradient(ellipse at 52% 34%,#163d4b 0%,#071822 48%,#04090f 85%);color:#e9f8fc;touch-action:auto;pointer-events:auto}
+#meshStartup[hidden]{display:none!important}#error{z-index:10001}
+.meshStartupCard{width:min(440px,100%);text-align:center;margin:auto;padding:18px 18px 24px;display:grid;justify-items:center;gap:8px}
+.meshStudio{display:flex;align-items:center;gap:12px;color:#bedadf;letter-spacing:.18em;font-size:11px;font-weight:700;margin-bottom:4px}
+#meshSplashLogo{width:76px;height:76px;object-fit:contain;animation:meshLogoAppear .7s ease-out both}
+.meshOrbitVisual{position:relative;width:148px;height:148px;display:grid;place-items:center;margin:0 auto 4px}
+.meshGlobe{position:absolute;width:94px;height:94px;border-radius:50%;border:1px solid #9cc9cb;background:radial-gradient(circle at 29% 22%,#b1f9e6 0%,#33978e 16%,#21728d 43%,#14354d 70%,#091526 90%);box-shadow:0 0 25px #46cfcd52,inset -14px -9px 20px #04131eab;overflow:hidden}
+.meshGlobe:after{content:'';position:absolute;inset:-2px;background:repeating-linear-gradient(150deg,transparent 0 16px,#98e9dc28 17px 19px,transparent 20px 29px);border-radius:50%;transform:rotate(-10deg)}
+.meshOrbitRing{position:absolute;inset:36px 1px;border:1px solid #9ee9ef99;border-radius:50%;transform:rotate(-32deg);box-shadow:0 0 11px #52d9de38}
+.meshOrbitRingTwo{inset:21px 12px;border-color:#84b7c65e;transform:rotate(57deg)}
+.meshOrbitMoon{position:absolute;inset:0;animation:meshOrbitMotion 5s linear infinite}
+.meshOrbitMoon:after{content:'';position:absolute;top:19px;left:74px;width:13px;height:13px;border-radius:50%;background:#cef2e8;box-shadow:0 0 11px #85e5df}
+#meshStartupTitle{font-size:clamp(26px,7vw,43px);letter-spacing:.14em;margin:0;font-weight:800;line-height:1.2}
+#meshStartupTitle span{color:#83ead9}
+.meshStartupEdition{font-size:10px;letter-spacing:.26em;color:#a6c5ce;margin:0 0 15px}
+.meshMeter{display:flex;align-items:center;gap:10px;width:100%;font-variant-numeric:tabular-nums;font-size:11px;color:#9de7dc}
+#meshLoadProgress{width:100%;height:7px;accent-color:#73e5ce;border:0;border-radius:99px;overflow:hidden;background:#19303e}
+#meshLoadProgress::-webkit-progress-bar{border-radius:99px;background:#19303e}#meshLoadProgress::-webkit-progress-value{border-radius:99px;background:linear-gradient(90deg,#3069aa,#7ce9d4)}
+#meshLoadProgress::-moz-progress-bar{background:linear-gradient(90deg,#3069aa,#7ce9d4);border-radius:99px}
+#meshStatus{font-size:14px;font-weight:650;color:#e5f9fa;min-height:20px}
+#meshStartupInfo{margin:0;min-height:30px;font-size:11px;line-height:1.55;color:#a7c2ce}
+#meshSkip{background:#152c37;border-color:#3c6a73;color:#d9eeef;margin-top:3px;padding:9px 19px}
+#meshSkip:focus-visible, #graphicsProfile:focus-visible{outline:2px solid #83ead9;outline-offset:3px}
+.meshGraphicsSetting{padding:8px;background:#10212d;border:1px solid #2c4353;border-radius:8px;margin:8px 0}
+.meshGraphicsSetting label{font-size:11px;font-weight:700;color:#b8e4e1;display:block;margin-bottom:6px}.meshGraphicsSetting p{margin-top:6px;margin-bottom:5px}
+@keyframes meshLogoAppear{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes meshOrbitMotion{to{transform:rotate(360deg)}}
+@media(max-height:520px){.meshStartupCard{padding:8px;gap:4px}.meshOrbitVisual{width:112px;height:112px;transform:scale(.75);margin:-12px auto}.meshStudio{margin:0}#meshSplashLogo{width:52px;height:52px}.meshStartupEdition{margin-bottom:7px}}
+@media(prefers-reduced-motion:reduce){#meshSplashLogo,.meshOrbitMoon{animation:none}}

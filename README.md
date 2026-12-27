@@ -6,7 +6,11 @@ Two existing editions of the same space sandbox, plus an experimental 3D particl
 
 [**Choose an edition**](https://forty-299.github.io/Aftermass/editions/) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
-## Aftermass 3D Particle Lab — Experimental 0.50 · Surface Kernel Speed
+## New: game-specific loading and device optimization
+
+The three editions now use different animated loading screens: expanding molten-core layers in 2D, an assembling particle cloud in Particle Lab, and an orbiting moon in mesh 3D. Each runs a short local rendering calibration and selects an appropriate display profile. The profiles adjust graphical work only; the simulation remains intact. The 2D test samples canvas drawing; Particle Lab times actual WebGL drawing and initial mesh construction; mesh 3D times the actual paused WebGL scene. No hardware identifiers or measured data are transmitted. Players may skip the test and adjust their settings manually; the result is a practical starting point, not a promise of zero lag.
+
+## Aftermass 3D Particle Lab — Experimental 0.51 · Device Calibration
 
 Live 3D fluid parcels reconstruct continuous surfaces. Newly generated terrain, melting rock, vaporizing water, and a synchronized Split view show how a collision changes the materials. Adjust the primary body's share from 50% to 95% in rocky collisions while keeping total mass fixed; the displayed counts are the actual parcels assigned to each body. Set the primary and impactor water fractions independently from 0–35%; live measurements show the actual assigned water mass by original body. Set each body’s initial spin independently, including opposite rotation; the live angular momentum readouts follow actual particle velocities. Set the primary and impactor starting thermal energies independently to test a hot, already-molten world against a cooler one, with live energy by original material group. Use Origin tracer in the particle display to follow the blue primary and pink impactor material through a collision; Split compares the particle origins with synchronized terrain. The adjustable particle cross-section reveals any depth of the actual snapshot with a retained-parcel count; the user-supplied Forty Studios logo is now an unobtrusive animated watermark. Live measurements now reports actual A/B origin-centroid separation, relative speed and signed radial motion in normalized units. Live contact measurements show which parcels have a neighbor from the other original body and the percentage of cross-origin SPH neighbor pairs, rather than estimating contact from the rendered surface. Rewind returns the simulation to recent exact particle checkpoints, restoring motion, thermal energy and heat damage, and lets you replay from there. Display → Camera target can follow the moving center of the primary, impactor or all material in the synchronized rendered snapshot; Fit view returns to free camera. The material phase tracer colors actual fractions of molten silicate, molten iron and vaporized water on moving particles; live measurements also report molten iron. Live heating and cooling changes selected parcels’ actual internal energy during a run, with exact applied energy tracked by the audit and rewind. Live approach and separation changes actual relative velocity without restarting, conserving overall momentum and accounting for applied work. The live spin tool applies real angular motion to A or B around its current centroid without restarting, conserving linear momentum and tracking mechanical work. The 0.20 contact grid and near-field gravity computations reduce solver time without changing the matched particle trajectories or visual resolution. Arm Pause at next first contact to stop on the exact first accepted step with cross-origin fluid neighbors, then inspect, rewind or resume. Pause and scan connected material groups by actual neighboring parcels and their mass/origin shares, optionally excluding vapor-dominated water. This does not certify gravitationally bound bodies. The 0.23 pressure cache reduces repeated calculations; 3,072-parcel matched tests saw 3–6% shorter solver steps without changing results. The 0.24 mesh reconstruction takes 10–16% less time in matched 3,072-parcel collisions without changing the generated surfaces or debris. The 0.25 surface renderer differentiates escaping condensed water, iron and silicate and shows molten material as velocity-stretched droplets. This changes only visualization. The 0.26 density field cache preserves mesh and debris exactly; matched 3,072-parcel equal-world reconstructions were about 8% shorter. The 0.27 core composition controls let you independently choose iron-free, standard, low-metal or metal-rich worlds at fixed mass and water content; density spacing gives iron-rich bodies a smaller initial radius. Live measurements report actual iron by origin. The 0.28 head-on and grazing trials share the same mass, material and speed and differ only by offset; measured centroid approach angles appear in live measurements and on first-contact pause. At normalized t=1.680 head-on melted 100% of rock, grazing only 0.4%. 0.29 adds optional normalized radiative cooling and live condensed-debris measurements after impact; orbital candidates are estimates, not confirmed moons. 0.30 raises the experimental limit to 24,576 actual parcels, with lower defaults and bounded rewind memory. 0.31 adds an optional faster surface mesh while retaining every simulated particle and full physics. Choose Display → Surface quality; default detail is unchanged. The cloud browser test at 6,144 parcels reduced surface reconstruction from 238 to 142 ms at the same paused state. 0.32 adds a live per-material inventory for iron, rock and water showing the largest clump, detached condensed matter and vapor-dominated water parcels. These are sampled mass shares, not a claim of escape or exact vapor mass. 0.33 adds six independently selectable procedural surface profiles: Earthlike, Rust desert, Basalt, Lunar, Mineral and Pale stone. Both surface and particle views use transported terrain, without changing physics. 0.34 adds a live census of the four largest detached condensed fragments with actual mass and parcel counts, estimated fate, relative distance and speed, heat and rotation. 0.35 adds a short animated Forty Studios opening with skip and reduced-motion support. 0.36 introduces phase-weighted cameras that track iron, condensed water, vapor or molten rock in the displayed particle snapshot. 0.37 reuses existing particle and ejecta graphics buffers on camera-only redraws, without reducing the particle count or changing simulation physics. 0.38 optionally marks the four largest detached condensed clump centers in view, with sample time and rank. Markers are based on the existing scan, not persistent identities. This is an early non-calibrated experiment, not a replacement for either edition below.
 
@@ -32,19 +36,23 @@ Open **Phases by original world** to compare molten rock, molten iron and vapori
 
 **High-Count Speed Mode:** Desktop and Experimental automatically choose a faster mutual octree with slightly less far-field precision and concurrent sampled surface reconstruction. The complete 12,288 or 24,576 particles remain simulated; choose precision gravity and Detailed surface to restore the original settings. Matched solver benchmarks measured 39–40% shorter steps; both counts conserved mass and passed actual contact and rewind tests. Lower-count Moon physics remains unchanged.
 
+**Device Calibration:** Automatic startup uses the measured rendering and first surface-build times to choose display resolution and Fast or Detailed surface quality. All selected parcels remain simulated. Display → Device graphics profile offers manual control.
+
 **Surface Kernel Speed:** Faster mesh-worker grid filtering and projection with identical geometry, textures and ejecta. Matched 12,288/24,576-parcel tests measured 15–20% shorter Fast surface builds, no solver or resolution changes.
 
-[**Play Particle Lab**](https://forty-299.github.io/Aftermass/particle-lab/?build=0.50) · [**Download offline HTML ZIP**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D-Particle-Lab.zip) · [Experimental notes and verification](particle-lab/README.md)
+[**Play Particle Lab**](https://forty-299.github.io/Aftermass/particle-lab/?build=0.51) · [**Download offline HTML ZIP**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D-Particle-Lab.zip) · [Experimental notes and verification](particle-lab/README.md)
 
 ![Earlier 0.4 gameplay showing a particle-based planet after relaxation](media/particle-lab-stable.jpg)
 
-## Aftermass 3D — Beta 0.45 · Smooth Orbits
+## Aftermass 3D — Beta 0.46 · Device Calibration
 
 A 3D space sandbox with deformable worlds, 49 scenarios, measured planet elevations and textures, stellar evolution, tidal disruption, simulated water and climate, surface sculpting, orbit planning and a local checkpoint. Latest update: regional terrain slope map and surface probe measurements reveal steepened terrain around impact craters and sculpted terrain without changing physics.
 
+**Orbital Calibration:** A startup benchmark measures actual WebGL rendering and selects display resolution and distant mesh detail. Surface → Startup graphics profile offers manual controls. All scenarios, physics and textures are preserved.
+
 **Smooth Orbits:** distinct globe icon, version badge and lower CPU rendering preparation by reusing per-frame lighting and eclipses. Matched mock-WebGL solar system preparation was 29.68 → 19.96 ms; compact binary 44.84 → 23.24 ms, with identical draw/upload geometry and body state. Includes 0.44 cooling fragments and collision aftermath. These are CPU measurements, not device FPS.
 
-[**Play Aftermass 3D in your browser**](https://forty-299.github.io/Aftermass/3d/?build=0.45) · [**Download Aftermass 3D (offline HTML ZIP)**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D.zip) · [3D notes and texture credits](3d/README.md)
+[**Play Aftermass 3D in your browser**](https://forty-299.github.io/Aftermass/3d/?build=0.46) · [**Download Aftermass 3D (offline HTML ZIP)**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D.zip) · [3D notes and texture credits](3d/README.md)
 
 Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted edition is optimized for mobile; phone-sized controls tested in Chromium, not on a physical iPhone. The simulation is a game approximation, not a scientific predictor.
 
@@ -58,17 +66,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v9.2 (original particle edition)
+## Aftermass 2D — v9.3 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=9.2)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=9.3)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v9.2 Cutaway Kernel Speed
+## Latest update: v9.3 Startup Device Calibration
+
+A new cutaway-themed loader tests the browser and automatically chooses rendering settings; manual graphics remain available. Existing gameplay and physics remain unchanged.
+
+## v9.2 Cutaway Kernel Speed
 
 The default material cutaway now bypasses the unused temperature raster and reuses row geometry per grain. Matched tests with 8,000 grains preserved rendered pixels, scan data, ejecta and upload bounds through 39 frames (including view and quality switches). Heat accumulation in the cutaway fell from over 22 million redundant raster writes to zero across those frames. Temperature visualization and shaded terrain still update normally; no particle, physics, resolution or scene count changes. Rendering CPU measurement only, not device FPS.
 

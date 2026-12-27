@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.37
+# Aftermass Particle Lab 0.38
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -407,3 +407,6 @@ first-contact pauses occurred at 0.132 (0.0°) and 0.540 (51.8°).
 
 ## 0.37 — Reusable Point Buffers
 - Particle and debris rendering cache depth-sorted graphics data from the exact displayed snapshot and viewing direction. Zoom, color/texture changes and split-divider motion no longer repeat point sorting or GPU upload when the snapshot and viewing direction are unchanged. Moving simulations and orbit rotations refresh the buffers; preprojected depths avoid redundant comparator math. Live measurements shows cumulative point uploads and reuses since reset. No solver, counts, material states, quality or surface reconstruction changes.
+
+## 0.38 — Fragment Markers
+- Impact aftermath → Mark sampled fragments in view shows up to four ranked detached condensed clump centers with F1–F4 labels and the sampled simulation time. Uses the same scan and camera projection as the displayed frame, including Split. Places no markers behind the camera or outside the usable area; turning tracking off, cross section, reset or Hide UI hides markers. Rankings are per-scan, not persistent identities, and positions may lag the current frame by the scan interval. No physics or parcel count change.

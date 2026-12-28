@@ -18,7 +18,9 @@ Low lag caps the scale at 72% and 1.1 million pixels. Balanced caps it at 86% an
 
 The Forty Studios logo sits inside a molten planet in 2D, between two rotating particle cubes in Particle Lab, and at the center of two orbits in Gravity Lab. The progress bars follow local graphics calibration stages. Each runs a short local rendering calibration and selects an appropriate display profile. The profiles adjust graphical work only; the simulation remains intact. The 2D test samples canvas drawing; Particle Lab times actual WebGL drawing and initial mesh construction; mesh 3D times the actual paused WebGL scene. No hardware identifiers or measured data are transmitted. Players may skip the test and adjust their settings manually; the result is a practical starting point, not a promise of zero lag.
 
-## Aftermass 3D Particle Lab — Experimental 0.56 · Debris Data Export
+## Aftermass 3D Particle Lab — Experimental 0.57 · Fragment Material Tracker
+
+**Fragment Material Tracker (0.57):** Select Track F1–F4 in Impact aftermath to keep the original parcel IDs, even as fragments change rank, divide, melt, vaporize or merge. Follow the exact displayed mass center in any view, see a separate center marker, and inspect current heat, RMS spread, origin, composition, phase fractions and the latest accepted scan’s remnant/detached/vapor shares. Same-run rewind retains the selection; resetting clears it. No changes to gravity, collisions, surface reconstruction or particle counts.
 
 **Debris Data Export (0.56):** Download the displayed accepted aftermath scan as CSV, including the largest body, ranked fragments, other condensed debris and vapor parcels. Includes actual measured counts, composition, heat, rotation and relative motion (normalized units). Aggregate counts reconcile to the full particle total. No solver changes.
 
@@ -56,7 +58,7 @@ Open **Phases by original world** to compare molten rock, molten iron and vapori
 
 **Surface Kernel Speed:** Faster mesh-worker grid filtering and projection with identical geometry, textures and ejecta. Matched 12,288/24,576-parcel tests measured 15–20% shorter Fast surface builds, no solver or resolution changes.
 
-[**Play Particle Lab**](https://forty-299.github.io/Aftermass/particle-lab/?build=0.56) · [**Download offline HTML ZIP**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D-Particle-Lab.zip) · [Experimental notes and verification](particle-lab/README.md)
+[**Play Particle Lab**](https://forty-299.github.io/Aftermass/particle-lab/?build=0.57) · [**Download offline HTML ZIP**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D-Particle-Lab.zip) · [Experimental notes and verification](particle-lab/README.md)
 
 ![Earlier 0.4 gameplay showing a particle-based planet after relaxation](media/particle-lab-stable.jpg)
 

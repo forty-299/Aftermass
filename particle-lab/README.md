@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.56
+# Aftermass Particle Lab 0.57
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -520,3 +520,10 @@ Each detached fragment row offers a one-shot camera focus on its last sampled ce
 ## 0.56 — Debris data export
 
 Impact aftermath → Download debris CSV saves the displayed accepted scan (not a new simulation or predicted outcome). It includes the remnant, up to four ranked fragments, remaining condensed debris and vapor-dominated parcels, with counts and system mass fractions. Individual clumps include their measured origin, composition, center, relative distance/speed, heat, rotation and estimated fate. Aggregate rows omit measurements that are not known. Units are normalized. The exported counts sum to the original parcel count; disabling tracking or resetting disables download. No simulation, surface, or particle-count changes.
+
+## 0.57 — Fragment Material Tracker
+
+- In Impact aftermath, choose Track F1–F4 to select the exact immutable parcel indices assigned to that ranked group in the displayed accepted clump sample. Track persists if rank changes, an object disperses or material falls back onto the largest body. It does not assert that a moon or intact object still exists. The original sample time and count stay visible.
+- The tracker follows the mass center from the exact displayed geometry, including the mesh input in Surface/Split. It shows mean thermal energy, RMS spread, origin and material fractions, and molten/vapor shares within each material (absent materials show —). The distinct center marker disappears in cross section and in clean view. Fit or Release fragment camera leaves the selection active; Clear removes it.
+- A separately timestamped accepted scan classifies selected parcels as remnant, detached, or vapor-dominated; ranked overlap shows the current largest matching detached object. Turning off automatic debris scans hides that classification without losing identity. Rewind restores earlier positions and heat of the same selected IDs; reset clears the tracker.
+- Membership adds a compact one-byte-per-parcel classification to automatic observation scans only. Exact accepted neighbor reuse, physical equations, particle capacity, terrain rendering and collision outcomes remain unchanged. The new tests inspect actual grazing impact data, 24,576-parcel membership, independent Moon formation candidate identities and rewind; the browser tests verified Particles/Split, marker, reset and free-camera release.

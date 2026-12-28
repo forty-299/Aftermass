@@ -82,17 +82,23 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v9.8 (original particle edition)
+## Aftermass 2D — v9.9 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=9.8)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=9.9)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v9.8 Faster Detailed Interiors
+## Latest update: v9.9 Fragment Observatory
+
+Open Readings → Fragment observatory in a grain-based scene. Scan the actual current connected clumps after impacts, including offscreen debris. The six largest samples show mass, grain count, heat/melt indexes, composition, and relative speed and separation. Estimated binding is an approximate two-body check, not a claim that a moon has formed. Gas/plasma are counted separately. Center on a sampled clump, or follow its original grains as they heat, split or merge; the camera releases on reset or manual pan. Optional live scanning is throttled and the default is manual, so hidden readings do not consume simulation time.
+
+The gas-pressure pass now skips unused spatial-grid construction when no current particles or stellar outflows are gas. Matched 8,000-grain, gas-free CPU pressure-pass microbenchmarks were 33–84% faster; this is the pressure pass alone, not total frame rate. Exact old/new particle states matched through the tested collisions, accretion, gas clouds, pulsar outflows, orbits and 8,000-grain scenes. All nine demo and 36 full-edition scene choices remain.
+
+## v9.8 Faster Detailed Interiors
 
 The browser demo now calculates each grain’s detailed inner-core blend and material flags once per particle, matching the existing full-edition optimization. Both editions also reduce temporary array allocation in material color mixing. Density, heat and material weights are unchanged; physics is unchanged.
 

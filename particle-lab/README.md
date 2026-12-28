@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.51
+# Aftermass Particle Lab 0.55
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -510,3 +510,8 @@ The live measurements reuse each parcel's center-distance calculation, and the d
 
 The SPH neighbor search caches one parcel’s position per cell pair and writes accepted high-count pairs directly to its reusable buffer. It retains the exact existing distance arithmetic, order of accepted pairs, pressure, heat, gravity and all actual particles. In a matched CPU test, median neighbor-search time fell from 1.47 to 1.06 ms at 768 parcels, from 7.35 to 6.39 ms at 6,144, from 14.68 to 12.01 ms at 12,288, and from 39.87 to 38.07 ms at 24,576. These measurements are for the neighbor-search portion only, not total frame rate. Matched particle positions, velocities, temperature and neighbor lists were exactly equal. The revised Forty Studios logo/particle-stream intro is preserved.
 
+
+
+## 0.55 — Fragment Focus
+
+Each detached fragment row offers a one-shot camera focus on its last sampled center and extent, using the current viewport aspect ratio. The timestamp remains visible because ranked fragments are not persistent identities. No solver, parcel count, physics or surface changes. Fit view returns to the whole system.

@@ -84,17 +84,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v9.9 (original particle edition)
+## Aftermass 2D — v10.0 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=9.9)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.0)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v9.9 Fragment Observatory
+## Latest update: v10.0 Material Fate Lab
+
+Open **Readings → Material Fate Lab**, select one or two existing groups, and Start recording before impact. The lab follows the same original grain references even if their IDs or group assignments change. Compare the mass-weighted phase fractions, surviving original-grain mass and heat index, with optional cyan/amber sampled map markers, a live history plot and downloadable CSV. It tracks starting mass as a fixed tracer weight: a missing grain is no longer individually identifiable, not proof that its material disappeared. History keeps the latest 480 samples (one every 0.2 simulated seconds), and reset starts a fresh record. No changes to physics, particle counts, gas or stellar behavior. Browser ocean collision and full-game Earth–Theia trial tested; all 45 existing scene choices preserved.
+
+## v9.9 Fragment Observatory
 
 Open Readings → Fragment observatory in a grain-based scene. Scan the actual current connected clumps after impacts, including offscreen debris. The six largest samples show mass, grain count, heat/melt indexes, composition, and relative speed and separation. Estimated binding is an approximate two-body check, not a claim that a moon has formed. Gas/plasma are counted separately. Center on a sampled clump, or follow its original grains as they heat, split or merge; the camera releases on reset or manual pan. Optional live scanning is throttled and the default is manual, so hidden readings do not consume simulation time.
 

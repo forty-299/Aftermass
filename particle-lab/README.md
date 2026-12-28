@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.67
+# Aftermass Particle Lab 0.68
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -574,3 +574,7 @@ The particle view now calculates the visible cut using the exact double-precisio
 ## 0.67 — Filtered Material Census
 
 With origin isolation, majority-phase isolation or a cross section active, Display now reports matching parcel count and equal-mass fraction from the actual rendered snapshot. Filters combine, including in Split, and the count is before viewport clipping or occlusion. The solver still includes every hidden parcel. A snapshot-and-filter cache avoids repeated scans while zooming or inspecting, and cut-only counts reuse the cut cache. All physics and terrain are unchanged.
+
+## 0.68 — Faster Parcel Picking
+
+The point probe now computes the exact same nearest visible projected center without per-candidate projection objects or closures. Origin, phase, cut and viewport filtering and nearest/frontmost tie rules are unchanged. This affects inspection on click only; no simulation, surface, particle count or frame-rate claims.

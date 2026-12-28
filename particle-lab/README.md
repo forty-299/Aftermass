@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.66
+# Aftermass Particle Lab 0.67
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -570,3 +570,7 @@ Display → Isolate original world lets you show only primary A or impactor B pa
 ## 0.66 — Faster Cross Sections
 
 The particle view now calculates the visible cut using the exact double-precision depths already produced by the point sorter. Repeated queries for the same immutable displayed snapshot, viewing direction and slider setting reuse its result; a new snapshot or camera direction invalidates it. Changing cut depth reuses the projected depths and bounds. The paused probe shares the same cut as the shader; identical cut labels are not rewritten. All parcels and physics remain unchanged. Tests compare exact planes and visible counts including empty data, both endpoints, direction changes and new frames. The timing benchmark isolates repeated cut queries at 24,576 parcels; this is not a whole-frame FPS measurement.
+
+## 0.67 — Filtered Material Census
+
+With origin isolation, majority-phase isolation or a cross section active, Display now reports matching parcel count and equal-mass fraction from the actual rendered snapshot. Filters combine, including in Split, and the count is before viewport clipping or occlusion. The solver still includes every hidden parcel. A snapshot-and-filter cache avoids repeated scans while zooming or inspecting, and cut-only counts reuse the cut cache. All physics and terrain are unchanged.

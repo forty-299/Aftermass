@@ -96,17 +96,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.5 (original particle edition)
+## Aftermass 2D — v10.6 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.5)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.6)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.5 Phase Isolation
+## Latest update: v10.6 Faster Gas Rendering
+
+The detailed optical renderer now skips empty corners of non-tail gas kernels using conservative per-row bounds. The original exact coverage and optical accumulation remain, including a safety margin; stellar ejecta tails are untouched. Matched CPU kernel tests across 1,500 gas parcels produce exactly identical optical fields, with observed improvements in the kernel alone (not a whole-frame FPS claim). No changes to physics, particle counts, scene limits or phase filters.
+
+## v10.5 Phase Isolation
 
 View → Material phase view → Isolate phase. Show only liquid water, water vapor, molten rock, plasma or any other existing phase. Grains remain in the simulation, and the filter follows their actual state changes. Returning to the normal view restores all phases. No physics changes or particle reductions.
 

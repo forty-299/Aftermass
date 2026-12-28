@@ -80,17 +80,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v9.7 (original particle edition)
+## Aftermass 2D — v9.8 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=9.7)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=9.8)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v9.7 Faster Grain View
+## Latest update: v9.8 Faster Detailed Interiors
+
+The browser demo now calculates each grain’s detailed inner-core blend and material flags once per particle, matching the existing full-edition optimization. Both editions also reduce temporary array allocation in material color mixing. Density, heat and material weights are unchanged; physics is unchanged.
+
+## v9.7 Faster Grain View
 
 Grain rendering reuses the camera transform once per frame, avoids per-grain coordinate allocations, and preserves glowing edges while panning. No physics, material, particle-count, or scene changes.
 

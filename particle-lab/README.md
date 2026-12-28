@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.59
+# Aftermass Particle Lab 0.60
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -538,3 +538,7 @@ Track F1–F4 in Impact aftermath and use Fragment evolution to chart actual mat
 Mutual octree gravity uses reusable stable-partition index buffers and preserves the existing summation order, acceptance threshold and interactions. Exact mode reuses position and acceleration accumulators. Matched tests through the actual 24,576-particle collision and rewind produced bit-identical particle positions, velocities, forces, heat, density, contacts and clump membership. No particle-count, quality, timestep or mesh changes.
 
 In isolated 24,576-parcel contact-stage CPU tests (16 alternating steps, first two discarded), median complete physics-step time decreased from 248.3 to 233.1 ms in Fast octree (6.1% shorter), and 407.9 to 377.0 ms in Mutual octree (7.6% shorter). Those are solver timings on the test computer, not FPS or a device-specific guarantee. The ZIP includes baseline 0.58 and the reproducible bench-gravity-kernels.cjs and test-gravity-kernels.cjs.
+
+## 0.60 — Fragment Motion Observatory
+
+Track a detached fragment in Impact aftermath, open Fragment evolution, and choose Distance from remnant or Relative speed. The selected original parcel IDs stay fixed. These observations use the actual accepted position and velocity arrays at the same timestamp as the largest-clump scan, never a stale remnant center paired with a later frame. Radial velocity distinguishes inward/outward motion; distances and speeds are normalized. Missing data remains blank and long observation gaps break the chart. CSV includes distance, speed and radial velocity in scan rows; rewind removes future records and restart clears history. Largest-clump identity may switch and an outward reading is not proof of escape. No changes to particle counts, solver, gravity precision or mesh reconstruction.

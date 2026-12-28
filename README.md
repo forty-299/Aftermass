@@ -86,17 +86,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.0 (original particle edition)
+## Aftermass 2D — v10.1 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.0)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.1)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.0 Material Fate Lab
+## Latest update: v10.1 Orbit Workshop
+
+Tools → Place object → choose Orbit clockwise or counterclockwise → Orbit workshop. Enter a distance and bearing, vary sideways and radial speeds as percentages of the softened circular launch speed, then Preview (pause). The actual template mass and current inner-system mass determine the starting relative velocity. A bounded two-center trajectory predicts possible envelope contact, a finite path or a bound/escape energy estimate, shown in the chart and as a dashed line on the canvas. The line is only an estimate (multiple bodies, deformation and tides can change the live orbit). Preview never spawns anything or steps time. Launch planned body inserts the real particles only after a fresh check. Original automatic and click-to-launch circular orbits are unchanged; the existing physics solver, scenes and UI controls are preserved.
+
+## v10.0 Material Fate Lab
 
 Open **Readings → Material Fate Lab**, select one or two existing groups, and Start recording before impact. The lab follows the same original grain references even if their IDs or group assignments change. Compare the mass-weighted phase fractions, surviving original-grain mass and heat index, with optional cyan/amber sampled map markers, a live history plot and downloadable CSV. It tracks starting mass as a fixed tracer weight: a missing grain is no longer individually identifiable, not proof that its material disappeared. History keeps the latest 480 samples (one every 0.2 simulated seconds), and reset starts a fresh record. No changes to physics, particle counts, gas or stellar behavior. Browser ocean collision and full-game Earth–Theia trial tested; all 45 existing scene choices preserved.
 

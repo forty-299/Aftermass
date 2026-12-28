@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.58
+# Aftermass Particle Lab 0.59
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -532,3 +532,9 @@ Impact aftermath → Download debris CSV saves the displayed accepted scan (not 
 
 Track F1–F4 in Impact aftermath and use Fragment evolution to chart actual material phases, mean heat, RMS spread and largest-clump/debris/vapor membership. The chart uses separately timestamped accepted solver frames and clump scans, not predictions or rendered mesh timing. Each series keeps up to 240 rows; frame intervals are 0.12 normalized simulation units. Largest-clump designation may switch between similar-sized bodies. Rewind removes future observations; restart clears the observations only. CSV includes separate frame and scan records with absent phases and irrelevant fields blank. Simulation physics, particle counts and surface reconstruction are unchanged.
 
+
+## 0.59 — Faster Gravity Kernels
+
+Mutual octree gravity uses reusable stable-partition index buffers and preserves the existing summation order, acceptance threshold and interactions. Exact mode reuses position and acceleration accumulators. Matched tests through the actual 24,576-particle collision and rewind produced bit-identical particle positions, velocities, forces, heat, density, contacts and clump membership. No particle-count, quality, timestep or mesh changes.
+
+In isolated 24,576-parcel contact-stage CPU tests (16 alternating steps, first two discarded), median complete physics-step time decreased from 248.3 to 233.1 ms in Fast octree (6.1% shorter), and 407.9 to 377.0 ms in Mutual octree (7.6% shorter). Those are solver timings on the test computer, not FPS or a device-specific guarantee. The ZIP includes baseline 0.58 and the reproducible bench-gravity-kernels.cjs and test-gravity-kernels.cjs.

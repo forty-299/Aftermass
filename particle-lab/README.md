@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.61
+# Aftermass Particle Lab 0.62
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -550,3 +550,7 @@ unbound material has no future closest pass in this model; gravity-off and
 overlapping-center estimates are unavailable. No solver changes, new particles,
 or invented trajectory samples. Run test-fragment-clearance.cjs to verify an
 actual grazing collision, geometry, missing data, and unchanged state.
+
+## 0.62 — Fragment Composition
+
+Each ranked detached clump displays its actual iron, rock and water shares, optional other material, a color-coded composition strip, and original A/B mass shares. Mass percentages refer to the clump’s equal-mass parcels, not the system or phase fractions; the scan excludes vapor-dominated water parcels. The existing ranks can change, and tracking retains immutable parcel IDs. No changes to gravity, fluid physics, mesh, or particle count.

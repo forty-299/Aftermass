@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.57
+# Aftermass Particle Lab 0.58
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -527,3 +527,8 @@ Impact aftermath → Download debris CSV saves the displayed accepted scan (not 
 - The tracker follows the mass center from the exact displayed geometry, including the mesh input in Surface/Split. It shows mean thermal energy, RMS spread, origin and material fractions, and molten/vapor shares within each material (absent materials show —). The distinct center marker disappears in cross section and in clean view. Fit or Release fragment camera leaves the selection active; Clear removes it.
 - A separately timestamped accepted scan classifies selected parcels as remnant, detached, or vapor-dominated; ranked overlap shows the current largest matching detached object. Turning off automatic debris scans hides that classification without losing identity. Rewind restores earlier positions and heat of the same selected IDs; reset clears the tracker.
 - Membership adds a compact one-byte-per-parcel classification to automatic observation scans only. Exact accepted neighbor reuse, physical equations, particle capacity, terrain rendering and collision outcomes remain unchanged. The new tests inspect actual grazing impact data, 24,576-parcel membership, independent Moon formation candidate identities and rewind; the browser tests verified Particles/Split, marker, reset and free-camera release.
+
+## 0.58 — Fragment Evolution Observatory
+
+Track F1–F4 in Impact aftermath and use Fragment evolution to chart actual material phases, mean heat, RMS spread and largest-clump/debris/vapor membership. The chart uses separately timestamped accepted solver frames and clump scans, not predictions or rendered mesh timing. Each series keeps up to 240 rows; frame intervals are 0.12 normalized simulation units. Largest-clump designation may switch between similar-sized bodies. Rewind removes future observations; restart clears the observations only. CSV includes separate frame and scan records with absent phases and irrelevant fields blank. Simulation physics, particle counts and surface reconstruction are unchanged.
+

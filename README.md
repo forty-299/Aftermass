@@ -6,6 +6,14 @@ Two existing editions of the same space sandbox, plus an experimental 3D particl
 
 [**Choose an edition**](https://forty-299.github.io/Aftermass/editions/) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
+## Render scale
+
+Open View in Aftermass 2D, Display in Particle Lab, or Surface in Gravity Lab.
+
+Leave the graphics profile and Render scale on Auto to start from the local calibration result. During play, two slow seconds lower the render scale one step. Six healthy seconds restore a step up to the calibrated limit. The lowest automatic scale is 60% before the pixel cap.
+
+Low lag caps the scale at 72% and 1.1 million pixels. Balanced caps it at 86% and 2.1 million pixels. Full uses the graphics profile’s resolution. These choices are saved locally. A manual graphics profile disables automatic scaling. Fixed scale choices still apply. Simulation rules and the number of simulated objects stay the same.
+
 ## New: game-specific loading and device optimization
 
 The Forty Studios logo sits inside a molten planet in 2D, between two rotating particle cubes in Particle Lab, and at the center of two orbits in Gravity Lab. The progress bars follow local graphics calibration stages. Each runs a short local rendering calibration and selects an appropriate display profile. The profiles adjust graphical work only; the simulation remains intact. The 2D test samples canvas drawing; Particle Lab times actual WebGL drawing and initial mesh construction; mesh 3D times the actual paused WebGL scene. No hardware identifiers or measured data are transmitted. Players may skip the test and adjust their settings manually; the result is a practical starting point, not a promise of zero lag.

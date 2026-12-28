@@ -8,7 +8,7 @@ Two existing editions of the same space sandbox, plus an experimental 3D particl
 
 ## New: game-specific loading and device optimization
 
-The 2D intro shows a glowing planetary cross-section. Particle Lab exchanges particles between rotating cubes. Gravity Lab shows a translucent cube with two orbiting lights. The progress bars follow local graphics calibration stages. Each runs a short local rendering calibration and selects an appropriate display profile. The profiles adjust graphical work only; the simulation remains intact. The 2D test samples canvas drawing; Particle Lab times actual WebGL drawing and initial mesh construction; mesh 3D times the actual paused WebGL scene. No hardware identifiers or measured data are transmitted. Players may skip the test and adjust their settings manually; the result is a practical starting point, not a promise of zero lag.
+The Forty Studios logo sits inside a molten planet in 2D, between two rotating particle cubes in Particle Lab, and at the center of two orbits in Gravity Lab. The progress bars follow local graphics calibration stages. Each runs a short local rendering calibration and selects an appropriate display profile. The profiles adjust graphical work only; the simulation remains intact. The 2D test samples canvas drawing; Particle Lab times actual WebGL drawing and initial mesh construction; mesh 3D times the actual paused WebGL scene. No hardware identifiers or measured data are transmitted. Players may skip the test and adjust their settings manually; the result is a practical starting point, not a promise of zero lag.
 
 ## Aftermass 3D Particle Lab — Experimental 0.52 · Particle Exchange
 

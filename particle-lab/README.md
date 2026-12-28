@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.64
+# Aftermass Particle Lab 0.65
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -561,3 +561,7 @@ Choose Display → Particle view → Material phase tracer → Isolate material 
 
 ## 0.64 — Grain Size Workshop
 Display → Particle display size adjusts the rendered point diameter from 50–200% (100% preserves the prior display). Works in Particles and the particle side of Split alongside phase isolation and cross sections. Surface meshes, parcel identities, counts, physics and the probe's nearest-center rule are unchanged. The shader uniform changes without repacking the particle buffer.
+
+## 0.65 — Original World Isolation
+
+Display → Isolate original world lets you show only primary A or impactor B parcels in Particles and the particle side of Split. The selection is based on immutable original parcel identity, even when materials mix, detach or change phase. Combine with Material phase tracer and cross sections. Both worlds remain fully simulated; ordinary Surface view is unfiltered. The probe ignores hidden origin parcels. No physics, particle count, or surface change.

@@ -498,3 +498,11 @@ Run `node test-particle-calibration.cjs` for the classification, lifecycle and m
 The lab's themed introduction now shows two dotted material cubes colliding and releasing a small cloud of stylized debris before reassembling into a 3D cube with the official Forty Studios logo on its front face. The animation is decorative CSS, not a solver event, and does not depend on shader compilation or additional simulated particles. The normal opening allows time for the roughly 2.18-second animation to complete alongside actual device calibration; Skip still enters immediately, and reduced-motion displays the assembled cube with no extra animation delay.
 
 The 0.51 renderer measurements, profiles, timeout, manual override and full simulation particle count are unchanged. The solver and surface worker are byte-identical to the previous release.
+
+
+The independently revised 0.52 intro now uses animated particle streams and rotating cubes surrounding the full centered logo, and displays calibration progress as a percentage.
+
+## 0.53 — Neighbor Search Speed
+
+The SPH neighbor search caches one parcel’s position per cell pair and writes accepted high-count pairs directly to its reusable buffer. It retains the exact existing distance arithmetic, order of accepted pairs, pressure, heat, gravity and all actual particles. In a matched CPU test, median neighbor-search time fell from 1.47 to 1.06 ms at 768 parcels, from 7.35 to 6.39 ms at 6,144, from 14.68 to 12.01 ms at 12,288, and from 39.87 to 38.07 ms at 24,576. These measurements are for the neighbor-search portion only, not total frame rate. Matched particle positions, velocities, temperature and neighbor lists were exactly equal. The revised Forty Studios logo/particle-stream intro is preserved.
+

@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.55
+# Aftermass Particle Lab 0.56
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -515,3 +515,8 @@ The SPH neighbor search caches one parcel’s position per cell pair and writes 
 ## 0.55 — Fragment Focus
 
 Each detached fragment row offers a one-shot camera focus on its last sampled center and extent, using the current viewport aspect ratio. The timestamp remains visible because ranked fragments are not persistent identities. No solver, parcel count, physics or surface changes. Fit view returns to the whole system.
+
+
+## 0.56 — Debris data export
+
+Impact aftermath → Download debris CSV saves the displayed accepted scan (not a new simulation or predicted outcome). It includes the remnant, up to four ranked fragments, remaining condensed debris and vapor-dominated parcels, with counts and system mass fractions. Individual clumps include their measured origin, composition, center, relative distance/speed, heat, rotation and estimated fate. Aggregate rows omit measurements that are not known. Units are normalized. The exported counts sum to the original parcel count; disabling tracking or resetting disables download. No simulation, surface, or particle-count changes.

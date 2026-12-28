@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.60
+# Aftermass Particle Lab 0.61
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -523,22 +523,30 @@ Impact aftermath → Download debris CSV saves the displayed accepted scan (not 
 
 ## 0.57 — Fragment Material Tracker
 
-- In Impact aftermath, choose Track F1–F4 to select the exact immutable parcel indices assigned to that ranked group in the displayed accepted clump sample. Track persists if rank changes, an object disperses or material falls back onto the largest body. It does not assert that a moon or intact object still exists. The original sample time and count stay visible.
-- The tracker follows the mass center from the exact displayed geometry, including the mesh input in Surface/Split. It shows mean thermal energy, RMS spread, origin and material fractions, and molten/vapor shares within each material (absent materials show —). The distinct center marker disappears in cross section and in clean view. Fit or Release fragment camera leaves the selection active; Clear removes it.
-- A separately timestamped accepted scan classifies selected parcels as remnant, detached, or vapor-dominated; ranked overlap shows the current largest matching detached object. Turning off automatic debris scans hides that classification without losing identity. Rewind restores earlier positions and heat of the same selected IDs; reset clears the tracker.
-- Membership adds a compact one-byte-per-parcel classification to automatic observation scans only. Exact accepted neighbor reuse, physical equations, particle capacity, terrain rendering and collision outcomes remain unchanged. The new tests inspect actual grazing impact data, 24,576-parcel membership, independent Moon formation candidate identities and rewind; the browser tests verified Particles/Split, marker, reset and free-camera release.
+Impact aftermath → Track F1–F4 follows immutable original parcel identities even as fragments divide, melt, vaporize or change rank. The camera is synchronized with the displayed geometry, and the independently timestamped clump scan shows overlap with the current remnant and detached groups.
 
 ## 0.58 — Fragment Evolution Observatory
 
-Track F1–F4 in Impact aftermath and use Fragment evolution to chart actual material phases, mean heat, RMS spread and largest-clump/debris/vapor membership. The chart uses separately timestamped accepted solver frames and clump scans, not predictions or rendered mesh timing. Each series keeps up to 240 rows; frame intervals are 0.12 normalized simulation units. Largest-clump designation may switch between similar-sized bodies. Rewind removes future observations; restart clears the observations only. CSV includes separate frame and scan records with absent phases and irrelevant fields blank. Simulation physics, particle counts and surface reconstruction are unchanged.
-
+Track F1–F4 in Impact aftermath, then open Fragment evolution. Four chart modes track molten rock/iron and vaporized water, largest-clump/debris/vapor membership, mean normalized thermal energy and RMS spread. Thermal/shape records use accepted solver snapshots, with the latest snapshot in each 0.12 simulation-time bucket; membership uses separately timestamped accepted scans. Each series is bounded to 240 samples. A largest-clump designation can switch between similarly sized bodies and is not proof of merging. Missing materials are blank. The CSV separates frame and scan records; each scan's mass fractions sum to one. Rewind drops future observations; restart clears only the history and reset clears tracking. No simulation equations, mesh reconstruction, particle counts or intro graphics changed.
 
 ## 0.59 — Faster Gravity Kernels
 
-Mutual octree gravity uses reusable stable-partition index buffers and preserves the existing summation order, acceptance threshold and interactions. Exact mode reuses position and acceleration accumulators. Matched tests through the actual 24,576-particle collision and rewind produced bit-identical particle positions, velocities, forces, heat, density, contacts and clump membership. No particle-count, quality, timestep or mesh changes.
+The mutual octree now partitions particle offsets into reusable typed arrays instead of allocating a separate parcel list for every leaf. Stable partitioning preserves the previous center-of-mass summation order, child order, near/far acceptance decisions and pairwise force arithmetic. Exact-pair gravity reuses the first parcel's position and accumulator. No particles, interactions, steps, or precision modes are removed. The mesh worker and all thermal/phase/aftermath systems are unchanged.
 
-In isolated 24,576-parcel contact-stage CPU tests (16 alternating steps, first two discarded), median complete physics-step time decreased from 248.3 to 233.1 ms in Fast octree (6.1% shorter), and 407.9 to 377.0 ms in Mutual octree (7.6% shorter). Those are solver timings on the test computer, not FPS or a device-specific guarantee. The ZIP includes baseline 0.58 and the reproducible bench-gravity-kernels.cjs and test-gravity-kernels.cjs.
+Matched solver tests verify exact positions, velocities, densities, forces, heat, contact graphs and rewind through actual impacts, including 24,576 parcels and both octree precision choices. In isolated 24,576-parcel contact-stage CPU tests, median complete physics-step time was 248.3→233.1 ms in Fast octree (6.1% shorter) and 407.9→377.0 ms in Mutual octree (7.6% shorter). This measures complete solver steps on the test computer, not overall frame rate or guaranteed mobile performance.
 
 ## 0.60 — Fragment Motion Observatory
 
 Track a detached fragment in Impact aftermath, open Fragment evolution, and choose Distance from remnant or Relative speed. The selected original parcel IDs stay fixed. These observations use the actual accepted position and velocity arrays at the same timestamp as the largest-clump scan, never a stale remnant center paired with a later frame. Radial velocity distinguishes inward/outward motion; distances and speeds are normalized. Missing data remains blank and long observation gaps break the chart. CSV includes distance, speed and radial velocity in scan rows; rewind removes future records and restart clears history. Largest-clump identity may switch and an outward reading is not proof of escape. No changes to particle counts, solver, gravity precision or mesh reconstruction.
+
+## 0.61 — Fragment Orbit Clearance
+
+Each ranked fragment now reports the current separation of its approximate outer
+envelope from the remnant and the existing two-body estimate of closest center
+distance. Orbit clearance subtracts both clump extents and half the kernel
+radius, matching the existing return-candidate criterion. It is approximate:
+extended deforming clumps and third bodies can change the result. Outgoing
+unbound material has no future closest pass in this model; gravity-off and
+overlapping-center estimates are unavailable. No solver changes, new particles,
+or invented trajectory samples. Run test-fragment-clearance.cjs to verify an
+actual grazing collision, geometry, missing data, and unchanged state.

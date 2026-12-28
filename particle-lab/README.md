@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.63
+# Aftermass Particle Lab 0.64
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -558,3 +558,6 @@ Each ranked detached clump displays its actual iron, rock and water shares, opti
 ## 0.63 — Phase Isolation
 
 Choose Display → Particle view → Material phase tracer → Isolate material phase. The shader shows only the selected majority-phase category, in Particles or the particle side of Split. At least 50% melt/vapor assigns that parcel to the molten/vapor category. The continuous colors remain intact. The paused parcel probe selects only visible parcels and identifies a tracked parcel that later changes phase and becomes hidden. The filter resets when you leave phase view. No solver or surface-mesh changes; all particles continue interacting. Changing the filter does not invalidate point sorting or upload a new buffer.
+
+## 0.64 — Grain Size Workshop
+Display → Particle display size adjusts the rendered point diameter from 50–200% (100% preserves the prior display). Works in Particles and the particle side of Split alongside phase isolation and cross sections. Surface meshes, parcel identities, counts, physics and the probe's nearest-center rule are unchanged. The shader uniform changes without repacking the particle buffer.

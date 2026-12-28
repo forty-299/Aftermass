@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.62
+# Aftermass Particle Lab 0.63
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -554,3 +554,7 @@ actual grazing collision, geometry, missing data, and unchanged state.
 ## 0.62 — Fragment Composition
 
 Each ranked detached clump displays its actual iron, rock and water shares, optional other material, a color-coded composition strip, and original A/B mass shares. Mass percentages refer to the clump’s equal-mass parcels, not the system or phase fractions; the scan excludes vapor-dominated water parcels. The existing ranks can change, and tracking retains immutable parcel IDs. No changes to gravity, fluid physics, mesh, or particle count.
+
+## 0.63 — Phase Isolation
+
+Choose Display → Particle view → Material phase tracer → Isolate material phase. The shader shows only the selected majority-phase category, in Particles or the particle side of Split. At least 50% melt/vapor assigns that parcel to the molten/vapor category. The continuous colors remain intact. The paused parcel probe selects only visible parcels and identifies a tracked parcel that later changes phase and becomes hidden. The filter resets when you leave phase view. No solver or surface-mesh changes; all particles continue interacting. Changing the filter does not invalidate point sorting or upload a new buffer.

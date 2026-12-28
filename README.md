@@ -90,17 +90,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.2 (original particle edition)
+## Aftermass 2D — v10.3 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.2)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.3)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.2 Live Orbit Diagnostics
+## Latest update: v10.3 Recent Orbit Distance
+
+Launch an orbit, then open Readings → Orbit Tracker → Recent orbit distance. Chart the recorded center separation and its closest/farthest observed values from the existing trail, up to 960 recent samples. The graph uses actual measured trajectory data, not predicted periapsis or apoapsis. Irregular or disrupted bodies can make center tracking unreliable. No new simulation work or particle reductions are required; the chart only refreshes while visible and the recent trail changes.
+
+## v10.2 Live Orbit Diagnostics
 
 After launching a body, open Readings → Orbit Tracker → Live orbit diagnostics. See current radial and sideways velocity, approximate escape speed, and a binding estimate from the surviving original tracked grains. Positive radial speed means moving away; negative means approaching. The estimate uses two softened gravity centers and does not account for tides, disruption or other bodies; shared/missing centers and gravity-off are reported explicitly. No changes to simulation physics or particle counts.
 

@@ -108,17 +108,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.11 (original particle edition)
+## Aftermass 2D — v10.12 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.11)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.12)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.11 Material Census Snapshots
+## Latest update: v10.12 Faster Grain Inspection
+
+Hover/tap probing selects the nearest visible grain or matching black-hole marker in one read-only pass, preserving the original marker priority, hit radius and tie behavior. The tooltip stays visible between matching readings and avoids unnecessary text, class and position changes. This reduces inspection work without lowering particle counts or changing physics, local composition readings, or the current scene.
+
+## v10.11 Material Census Snapshots
 
 Readings → Material census now shows each group's share of all simulated mass alongside its count and mass. Switch between material and phase, and export the displayed timestamped census as CSV (including zero-count categories). Counts include offscreen grains and jets. Mass uses game units. Export never advances or changes the simulation.
 

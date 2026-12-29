@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.69
+# Aftermass Particle Lab 0.70
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -582,3 +582,7 @@ The point probe now computes the exact same nearest visible projected center wit
 ## 0.69 — Parcel History
 
 Select a particle in the probe. The selected parcel keeps up to 180 accepted solver readings of energy, density, speed, position and phase. The chart switches measurement without changing the simulation. Rewind replaces equal-time and removes later samples; reset or clearing selection discards the record. Export includes normalized data and explicit material/origin codes. This is not a real-world thermodynamic measurement.
+
+## 0.70 — Faster Point Rendering
+
+Point and ejecta sorting uses a conservative frame-wide depth tolerance to skip unnecessary comparison work. Near ties preserve the existing subtraction-first comparator; all 12 attributes are copied in the same ordering. Camera moves and new snapshots retain every parcel. No solver, material, cut, color, surface or snapshot count change.

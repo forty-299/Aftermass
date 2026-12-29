@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.70
+# Aftermass Particle Lab 0.71
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -586,3 +586,7 @@ Select a particle in the probe. The selected parcel keeps up to 180 accepted sol
 ## 0.70 — Faster Point Rendering
 
 Point and ejecta sorting uses a conservative frame-wide depth tolerance to skip unnecessary comparison work. Near ties preserve the existing subtraction-first comparator; all 12 attributes are copied in the same ordering. Camera moves and new snapshots retain every parcel. No solver, material, cut, color, surface or snapshot count change.
+
+## 0.71 — Parcel Phase History
+
+Selected parcel history now graphs the actual molten silicate, molten iron or water vapor fraction from the same accepted snapshots, on a fixed 0–100% axis. Gas parcels do not report an invented phase fraction. The latest and peak percentages update with the selected measurement; rewind removes future samples as before. Existing CSV phase fractions stay normalized (0–1), with no format or physics changes.

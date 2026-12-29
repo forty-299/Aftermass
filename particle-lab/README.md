@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.79
+# Aftermass Particle Lab 0.80
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -626,3 +626,8 @@ Select a parcel while paused in Particles, then use Follow selected parcel and s
 ## 0.79 — Parcel History Cursor
 
 Inspect an actual retained parcel snapshot with the history slider, including its normalized position and selected measurement. The graph cursor stays on the selected recorded timestamp across later samples, clamps when old samples expire, and returns to live if rewind discards that future moment. Return to latest resumes following live values. Neither the selected moment nor changing measurement alters the solver or camera; the latest/peak chart and CSV are unchanged.
+
+
+## 0.80 — Faster Material Cameras
+
+Material-follow cameras now evaluate the fixed selection once per displayed snapshot, using unweighted coordinate accumulation for entire bodies and iron and exact fractional weights for molten rock, liquid water and vapor. The new path preserves exact centers, missing-material behavior and all parcel states. Reusing a displayed snapshot still avoids rescanning. This is a camera-only optimization, not a physics speed or particle-count change.

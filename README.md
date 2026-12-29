@@ -130,17 +130,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.22 (original particle edition)
+## Aftermass 2D — v10.23 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.22)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.23)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.22 Lighter Terrain Buffers
+## Latest update: v10.23 Faster Low-Lag Terrain
+
+The fallback terrain renderer (including Low lag and frozen material views) now reuses one material color vector per frame and skips unnecessary blending for pure rock pixels. Mixed ice/iron colors and phase transitions are unchanged. Pixel comparisons across normal, sharp, cutaway, frost and legacy views verified identical output. No changes to particle counts or simulation.
+
+## v10.22 Lighter Terrain Buffers
 
 The textured-terrain renderer allocates and clears only the fields used by the currently selected surface or cutaway. Ordinary shaded surfaces need eight of twelve raster channels; pure accreted-rock cutaways need only three. Switching modes initializes all required fields before drawing, including after resizing. Pixel comparisons covered repeated shaded, layered-cutaway and accreted-rock views; physical material, heat, particle counts and scene details are unchanged.
 

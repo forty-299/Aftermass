@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.78
+# Aftermass Particle Lab 0.79
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -621,3 +621,8 @@ When paused, Advance 10 physics steps runs up to ten actual adaptive solver step
 ## 0.78 — Follow Parcel Through Surface
 
 Select a parcel while paused in Particles, then use Follow selected parcel and switch to Split or Surface. The selection, camera and bounded history persist across these views. The readout uses the same particle snapshot and matching velocity array that generated the displayed mesh, including when Fast mode shows an older surface. Dashed projected markers identify the actual selected parcel center even if it is buried behind the visible surface; filters and cut still hide excluded parcels. Selecting by tap or ID still requires paused Particles. Clear and reset behave as before. No worker, particle count, force, or mesh-generation changes.
+
+
+## 0.79 — Parcel History Cursor
+
+Inspect an actual retained parcel snapshot with the history slider, including its normalized position and selected measurement. The graph cursor stays on the selected recorded timestamp across later samples, clamps when old samples expire, and returns to live if rewind discards that future moment. Return to latest resumes following live values. Neither the selected moment nor changing measurement alters the solver or camera; the latest/peak chart and CSV are unchanged.

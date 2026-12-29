@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.73
+# Aftermass Particle Lab 0.74
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -598,3 +598,7 @@ When drawing the reconstructed surface, the ejecta pass now skips trilinear dens
 ## 0.73 — Origin Phase Timeline
 
 Open Readings → Phase timeline and choose the combined system, Primary A, or Impactor B. The bounded chart records the solver's mass-weighted molten rock, molten iron and vaporized water fractions for each original material group, including after collisions mix them. Switching views uses retained samples, with absent materials shown as unavailable and future samples discarded upon rewind. No new scans, forces, or parcel state changes.
+
+## 0.74 — Compare Origin Phases
+
+Phase timeline now overlays Primary A, Impactor B and the combined measured mass fraction for molten rock, molten iron, or vaporized water. Distinct solid, dashed and dotted lines plus labeled readings make comparisons possible without switching back and forth. Dry/absent materials remain unavailable, single-body scenes hide comparison options, and rewind trims the same bounded history. No particle, physics, or surface changes.

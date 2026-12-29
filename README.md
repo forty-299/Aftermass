@@ -120,17 +120,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.17 (original particle edition)
+## Aftermass 2D — v10.18 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.17)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.18)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.17 Local Thermal Probe
+## Latest update: v10.18 Faster Gravity Contours
+
+Gravity-map rendering now classifies each potential-grid cell once, generating segments only for levels that cross it. Path coordinates, contour levels, ordering and physics remain identical. The gravity-field overlay uses fewer redundant checks, without changing the simulated grains or forces.
+
+## v10.17 Local Thermal Probe
 
 In material cutaway, point to a region in Pan mode and choose the 5, 10, 20 or 40 simulation-unit probe radius. Alongside its existing composition and mass readings, the tooltip now shows the sampled mass-weighted mean heat index and coldest-to-hottest range. The index is a game reading, not Kelvin. The tooltip stays within the viewport vertically. No physics or particle changes.
 

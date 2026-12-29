@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.68
+# Aftermass Particle Lab 0.69
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -578,3 +578,7 @@ With origin isolation, majority-phase isolation or a cross section active, Displ
 ## 0.68 — Faster Parcel Picking
 
 The point probe now computes the exact same nearest visible projected center without per-candidate projection objects or closures. Origin, phase, cut and viewport filtering and nearest/frontmost tie rules are unchanged. This affects inspection on click only; no simulation, surface, particle count or frame-rate claims.
+
+## 0.69 — Parcel History
+
+Select a particle in the probe. The selected parcel keeps up to 180 accepted solver readings of energy, density, speed, position and phase. The chart switches measurement without changing the simulation. Rewind replaces equal-time and removes later samples; reset or clearing selection discards the record. Export includes normalized data and explicit material/origin codes. This is not a real-world thermodynamic measurement.

@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.75
+# Aftermass Particle Lab 0.76
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -606,3 +606,8 @@ Phase timeline now overlays Primary A, Impactor B and the combined measured mass
 ## 0.75 — Phase Time Inspector
 
 Scrub the bounded phase timeline to inspect actual recorded solver samples, including original-world comparisons, without pausing or rewinding the running physics. A vertical cursor marks the selected time. Return to latest restores live readings. Expired samples move to the oldest retained sample; rewinding before the selected time returns to live. Reset clears the cursor. No solver or particle changes.
+
+
+## 0.76 — Exact Parcel Lookup
+
+In Particle probe, enable inspection, pause in Particles, and enter a one-based parcel ID. Find selects that actual parcel from the displayed snapshot, including parcels that are obscured by the surface or outside the current cut. The existing probe reports why a selected parcel is not visible through the current filters. Follow selected parcel centers the camera without changing its state. Selecting the same parcel preserves its history; invalid IDs leave the existing selection unchanged. Reset clears the selection; IDs identify particles only within the current run. All particles and physics remain unchanged.

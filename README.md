@@ -116,17 +116,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.15 (original particle edition)
+## Aftermass 2D — v10.16 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.15)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.16)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.15 Faster Gravity-Lensed Skies
+## Latest update: v10.16 Faster Stellar Gas Shading
+
+The luminous-gas raster now shares exact surface-granulation sine values across each row and column, rather than repeating the same work for every glowing pixel. This preserves the existing gas, plasma and star texture appearance and all simulated particles. No physics changes.
+
+## v10.15 Faster Gravity-Lensed Skies
 
 The sky renderer finds visible black holes directly in a single pass and stops at the existing twelve-lens limit. The same lens positions, radii, order and gravitational-lensing visuals are preserved; the particle simulation is unchanged.
 

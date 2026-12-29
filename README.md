@@ -134,17 +134,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.24 (original particle edition)
+## Aftermass 2D — v10.25 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.24)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.25)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.24 Faster Orbital Trails
+## Latest update: v10.25 Material Fate History Inspector
+
+Readings → Material Fate Lab now lets you scrub actual retained material samples, inspect the recorded phase composition and plot value, and return to the latest reading. A vertical chart cursor stays attached to the selected simulation tick through new samples; if the sample ages out of the 480-entry history it moves to the oldest retained sample. The map and live tracked-grain highlights remain at current time, not at a reconstructed past state. Selecting earlier samples does not change physics, recorded data or CSV exports.
+
+## v10.24 Faster Orbital Trails
 
 Orbital and debris trails now project their points using the same camera transform once per draw, instead of allocating a temporary pair of coordinates for every vertex. Normal Moon-orbit traces and black-hole flyby debris retain the same points, colors, opacity and trail limits. 372 exact drawing-command comparisons across both editions passed; live Moon orbit and asteroid-capture tests confirmed the traces while paused and advancing. This is a rendering optimization only: gravity, particles and recorded paths are unchanged.
 

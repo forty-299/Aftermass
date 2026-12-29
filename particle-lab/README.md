@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.80
+# Aftermass Particle Lab 0.81
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -631,3 +631,8 @@ Inspect an actual retained parcel snapshot with the history slider, including it
 ## 0.80 — Faster Material Cameras
 
 Material-follow cameras now evaluate the fixed selection once per displayed snapshot, using unweighted coordinate accumulation for entire bodies and iron and exact fractional weights for molten rock, liquid water and vapor. The new path preserves exact centers, missing-material behavior and all parcel states. Reusing a displayed snapshot still avoids rescanning. This is a camera-only optimization, not a physics speed or particle-count change.
+
+
+## 0.81 — Local Material Mixing
+
+Select a parcel and optionally measure all nearby parcels within an adjustable normalized spherical radius. The inspector reports actual counts, original-world shares, material shares and mean thermal energy from the displayed snapshot. Hidden/filter-excluded particles still count; camera movement does not rescan an unchanged snapshot. Proximity is not proof of physical or chemical mixing. No physics or particle-count changes.

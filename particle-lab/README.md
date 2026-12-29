@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.72
+# Aftermass Particle Lab 0.73
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -594,3 +594,7 @@ Selected parcel history now graphs the actual molten silicate, molten iron or wa
 ## 0.72 — Faster Surface Ejecta
 
 When drawing the reconstructed surface, the ejecta pass now skips trilinear density lookups for dense attached parcels and entirely vaporized water, which cannot contribute condensed speckles. Every eligible parcel retains the original density weighting, vapor opacity and ordering. Tests compare exact mesh vertices, indices and ejecta arrays in Fast and Standard reconstruction at 768, 6,144 and 24,576 parcels. The number of density samples fell by roughly 80% in these dense test scenes; all particles and physical integration remain intact.
+
+## 0.73 — Origin Phase Timeline
+
+Open Readings → Phase timeline and choose the combined system, Primary A, or Impactor B. The bounded chart records the solver's mass-weighted molten rock, molten iron and vaporized water fractions for each original material group, including after collisions mix them. Switching views uses retained samples, with absent materials shown as unavailable and future samples discarded upon rewind. No new scans, forces, or parcel state changes.

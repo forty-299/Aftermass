@@ -136,17 +136,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.25 (original particle edition)
+## Aftermass 2D — v10.26 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.25)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.26)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.25 Material Fate History Inspector
+## Latest update: v10.26 Fast Starfield
+
+Fast Graphics now caches its fixed starfield at the game's actual canvas resolution. Ordinary non-lensed frames reuse one background image instead of repainting all 145 stars and the background every frame. Black-hole lensing and detailed graphics remain dynamic. Resizing and graphics scale changes rebuild the cache. Simulation, particle count and material behavior are unchanged.
+
+## v10.25 Material Fate History Inspector
 
 Readings → Material Fate Lab now lets you scrub actual retained material samples, inspect the recorded phase composition and plot value, and return to the latest reading. A vertical chart cursor stays attached to the selected simulation tick through new samples; if the sample ages out of the 480-entry history it moves to the oldest retained sample. The map and live tracked-grain highlights remain at current time, not at a reconstructed past state. Selecting earlier samples does not change physics, recorded data or CSV exports.
 

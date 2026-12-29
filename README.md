@@ -122,17 +122,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.18 (original particle edition)
+## Aftermass 2D — v10.19 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.18)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.19)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.18 Faster Gravity Contours
+## Latest update: v10.19 Local Flow Probe
+
+The Material cutaway probe now reports bulk motion (the magnitude of the mass-weighted mean velocity) and the mass-weighted mean individual grain speed, in simulation units per second. Opposing motion can produce a low bulk speed even while individual grains move quickly. Both readings use the selected local radius and existing particle velocities, with no extra particles or physics changes.
+
+## v10.18 Faster Gravity Contours
 
 Gravity-map rendering now classifies each potential-grid cell once, generating segments only for levels that cross it. Path coordinates, contour levels, ordering and physics remain identical. The gravity-field overlay uses fewer redundant checks, without changing the simulated grains or forces.
 

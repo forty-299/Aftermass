@@ -126,17 +126,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.20 (original particle edition)
+## Aftermass 2D — v10.21 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.20)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.21)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.20 Flow Direction Probe
+## Latest update: v10.21 Local Phase Probe
+
+Material cutaway now shows local mass shares for solid and molten rock/iron, water, ice, gases, plasma and other phases in the selected radius. The largest three phase groups are shown explicitly, with remaining phases grouped together. This uses the same phase definitions as the global material census and includes hidden/filter-isolated grains; black-hole markers are excluded as in the original probe. No particle or physics changes.
+
+## v10.20 Flow Direction Probe
 
 The cutaway probe now reports a screen-relative net-flow arrow and bearing plus alignment: mass-weighted bulk speed divided by mean grain speed. Opposing currents may cancel even if the grains are moving rapidly. Near-zero drift has no direction, and unmoving or unknown velocities are handled explicitly. The local scan, particle count, forces and scenes are unchanged.
 

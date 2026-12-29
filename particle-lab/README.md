@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.83
+# Aftermass Particle Lab 0.84
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -645,3 +645,8 @@ Particle probe → Measure nearby parcels now reports mean individual parcel spe
 ## 0.83 — Velocity arrows
 
 The selected parcel can now display a gold arrow for its instantaneous perspective-projected velocity. This reads the actual matching displayed snapshot in Particles, Split and Surface, supports follow and rewind, and hides when the selected parcel is filtered, offscreen, stationary, or has no screen-plane motion. The arrow length is visually bounded and is not a trajectory forecast. Toggle Show velocity arrow in the Particle probe. All solver and surface workers remain unchanged.
+
+
+## 0.84 — Recorded Motion Trails
+
+Enable Show recorded motion trail in the Particle probe to see the selected parcel’s accepted positions as cyan dashes. At most 180 samples are retained. The trail follows the current camera and display view, breaks at offscreen, cross-section, or filtered samples, and never shows solver samples newer than the displayed mesh frame. Rewind truncates history; reset or a different parcel clears the old path. Follow the selected parcel during playback to keep the path visible. This is sampled travel history rather than a prediction. No solver, surface worker, particle count or physical state changed.

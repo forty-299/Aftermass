@@ -106,17 +106,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.10 (original particle edition)
+## Aftermass 2D — v10.11 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.10)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.11)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.10 Faster Live Readings
+## Latest update: v10.11 Material Census Snapshots
+
+Readings → Material census now shows each group's share of all simulated mass alongside its count and mass. Switch between material and phase, and export the displayed timestamped census as CSV (including zero-count categories). Counts include offscreen grains and jets. Mass uses game units. Export never advances or changes the simulation.
+
+## v10.10 Faster Live Readings
 
 The simulation readings now combine material totals and viscosity in one pass and avoid calculating speed, mean temperature and bond diagnostics that the panel never displays. Complete diagnostics remain available for tests. All displayed totals and the underlying simulation are unchanged; the improvement targets the CPU cost of the routine readings refresh.
 

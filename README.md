@@ -110,17 +110,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.12 (original particle edition)
+## Aftermass 2D — v10.13 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.12)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.13)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.12 Faster Grain Inspection
+## Latest update: v10.13 Local Composition Probe
+
+View → Local probe radius now offers 5, 10, 20 and 40 simulation-unit sampling ranges. With Material cutaway enabled, hover or tap a grain in Pan mode to see local material mass percentages, the actual number of sampled grains and total mass. Sampling does not move, create or remove any material; the previous 10-unit default and cutaway focus behavior remain unchanged.
+
+## v10.12 Faster Grain Inspection
 
 Hover/tap probing selects the nearest visible grain or matching black-hole marker in one read-only pass, preserving the original marker priority, hit radius and tie behavior. The tooltip stays visible between matching readings and avoids unnecessary text, class and position changes. This reduces inspection work without lowering particle counts or changing physics, local composition readings, or the current scene.
 

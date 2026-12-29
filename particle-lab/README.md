@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.77
+# Aftermass Particle Lab 0.78
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -616,3 +616,8 @@ In Particle probe, enable inspection, pause in Particles, and enter a one-based 
 ## 0.77 — Ten-Step Advance
 
 When paused, Advance 10 physics steps runs up to ten actual adaptive solver steps and stops. If first-contact pause is armed, the batch stops exactly on the first accepted transition to a cross-origin fluid neighbor. It publishes a single final solver snapshot and records rewind states at the existing interval; charts therefore sample the final accepted frame, not interpolated states. The UI displays the actual number of steps and normalized time. The interface disables additional physics actions while this bounded job is running; reset safely supersedes a pending batch. The original one-step button and continuous playback are unchanged. No particle counts, integration formulas, forces or material rules changed.
+
+
+## 0.78 — Follow Parcel Through Surface
+
+Select a parcel while paused in Particles, then use Follow selected parcel and switch to Split or Surface. The selection, camera and bounded history persist across these views. The readout uses the same particle snapshot and matching velocity array that generated the displayed mesh, including when Fast mode shows an older surface. Dashed projected markers identify the actual selected parcel center even if it is buried behind the visible surface; filters and cut still hide excluded parcels. Selecting by tap or ID still requires paused Particles. Clear and reset behave as before. No worker, particle count, force, or mesh-generation changes.

@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.81
+# Aftermass Particle Lab 0.82
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -636,3 +636,7 @@ Material-follow cameras now evaluate the fixed selection once per displayed snap
 ## 0.81 — Local Material Mixing
 
 Select a parcel and optionally measure all nearby parcels within an adjustable normalized spherical radius. The inspector reports actual counts, original-world shares, material shares and mean thermal energy from the displayed snapshot. Hidden/filter-excluded particles still count; camera movement does not rescan an unchanged snapshot. Proximity is not proof of physical or chemical mixing. No physics or particle-count changes.
+
+## 0.82 — Local Flow Probe
+
+Particle probe → Measure nearby parcels now reports mean individual parcel speed, magnitude of bulk velocity, and mean speed relative to the selected parcel. The readings use the matching displayed velocity snapshot, the existing spherical neighborhood and normalized game units. Counter-flow can yield near-zero bulk speed while relative speeds remain high. Invalid/missing velocities are excluded and coverage is shown; absent selected velocity makes only relative speed unavailable. The cache includes the velocity snapshot identity, including Split/Surface and rewind. No forces, integration, particle counts, or materials changed.

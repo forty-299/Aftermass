@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.82
+# Aftermass Particle Lab 0.83
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -640,3 +640,8 @@ Select a parcel and optionally measure all nearby parcels within an adjustable n
 ## 0.82 — Local Flow Probe
 
 Particle probe → Measure nearby parcels now reports mean individual parcel speed, magnitude of bulk velocity, and mean speed relative to the selected parcel. The readings use the matching displayed velocity snapshot, the existing spherical neighborhood and normalized game units. Counter-flow can yield near-zero bulk speed while relative speeds remain high. Invalid/missing velocities are excluded and coverage is shown; absent selected velocity makes only relative speed unavailable. The cache includes the velocity snapshot identity, including Split/Surface and rewind. No forces, integration, particle counts, or materials changed.
+
+
+## 0.83 — Velocity arrows
+
+The selected parcel can now display a gold arrow for its instantaneous perspective-projected velocity. This reads the actual matching displayed snapshot in Particles, Split and Surface, supports follow and rewind, and hides when the selected parcel is filtered, offscreen, stationary, or has no screen-plane motion. The arrow length is visually bounded and is not a trajectory forecast. Toggle Show velocity arrow in the Particle probe. All solver and surface workers remain unchanged.

@@ -112,17 +112,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.13 (original particle edition)
+## Aftermass 2D — v10.14 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.13)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.14)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.13 Local Composition Probe
+## Latest update: v10.14 Faster Grain Colors
+
+Material cutaway reuses the existing precomputed species palette instead of parsing the same hexadecimal colors every time it renders condensed hydrogen, nitrogen, carbon dioxide or argon. Grain view also avoids allocating a second RGB array per ordinary grain. Temperature and phase-dependent colors, particle counts, simulation, and all scenes remain unchanged.
+
+## v10.13 Local Composition Probe
 
 View → Local probe radius now offers 5, 10, 20 and 40 simulation-unit sampling ranges. With Material cutaway enabled, hover or tap a grain in Pan mode to see local material mass percentages, the actual number of sampled grains and total mass. Sampling does not move, create or remove any material; the previous 10-unit default and cutaway focus behavior remain unchanged.
 

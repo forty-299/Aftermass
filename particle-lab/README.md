@@ -650,3 +650,7 @@ The selected parcel can now display a gold arrow for its instantaneous perspecti
 ## 0.84 — Recorded Motion Trails
 
 Enable Show recorded motion trail in the Particle probe to see the selected parcel’s accepted positions as cyan dashes. At most 180 samples are retained. The trail follows the current camera and display view, breaks at offscreen, cross-section, or filtered samples, and never shows solver samples newer than the displayed mesh frame. Rewind truncates history; reset or a different parcel clears the old path. Follow the selected parcel during playback to keep the path visible. This is sampled travel history rather than a prediction. No solver, surface worker, particle count or physical state changed.
+
+## 0.85 — Neighborhood Sphere
+
+Particle probe → Measure nearby parcels now shows the sampled sphere's exact perspective silhouette as an optional violet outline. The outline follows the selected parcel, camera and normalized radius; it shares the existing displayed snapshot with the material counts and flow reading. It includes filtered or buried parcels conceptually even when they are not drawn. The outline hides when the center is filtered, outside the visible cut/view, or the sphere approaches the camera's near plane. This adds no particle scans, solver changes or particle-count changes.

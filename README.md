@@ -144,17 +144,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.29 (original particle edition)
+## Aftermass 2D — v10.30 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.29)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.30)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.29 Stellar Glow Culling
+## Latest update: v10.30 Shockwave Render Culling
+
+Supernova and kilonova shock flashes and wave rings skip canvas work when entirely offscreen, while the full ejecta scan still determines every wave sector. Reuses the frame projection and wave limit, preserving partially visible effects, ordering and simulation physics.
+
+## v10.29 Stellar Glow Culling
 
 When viewing stellar birth, collapse and merger effects, wholly offscreen optical glows no longer allocate gradients or draw rectangles. Partially visible halos are retained, including an antialiasing margin. The stellar-birth pass also reuses each visible core parcel’s optical calculation instead of computing it twice. This is rendering only: particles, thermal state, simulation and visible glow ordering are unchanged.
 

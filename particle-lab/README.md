@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.87
+# Aftermass Particle Lab 0.88
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -664,3 +664,7 @@ The optional nearby-parcel probe reports the mean instantaneous signed rate of s
 ## 0.87 — Local Thermal & Density Range
 
 Measure nearby parcels now shows minimum and maximum specific thermal energy, average local solver density and density range, with count coverage. Compare hot impact material with a cooler interior and identify density contrast without changing any material. Readings are unweighted parcel diagnostics from the displayed snapshot, in normalized game units, not Kelvin or physical density units. Missing or invalid samples are excluded; the existing cached scan is reused. Solver, surface worker and particle counts are unchanged.
+
+## 0.88 — Faster Fit View
+
+Fit View and initial framing now calculate the same perspective bounds using direct scalar projections. All parcels, including distant ejecta, are still included. In 576 comparisons of actual solver snapshots across 384–24,576 parcels (including distant fragments and portrait/landscape viewports), camera target and distance matched the preceding build exactly. The 24,576-parcel CPU fit benchmark was approximately twice as fast; this is not a claim about overall framerate. Solver, surface reconstruction, particle count and camera behavior are unchanged.

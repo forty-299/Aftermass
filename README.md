@@ -156,17 +156,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.35 (original particle edition)
+## Aftermass 2D — v10.36 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.35)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.36)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.35 Interrupted Drag Repair
+## Latest update: v10.36 Escape Drag Repair
+
+Escape cancels pending Move, Velocity and Spin edits without hiding the inspector or applying the edit when the pointer is released. The preview and selection are cleared; ordinary completed gestures, keyboard shortcuts and physics are unchanged.
+
+## v10.35 Interrupted Drag Repair
 
 An interrupted placement, velocity or spin gesture now removes its preview immediately, even when the simulation is paused. Losing focus also ends an active brush drag so material changes cannot continue unattended. Normal completed gestures and the physics solver are unchanged.
 

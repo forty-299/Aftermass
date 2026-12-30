@@ -154,17 +154,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.34 (original particle edition)
+## Aftermass 2D — v10.35 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.34)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.35)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.34 Manual Impact Pause Repair
+## Latest update: v10.35 Interrupted Drag Repair
+
+An interrupted placement, velocity or spin gesture now removes its preview immediately, even when the simulation is paused. Losing focus also ends an active brush drag so material changes cannot continue unattended. Normal completed gestures and the physics solver are unchanged.
+
+## v10.34 Manual Impact Pause Repair
 
 The ordinary Step button now respects the ocean-impact first-impact pause, stopping at the exact first recorded solver collision instead of completing the remaining ticks in a nine-tick batch. Unarmed stepping and stepping after a recorded impact still advance nine ticks. Forces, materials and scene definitions are unchanged.
 

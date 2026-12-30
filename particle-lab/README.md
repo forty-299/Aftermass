@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.89
+# Aftermass Particle Lab 0.90
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -673,3 +673,7 @@ Fit View and initial framing now calculate the same perspective bounds using dir
 ## 0.89 — Local Phase Probe
 
 The nearby-parcel measurement shows the mean molten fraction of local silicate and iron and the vapor fraction of local water, independently. It reads continuous phase fractions from the displayed snapshot and includes hidden parcels inside the same sphere. The denominator is the measured parcels of that material, not all nearby parcels; absent or invalid measurements show an em dash and coverage counts. This distinguishes a hot impact pocket from a cool interior without changing any particle, solver calculation or surface reconstruction.
+
+## 0.90 — Single-Step Contact Repair
+
+The single-step button now uses the same accepted first-contact event as Play and ten-step advance. An armed contact is captured and disarmed at the exact step where cross-origin neighbors first appear, instead of silently passing that event. No integration, particle count, gravity or reconstructed surface changes.

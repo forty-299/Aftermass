@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.92
+# Aftermass Particle Lab 0.93
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -685,3 +685,7 @@ Toggling automatic debris tracking while a reset, bounded step, rewind or other 
 ## 0.92 — Display Synchronization Repair
 
 Changing Surface, Split or Particles while a worker operation is still preparing a frame now queues its display synchronization preference for that generation. Surface-to-Particles can no longer leave the solver waiting for a surface that will never be built. High-count Fast reconstruction changes likewise arrive during pending operations. No changes to the physical or surface reconstruction workers.
+
+## 0.93 — Contact Readout Repair
+
+The first-contact message now follows accepted simulation time. After a manual step or bounded advance moves beyond the recorded contact, it reports the captured event as historical, not an active pause at an outdated time. Re-arming, reset and rewind clear the old capture state. The solver and surface workers are unchanged.

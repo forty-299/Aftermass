@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.90
+# Aftermass Particle Lab 0.91
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -677,3 +677,7 @@ The nearby-parcel measurement shows the mean molten fraction of local silicate a
 ## 0.90 — Single-Step Contact Repair
 
 The single-step button now uses the same accepted first-contact event as Play and ten-step advance. An armed contact is captured and disarmed at the exact step where cross-origin neighbors first appear, instead of silently passing that event. No integration, particle count, gravity or reconstructed surface changes.
+
+## 0.91 — Debris Tracking Control Repair
+
+Toggling automatic debris tracking while a reset, bounded step, rewind or other intervention is pending now sends the setting to the active worker generation instead of discarding it. The worker receives commands in order and the final scan matches the checkbox. The simulation and mesh workers are byte-identical.

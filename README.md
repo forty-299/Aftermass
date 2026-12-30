@@ -142,17 +142,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.28 (original particle edition)
+## Aftermass 2D — v10.29 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.28)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.29)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.28 Local Origin Mixing
+## Latest update: v10.29 Stellar Glow Culling
+
+When viewing stellar birth, collapse and merger effects, wholly offscreen optical glows no longer allocate gradients or draw rectangles. Partially visible halos are retained, including an antialiasing margin. The stellar-birth pass also reuses each visible core parcel’s optical calculation instead of computing it twice. This is rendering only: particles, thermal state, simulation and visible glow ordering are unchanged.
+
+## v10.28 Local Origin Mixing
 
 The material cutaway probe now reports the local mass share of existing origin tags, including Earth and Theia in their impact scenarios, ocean planets, added object IDs and loose grains. Up to three leading tags and the remainder are shown within the same measured probe radius. The values describe current tagged simulated grains, not chemical provenance after material loses individual identity. No new particles, physics changes or extra neighborhood scan.
 

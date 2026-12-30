@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.94
+# Aftermass Particle Lab 0.95
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -693,3 +693,7 @@ The first-contact message now follows accepted simulation time. After a manual s
 ## 0.94 — Radial Motion Chart
 
 Tracked fragments now have a signed radial-motion history: above zero means the selected original parcels are moving away from the contemporaneous largest clump; below zero means moving toward it. The zero-centered plot uses the same accepted scan timestamps and measured velocities already exported in the CSV; no invented points across missing samples or long gaps. Largest-clump identity may change, so this is an observation, not a moon-formation or escape prediction. Solver and mesh workers are unchanged.
+
+## 0.95 — Sideways Motion Chart
+
+Tracked fragments can chart tangential (sideways) speed relative to the contemporaneous largest clump. This is the non-negative component perpendicular to their center separation, derived from the same scan’s measured speed and radial motion. Coincident centers, invalid data and long scan gaps remain unmeasured. Relative speed and radial velocity in the unchanged CSV are sufficient to reproduce this chart. It is an observation, not an orbit or moon-formation prediction. Solver and mesh workers are unchanged.

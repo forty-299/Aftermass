@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.84
+# Aftermass Particle Lab 0.86
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -654,3 +654,8 @@ Enable Show recorded motion trail in the Particle probe to see the selected parc
 ## 0.85 — Neighborhood Sphere
 
 Particle probe → Measure nearby parcels now shows the sampled sphere's exact perspective silhouette as an optional violet outline. The outline follows the selected parcel, camera and normalized radius; it shares the existing displayed snapshot with the material counts and flow reading. It includes filtered or buried parcels conceptually even when they are not drawn. The outline hides when the center is filtered, outside the visible cut/view, or the sphere approaches the camera's near plane. This adds no particle scans, solver changes or particle-count changes.
+
+
+## 0.86 — Local Approach & Expansion
+
+The optional nearby-parcel probe reports the mean instantaneous signed rate of separation from the selected parcel, in normalized units per second, and the percentage of measured neighbors approaching, receding or neutral (absolute radial speed at most 1e-6). This projects relative velocity onto the pair separation direction, so sideways motion does not masquerade as approach. The selected parcel itself, coincident centers and invalid velocities are excluded; coverage is shown. These are kinematic readings, not pressure, a calibrated physical divergence or a future trajectory. They use the same displayed snapshot and existing cached neighborhood scan. Solver, surface worker, particle count and history are unchanged.

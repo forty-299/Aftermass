@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.93
+# Aftermass Particle Lab 0.94
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -689,3 +689,7 @@ Changing Surface, Split or Particles while a worker operation is still preparing
 ## 0.93 — Contact Readout Repair
 
 The first-contact message now follows accepted simulation time. After a manual step or bounded advance moves beyond the recorded contact, it reports the captured event as historical, not an active pause at an outdated time. Re-arming, reset and rewind clear the old capture state. The solver and surface workers are unchanged.
+
+## 0.94 — Radial Motion Chart
+
+Tracked fragments now have a signed radial-motion history: above zero means the selected original parcels are moving away from the contemporaneous largest clump; below zero means moving toward it. The zero-centered plot uses the same accepted scan timestamps and measured velocities already exported in the CSV; no invented points across missing samples or long gaps. Largest-clump identity may change, so this is an observation, not a moon-formation or escape prediction. Solver and mesh workers are unchanged.

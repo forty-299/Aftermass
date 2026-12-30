@@ -148,17 +148,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.31 (original particle edition)
+## Aftermass 2D — v10.32 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.31)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.32)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.31 Stellar Halo Visibility
+## Latest update: v10.32 Paused Readings Repair
+
+A paused scene could draw a final frame inside the readout throttle window and never refresh the probe afterward, leaving readings from the previous camera or scene. Pending readouts now survive the frame, and the probe reads after camera rendering. Reset clears the pinned touch probe, label and measurement ring immediately. No solver, material physics or scene changes.
+
+## v10.31 Stellar Halo Visibility
 
 When a star's gas halo is entirely offscreen, skip its canvas gradient and, for binary stars, the associated heated-grain color scan. Visible halos retain their existing colors and blending. No particles, gravity or thermal behavior are changed.
 

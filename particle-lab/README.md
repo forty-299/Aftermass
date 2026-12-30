@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.86
+# Aftermass Particle Lab 0.87
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -659,3 +659,8 @@ Particle probe → Measure nearby parcels now shows the sampled sphere's exact p
 ## 0.86 — Local Approach & Expansion
 
 The optional nearby-parcel probe reports the mean instantaneous signed rate of separation from the selected parcel, in normalized units per second, and the percentage of measured neighbors approaching, receding or neutral (absolute radial speed at most 1e-6). This projects relative velocity onto the pair separation direction, so sideways motion does not masquerade as approach. The selected parcel itself, coincident centers and invalid velocities are excluded; coverage is shown. These are kinematic readings, not pressure, a calibrated physical divergence or a future trajectory. They use the same displayed snapshot and existing cached neighborhood scan. Solver, surface worker, particle count and history are unchanged.
+
+
+## 0.87 — Local Thermal & Density Range
+
+Measure nearby parcels now shows minimum and maximum specific thermal energy, average local solver density and density range, with count coverage. Compare hot impact material with a cooler interior and identify density contrast without changing any material. Readings are unweighted parcel diagnostics from the displayed snapshot, in normalized game units, not Kelvin or physical density units. Missing or invalid samples are excluded; the existing cached scan is reused. Solver, surface worker and particle counts are unchanged.

@@ -18,7 +18,9 @@ Low lag caps the scale at 72% and 1.1 million pixels. Balanced caps it at 86% an
 
 The Forty Studios logo sits inside a molten planet in 2D, between two rotating particle cubes in Particle Lab, and at the center of two orbits in Gravity Lab. The progress bars follow local graphics calibration stages. Each runs a short local rendering calibration and selects an appropriate display profile. The profiles adjust graphical work only; the simulation remains intact. The 2D test samples canvas drawing; Particle Lab times actual WebGL drawing and initial mesh construction; mesh 3D times the actual paused WebGL scene. No hardware identifiers or measured data are transmitted. Players may skip the test and adjust their settings manually; the result is a practical starting point, not a promise of zero lag.
 
-## Aftermass 3D Particle Lab — Experimental 0.86 · Local Approach & Expansion
+## Aftermass 3D Particle Lab — Experimental 0.87 · Local Thermal & Density Range
+
+**Local Thermal & Density Range (0.87):** The nearby-parcel probe now shows minimum/maximum specific thermal energy, mean solver density and density range with count coverage. These normalized readings share the existing cached snapshot. No solver or particle-count changes.
 
 **Local Approach & Expansion (0.86):** Measure mean signed separation speed relative to a selected parcel and the shares of nearby parcels approaching, receding or neutral. Readings use the same cached displayed snapshot; no pressure or trajectory is inferred. Particle count and physics unchanged.
 
@@ -116,7 +118,7 @@ Open **Phases by original world** to compare molten rock, molten iron and vapori
 
 **Surface Kernel Speed:** Faster mesh-worker grid filtering and projection with identical geometry, textures and ejecta. Matched 12,288/24,576-parcel tests measured 15–20% shorter Fast surface builds, no solver or resolution changes.
 
-[**Play Particle Lab**](https://forty-299.github.io/Aftermass/particle-lab/?build=0.86) · [**Download offline HTML ZIP**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D-Particle-Lab.zip) · [Experimental notes and verification](particle-lab/README.md)
+[**Play Particle Lab**](https://forty-299.github.io/Aftermass/particle-lab/?build=0.87) · [**Download offline HTML ZIP**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D-Particle-Lab.zip) · [Experimental notes and verification](particle-lab/README.md)
 
 ![Earlier 0.4 gameplay showing a particle-based planet after relaxation](media/particle-lab-stable.jpg)
 

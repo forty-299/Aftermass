@@ -140,17 +140,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.27 (original particle edition)
+## Aftermass 2D — v10.28 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.27)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.28)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.27 Visual Material Probe
+## Latest update: v10.28 Local Origin Mixing
+
+The material cutaway probe now reports the local mass share of existing origin tags, including Earth and Theia in their impact scenarios, ocean planets, added object IDs and loose grains. Up to three leading tags and the remainder are shown within the same measured probe radius. The values describe current tagged simulated grains, not chemical provenance after material loses individual identity. No new particles, physics changes or extra neighborhood scan.
+
+## v10.27 Visual Material Probe
 
 Open the material cutaway in Pan mode, tap or hover over material and choose a local probe radius. A cyan ring reveals the exact sampled neighborhood; a gold arrow shows its measured mass-weighted net flow direction. Opposing flows can cancel and a stationary neighborhood has no arrow. The arrow indicates direction only, not a speed scale or a prediction. The overlay uses the same sample as the local readings, works independently of adaptive canvas resolution and requires no extra simulation particles or terrain rendering.
 

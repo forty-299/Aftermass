@@ -1,4 +1,4 @@
-# Aftermass Particle Lab 0.88
+# Aftermass Particle Lab 0.89
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 
@@ -668,3 +668,8 @@ Measure nearby parcels now shows minimum and maximum specific thermal energy, av
 ## 0.88 — Faster Fit View
 
 Fit View and initial framing now calculate the same perspective bounds using direct scalar projections. All parcels, including distant ejecta, are still included. In 576 comparisons of actual solver snapshots across 384–24,576 parcels (including distant fragments and portrait/landscape viewports), camera target and distance matched the preceding build exactly. The 24,576-parcel CPU fit benchmark was approximately twice as fast; this is not a claim about overall framerate. Solver, surface reconstruction, particle count and camera behavior are unchanged.
+
+
+## 0.89 — Local Phase Probe
+
+The nearby-parcel measurement shows the mean molten fraction of local silicate and iron and the vapor fraction of local water, independently. It reads continuous phase fractions from the displayed snapshot and includes hidden parcels inside the same sphere. The denominator is the measured parcels of that material, not all nearby parcels; absent or invalid measurements show an em dash and coverage counts. This distinguishes a hot impact pocket from a cool interior without changing any particle, solver calculation or surface reconstruction.

@@ -6,6 +6,14 @@ Two existing editions of the same space sandbox, plus an experimental 3D particl
 
 [**Choose an edition**](https://forty-299.github.io/Aftermass/editions/) · [**Join the official Discord**](https://discord.gg/bbkHZHqJu)
 
+## Director Edition
+
+Press **C** or use the camera button to open Director. Drag to frame a view, scroll or pinch to zoom, then choose **Set** beside A, B or C. Drag the timeline to preview the move. **Glide** travels between the shots in 4, 8, 16 or 30 seconds. **Loop** plays the path back and forth.
+
+**Clean take** starts at A with the controls hidden. Tap or press **H** to show them again. **Space** runs or pauses the simulation independently of the camera. **Esc** returns to the original view without rewinding the simulation. Custom shots last for the current scene in this tab. Use a screen recorder to save a video.
+
+In Aftermass 2D, try Pulsar meets black hole. Shot B follows the pulsar core and C follows the black hole. Use Set to replace either shot with a fixed view.
+
 ## Render scale
 
 Open View in Aftermass 2D, Display in Particle Lab, or Surface in Gravity Lab.
@@ -18,7 +26,9 @@ Low lag caps the scale at 72% and 1.1 million pixels. Balanced caps it at 86% an
 
 The Forty Studios logo sits inside a molten planet in 2D, between two rotating particle cubes in Particle Lab, and at the center of two orbits in Gravity Lab. The progress bars follow local graphics calibration stages. Each runs a short local rendering calibration and selects an appropriate display profile. The profiles adjust graphical work only; the simulation remains intact. The 2D test samples canvas drawing; Particle Lab times actual WebGL drawing and initial mesh construction; mesh 3D times the actual paused WebGL scene. No hardware identifiers or measured data are transmitted. Players may skip the test and adjust their settings manually; the result is a practical starting point, not a promise of zero lag.
 
-## Aftermass 3D Particle Lab — Experimental 0.95 · Sideways Motion Chart
+## Aftermass 3D Particle Lab — Experimental 0.96 · Director
+
+Orbit a particle impact from Wide through Rise to Limb. The camera keeps its current target, so you can follow a selected parcel or fragment during a take.
 
 **Sideways Motion Chart (0.95):** Track a fragment and compare its sideways speed perpendicular to the direction toward or away from the largest clump. Calculated from the same accepted speed and radial motion measurements; missing scans stay blank. Physics and mesh workers are unchanged.
 
@@ -134,11 +144,13 @@ Open **Phases by original world** to compare molten rock, molten iron and vapori
 
 **Surface Kernel Speed:** Faster mesh-worker grid filtering and projection with identical geometry, textures and ejecta. Matched 12,288/24,576-parcel tests measured 15–20% shorter Fast surface builds, no solver or resolution changes.
 
-[**Play Particle Lab**](https://forty-299.github.io/Aftermass/particle-lab/?build=0.95) · [**Download offline HTML ZIP**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D-Particle-Lab.zip) · [Experimental notes and verification](particle-lab/README.md)
+[**Play Particle Lab**](https://forty-299.github.io/Aftermass/particle-lab/?build=0.96) · [**Download offline HTML ZIP**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D-Particle-Lab.zip) · [Experimental notes and verification](particle-lab/README.md)
 
 ![Earlier 0.4 gameplay showing a particle-based planet after relaxation](media/particle-lab-stable.jpg)
 
-## Aftermass 3D — Beta 0.47 · Orbital Cube
+## Aftermass 3D — Beta 0.48 · Director
+
+Move from System to Overhead to Horizon. Choose the body or group to follow before you start the move.
 
 A 3D space sandbox with deformable worlds, 49 scenarios, measured planet elevations and textures, stellar evolution, tidal disruption, simulated water and climate, surface sculpting, orbit planning and a local checkpoint. Latest update: regional terrain slope map and surface probe measurements reveal steepened terrain around impact craters and sculpted terrain without changing physics.
 
@@ -146,7 +158,7 @@ A 3D space sandbox with deformable worlds, 49 scenarios, measured planet elevati
 
 **Smooth Orbits:** distinct globe icon, version badge and lower CPU rendering preparation by reusing per-frame lighting and eclipses. Matched mock-WebGL solar system preparation was 29.68 → 19.96 ms; compact binary 44.84 → 23.24 ms, with identical draw/upload geometry and body state. Includes 0.44 cooling fragments and collision aftermath. These are CPU measurements, not device FPS.
 
-[**Play Aftermass 3D in your browser**](https://forty-299.github.io/Aftermass/3d/?build=0.47) · [**Download Aftermass 3D (offline HTML ZIP)**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D.zip) · [3D notes and texture credits](3d/README.md)
+[**Play Aftermass 3D in your browser**](https://forty-299.github.io/Aftermass/3d/?build=0.48) · [**Download Aftermass 3D (offline HTML ZIP)**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-3D.zip) · [3D notes and texture credits](3d/README.md)
 
 Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted edition is optimized for mobile; phone-sized controls tested in Chromium, not on a physical iPhone. The simulation is a game approximation, not a scientific predictor.
 
@@ -160,17 +172,21 @@ Extract the ZIP and open the HTML in a WebGL-capable desktop browser. The hosted
 
 ![Aftermass 3D: axial tilt and seasonal sunlight](media/3d-seasons.jpg)
 
-## Aftermass 2D — v10.37 (original particle edition)
+## Aftermass 2D — v10.38 (original particle edition)
 
 The original 2D cross-section sandbox remains available and now includes optimized terrain redrawing, Grain Camera and an animated Forty Studios opening. Smash planets together, ignite gas and experiment with particles, liquids and compact objects.
 
-[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.37)
+[**Download Aftermass 2D for Windows**](https://github.com/forty-299/Aftermass/raw/refs/heads/main/downloads/Aftermass-Magma-Windows.zip) · [**Play the 2D browser demo**](https://forty-299.github.io/Aftermass/?build=10.38)
 
 The full Windows game has 36 scenes and the complete toolset. It opens directly and plays offline. The Magma browser demo has nine scenes and opens directly in a browser, including on iPhone. The [mobile pulsar playtest](https://forty-299.github.io/Aftermass/playtest/pulsar/) is a separate snapshot.
 
 ## Aftermass 2D update history
 
-## Latest update: v10.37 Local Motion Spread
+## Latest update · v10.38 Director
+
+In Aftermass 2D, try Pulsar meets black hole. Shot B follows the pulsar core and C follows the black hole. Use Set to replace either shot with a fixed view.
+
+## v10.37 Local Motion Spread
 
 The cutaway Pan probe now measures mass-weighted RMS grain velocity relative to local bulk motion. A uniformly drifting region shows zero spread; opposing flows can show high spread even when their net speed is near zero. Read-only measurement in game units, not a temperature estimate. Existing phase, flow, origin and direction readings and physics are unchanged.
 

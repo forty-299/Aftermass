@@ -1,4 +1,14 @@
-# Aftermass Particle Lab 0.95
+# Aftermass Particle Lab 0.96
+
+## Director
+
+Orbit a particle impact from Wide through Rise to Limb. The camera keeps its current target, so you can follow a selected parcel or fragment during a take.
+
+Press **C** or use the camera button to open Director. Drag to frame a view, scroll or pinch to zoom, then choose **Set** beside A, B or C. Drag the timeline to preview the move. **Glide** travels between the shots in 4, 8, 16 or 30 seconds. **Loop** plays the path back and forth.
+
+**Clean take** starts at A with the controls hidden. Tap or press **H** to show them again. **Space** runs or pauses the simulation independently of the camera. **Esc** returns to the original view without rewinding the simulation. Custom shots last for the current scene in this tab. Use a screen recorder to save a video.
+
+## Running the lab
 
 The private lab at `/particle-lab` runs directly from `dist/particle-lab.html`. The HTML includes its own simulation, surface reconstruction and terrain generator. The root build script and JPEG maps serve the separate gravity sandbox. Keep them intact when updating the lab.
 

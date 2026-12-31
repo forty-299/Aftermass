@@ -1051,7 +1051,7 @@ function drawInterior(b){
  }
  gl.bindBuffer(gl.ARRAY_BUFFER,sectionBuffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STREAM_DRAW);sectionCacheKey=key;sectionVertices=z/7;}gl.useProgram(sectionProgram);for(let name of ['eye','right','up','forward'])gl.uniform3fv(gl.getUniformLocation(sectionProgram,name),view[name]);for(let name of ['aspect','nearZ','farZ'])gl.uniform1f(gl.getUniformLocation(sectionProgram,name),view[name]);gl.uniform3fv(gl.getUniformLocation(sectionProgram,'sectionCenter'),b.pos);gl.uniform1f(gl.getUniformLocation(sectionProgram,'sectionR'),trueR(b));gl.bindBuffer(gl.ARRAY_BUFFER,sectionBuffer);gl.enableVertexAttribArray(sectionPos);gl.vertexAttribPointer(sectionPos,3,gl.FLOAT,false,28,0);gl.enableVertexAttribArray(sectionCol);gl.vertexAttribPointer(sectionCol,4,gl.FLOAT,false,28,12);gl.drawArrays(gl.TRIANGLES,0,sectionVertices);
 }
-function minCam(){return cam.follow&&selected?trueR(selected)*(1.045+Math.max(0,(selected.high||0)/(selected.r*KM))*Math.min(relief,8)):0.0001}let lastLabelMarkup='',lastStatsMarkup='';function render(){frameLighting.clear();if(cam.family!=null){let family=bodies.filter(b=>b.id===cam.family||b.tidalOrigin===cam.family||b.debrisOrigin===cam.family);if(family.length){let M=family.reduce((z,b)=>z+b.mass,0);cam.target=family.reduce((z,b)=>add(z,mul(b.pos,b.mass/M)),[0,0,0]);if(cam.autoFamilyZoom){let extent=Math.max(...family.map(b=>len(sub(b.pos,cam.target))+trueR(b))),desired=extent*(innerWidth<760?6.4:3.9);cam.dist+=.20*(desired-cam.dist)}}else cam.family=null}cam.dist=clamp(cam.dist,minCam(),2e7);let W=canvas.clientWidth,H=canvas.clientHeight,dpr=FortyScale.limit(MeshCalibration.dpr(graphicsProfile,mobileDevice,devicePixelRatio||1),W,H);if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}gl.viewport(0,0,canvas.width,canvas.height);if(cam.follow&&selected)cam.target=[...selected.pos];let eye=add(cam.target,mul([Math.sin(cam.yaw)*Math.cos(cam.pitch),Math.sin(cam.pitch),Math.cos(cam.yaw)*Math.cos(cam.pitch)],cam.dist)),forward=unit(sub(cam.target,eye)),right=unit(cross(forward,[0,1,0])),up=cross(right,forward);view={eye,forward,right,up,width:W,height:H,aspect:W/H,nearZ:Math.max(.000002,cam.dist*.00002),farZ:Math.max(1e6,cam.dist*100)};gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);for(let i=0;i<MAX_ATTRIBS;i++)gl.disableVertexAttribArray(i);gl.useProgram(bg);gl.bindBuffer(gl.ARRAY_BUFFER,bgB);let al=bgPos;gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);for(let [n,x] of [['aspect',view.aspect],['yaw',cam.yaw],['pitch',cam.pitch]])gl.uniform1f(bgUniform[n],x);let lensData=new Float32Array(16),lensIndex=0;for(let BH of bodies.filter(b=>b.type==='blackhole').sort((a,b)=>len(sub(a.pos,eye))-len(sub(b.pos,eye)))){let q=project(BH.pos);if(q.z<=0||lensIndex>=4)continue;let theta=clamp(2.15*Math.sqrt(2*BH.r/Math.max(q.z,BH.r*3)),.000001,1.5),shadow=2.15*2.598*BH.r/q.z;if(shadow*H*.5<.35)continue;lensData.set([(q.x/W*2-1)*view.aspect,1-q.y/H*2,theta,shadow],lensIndex++*4)}gl.uniform4fv(bgUniform['lenses[0]'],lensData);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+function minCam(){return cam.follow&&selected?trueR(selected)*(1.045+Math.max(0,(selected.high||0)/(selected.r*KM))*Math.min(relief,8)):0.0001}let lastLabelMarkup='',lastStatsMarkup='';function render(){frameLighting.clear();if(cam.family!=null){let family=bodies.filter(b=>b.id===cam.family||b.tidalOrigin===cam.family||b.debrisOrigin===cam.family);if(family.length){let M=family.reduce((z,b)=>z+b.mass,0);cam.target=family.reduce((z,b)=>add(z,mul(b.pos,b.mass/M)),[0,0,0]);if(cam.autoFamilyZoom&&!document.documentElement.hasAttribute('data-director')){let extent=Math.max(...family.map(b=>len(sub(b.pos,cam.target))+trueR(b))),desired=extent*(innerWidth<760?6.4:3.9);cam.dist+=.20*(desired-cam.dist)}}else cam.family=null}cam.dist=clamp(cam.dist,minCam(),2e7);let W=canvas.clientWidth,H=canvas.clientHeight,dpr=FortyScale.limit(MeshCalibration.dpr(graphicsProfile,mobileDevice,devicePixelRatio||1),W,H);if(canvas.width!==Math.round(W*dpr)||canvas.height!==Math.round(H*dpr)){canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr)}gl.viewport(0,0,canvas.width,canvas.height);if(cam.follow&&selected)cam.target=[...selected.pos];let eye=add(cam.target,mul([Math.sin(cam.yaw)*Math.cos(cam.pitch),Math.sin(cam.pitch),Math.cos(cam.yaw)*Math.cos(cam.pitch)],cam.dist)),forward=unit(sub(cam.target,eye)),right=unit(cross(forward,[0,1,0])),up=cross(right,forward);view={eye,forward,right,up,width:W,height:H,aspect:W/H,nearZ:Math.max(.000002,cam.dist*.00002),farZ:Math.max(1e6,cam.dist*100)};gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);gl.disable(gl.BLEND);for(let i=0;i<MAX_ATTRIBS;i++)gl.disableVertexAttribArray(i);gl.useProgram(bg);gl.bindBuffer(gl.ARRAY_BUFFER,bgB);let al=bgPos;gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);for(let [n,x] of [['aspect',view.aspect],['yaw',cam.yaw],['pitch',cam.pitch]])gl.uniform1f(bgUniform[n],x);let lensData=new Float32Array(16),lensIndex=0;for(let BH of bodies.filter(b=>b.type==='blackhole').sort((a,b)=>len(sub(a.pos,eye))-len(sub(b.pos,eye)))){let q=project(BH.pos);if(q.z<=0||lensIndex>=4)continue;let theta=clamp(2.15*Math.sqrt(2*BH.r/Math.max(q.z,BH.r*3)),.000001,1.5),shadow=2.15*2.598*BH.r/q.z;if(shadow*H*.5<.35)continue;lensData.set([(q.x/W*2-1)*view.aspect,1-q.y/H*2,theta,shadow],lensIndex++*4)}gl.uniform4fv(bgUniform['lenses[0]'],lensData);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
 updateContactVisual();if(launchPlan&&$('launchPlanner').open&&!playing&&(openPanel==='addPanel'||openPanel===null)&&!document.body.classList.contains('clean')&&bodies.includes(launchPlan.target))drawLaunchPath();if(showTrails){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);for(let b of bodies)drawLine(b.trail,[.35,.67,.88,.43]);gl.disable(gl.BLEND)}for(let b of bodies){let q=project(b.pos);if(q.z<=0)continue;let px=trueR(b)*H*1.075/q.z*(b.type==='blackhole'?2.598:1);if(px<1.5){if(b.type==='blackhole')continue;drawLine([b.pos],[...b.color,1],gl.POINTS,Math.max(3,px*2));continue}let stride=meshStride(px,b.renderStride);if(b.dirty||b.renderStride!==stride)rebuild(b,stride);if(b.type==='ejecta')continue;drawBody(b);if(showCutaway&&selected===b&&b.type==='rock')drawInterior(b);if(b.name==='Saturn'){gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);for(let ro=1.35;ro<2.15;ro+=.025){let arr=[];for(let i=0;i<=128;i++){let a=i/128*TAU;arr.push(add(b.pos,mul([Math.cos(a),.15*Math.sin(a),Math.sin(a)],b.r*ro)))}drawLine(arr,[.85,.72,.49,.20+Math.sin(ro*110)*.1])}gl.disable(gl.BLEND)}}gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);for(let b of bodies){let q=project(b.pos);if(q.z>0&&trueR(b)*H/q.z>1.5){if(b.type==='ejecta'){if(!b.renderStride||b.dirty)rebuild(b,meshStride(trueR(b)*H*1.075/q.z,b.renderStride));drawBody(b,false,false,1);drawBody(b);continue}if(b.type==='gas'&&!b.noTexture&&cloudsVisible&&!showTemperature&&trueR(b)*H/q.z>45){drawBody(b,false,false,1);if(trueR(b)*H/q.z>170)drawBody(b,false,false,2)}if(cloudsVisible&&!showElevation&&!showTemperature&&!(surfaceDiagnostic&&b.type==='rock')&&(texs[b.name+'Clouds']||b.type==='rock'&&b.waterMass>1e-15)&&cloudVisibility(b)>.015)drawBody(b,false,true);if((b.atm||(b.vapor||0)>.001)&&!showTemperature&&!(surfaceDiagnostic&&b.type==='rock'))drawBody(b,true);if(b.type==='star'&&!b.compact&&trueR(b)*H/q.z>65)drawBody(b,false,false,5);if(b.pulsar)drawPulsarBeams(b)}}for(let b of bodies){if(b.kilonovaRecord&&elapsed-b.kilonovaRecord.time<.012/3600||b.stellarDeathRecord?.supernova&&elapsed-b.stellarDeathRecord.time<b.stellarDeathRecord.flashDuration*4){if(project(b.pos).z<=0)continue;if(!b.renderStride||b.dirty)rebuild(b,8);drawBody(b,false,false,4)}}drawWindFlows();gl.depthMask(true);gl.disable(gl.BLEND);
 let html='';if(showLabels&&!document.body.classList.contains('clean')){let candidates=[],occupied=[];for(let b of bodies){let q=project(b.pos),r=trueR(b)*H*1.075/q.z*(b.type==='blackhole'?2.598:1);if(q.z>0&&q.x>0&&q.x<W&&q.y>0&&q.y<H&&(!cam.follow||b===selected||r>2)&&!b.hiddenInterior&&!(b.impactBirth!=null&&elapsed-b.impactBirth<.18)){let name=b.displayName||b.name,y=clamp(q.y+r+14,45,H-150);candidates.push({b,q,r,name,y})}}candidates.sort((a,b)=>Number(b.b===selected)-Number(a.b===selected)||b.r-a.r);for(let c of candidates){let w=Math.max(32,c.name.length*6.9+12),x=clamp(c.q.x,w/2+3,W-w/2-3),rect=[x-w/2,c.y-4,x+w/2,c.y+17];if(c.b!==selected&&occupied.some(z=>rect[0]<z[2]+5&&rect[2]>z[0]-5&&rect[1]<z[3]+2&&rect[3]>z[1]-2))continue;if(cam.family!=null&&c.b!==selected&&(c.b.tidalOrigin===cam.family||c.b.debrisOrigin===cam.family)&&occupied.length>=3)continue;occupied.push(rect);html+=`<div class="label ${c.b===selected?'sel':''}" style="left:${x}px;top:${c.y}px"><b>${c.name}</b></div>`}}if(html!==lastLabelMarkup){$('labels').innerHTML=html;lastLabelMarkup=html;}let wh=$('windHUD');wh.style.display=showWind&&selected&&!showCutaway&&!moonTrial&&!document.body.classList.contains('clean')?'block':'none';if(showWind&&selected){let w=windParameters(selected);wh.innerHTML='<b>Wind flow · '+(windsEnabled?'active':'disabled')+'</b><br>'+(w?'Outflow '+(w.speed/KMS).toFixed(0)+' km/s<br>Power '+w.power.toExponential(2)+' W':'Incident '+(selected.windFlux||0).toPrecision(3)+' W/m²<br>Ram pressure '+(selected.windPressure||0).toExponential(2)+' Pa<br>Atmosphere '+((selected.surfacePressure||0)/100).toFixed(2)+' mbar<br>Wind lost '+(selected.windStripped||0).toExponential(2)+' M⊕')+'<br><span style="color:#9cb3c4">Flow lines are a scientific overlay</span>'};let mh=$('moonHUD');mh.style.display=moonTrial&&!openPanel&&!showCutaway&&!document.body.classList.contains('clean')?'block':'none';if(moonTrial){let T=moonTrial,active=(T.active||[]).sort((a,b)=>b.ratio-a.ratio)[0];mh.innerHTML='<b>Moon-formation trial</b><br>'+(T.contact?'First contact '+T.contact.speed.toFixed(1)+' km/s · '+T.contact.angle.toFixed(1)+'°':'Approaching · nominal '+T.angle.toFixed(0)+'°')+'<br>Ejected '+T.ejecta.toFixed(4)+' M⊕<br>Peak fragment '+(100*T.maxRatio).toFixed(2)+'% of remnant<br>'+(active?'Largest now '+(100*active.ratio).toFixed(2)+'% · '+(active.bound?'bound':'unbound')+'<br>Pericenter '+active.peri.toFixed(2)+' R⊕ (fluid Roche '+active.roche.toFixed(2)+')<br>'+(active.bound?'Est. orbit '+active.period.toFixed(1)+' h<br>':''):'')+'Best qualifying orbit: '+Math.min(100,T.maxSweep/TAU*100).toFixed(1)+'%<br><b style="color:'+(T.confirmed?'#56dbad':'#d1aa67')+'">'+(T.confirmed?(T.result?.tidalSafe?'✓ Moon completed orbit beyond Roche':'✓ Orbit completed; pericenter inside Roche'):'Not yet confirmed')+'</b>';}let I=showCutaway&&selected?.type==='rock'?interiorOf(selected):null;let lg=$('interiorLegend');lg.style.display=I&&!document.body.classList.contains('clean')?'block':'none';if(I)lg.innerHTML='<b>Interior model</b><br>'+Math.round(I.coreT).toLocaleString()+' K center · '+I.central.toFixed(1)+' GPa<br>'+Math.round(I.mantleT).toLocaleString()+' K mantle<br>Silicate melt '+(100*I.silMelt).toFixed(1)+'% of body<br>'+(I.iron>.00001?'Metal '+(I.iron*100).toFixed(1)+'% · core '+(I.coreR*100).toFixed(1)+'% radius':'Pure silicate · no iron core')+'<br><span style="color:#d3c3aa">■ Solid metal</span> <span style="color:#fa9b36">■ Liquid metal</span><br><span style="color:#9e522e">■ Solid silicate</span> <span style="color:#f75d20">■ Molten silicate</span><br><span style="color:#9cb3c4">Approximate radial model</span>'}
 function poleAngles(b){
@@ -1436,5 +1436,257 @@ function runStartupCalibration(){
  watchdog=setTimeout(()=>finish(null,true),2700);
  Promise.resolve().then(()=>MeshCalibration.measure(()=>{render();if(typeof gl.finish==='function')gl.finish()},progress,controller.signal,deadline)).then(result=>finish(result)).catch(()=>finish(null,true));
 }
+
+
+// Forty Studios • Director. The timeline only writes the camera, never a physics tick.
+function mountDirector(a) {
+  const root = document.documentElement;
+  const icon = (path) => '<svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+path+'"/></svg>';
+  const movie = icon('M3 7h12v11H3z M15 11l6-4v11l-6-4');
+  const button = document.createElement('button');
+  button.id = 'openDirector';
+  button.type = 'button';
+  button.title = 'Director • camera moves (C)';
+  button.setAttribute('aria-label','Open Director camera');
+  button.setAttribute('aria-keyshortcuts','C');
+  button.innerHTML = movie+'<span>Director</span>';
+  if(a.append)document.querySelector(a.at).append(button);
+  else document.querySelector(a.at).before(button);
+  const style = document.createElement('style');
+  style.textContent = `
+    #openDirector{display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;color:${a.color};padding:0 10px;min-height:34px;width:auto;pointer-events:auto;font:600 12px system-ui,sans-serif}
+    #openDirector svg{display:block;flex:none;width:18px;height:18px;fill:none;stroke:currentColor}
+    #openDirector:hover{filter:brightness(1.25);background:#203448}
+    @media(max-width:1130px){#openDirector span{display:none}#openDirector{padding:0 6px;min-width:30px}}
+    ${a.css}
+    html[data-director] #openDirector{visibility:hidden!important}
+    #shotDeck[open]{display:block!important;position:fixed!important;inset:0!important;margin:0!important;box-sizing:border-box;width:100%!important;height:100%!important;max-height:none!important;max-width:none!important;background:transparent!important;border:0!important;outline:none!important;box-shadow:none!important;padding:0!important;overflow:hidden!important;transform:none!important;backdrop-filter:none!important}
+    #shotDeck::backdrop{background:transparent!important;backdrop-filter:none!important}
+  `;
+  document.head.append(style);
+  const dialog = document.createElement('dialog');
+  dialog.id='shotDeck';
+  dialog.setAttribute('aria-label','Camera director');
+  const host=document.createElement('div');
+  dialog.append(host);
+  document.body.append(dialog);
+  const ui=host.attachShadow({mode:'open'});
+  ui.innerHTML=`
+  <style>
+  *{box-sizing:border-box}
+  :host{--hot:${a.color};--edge:#ffffff24;color:#ecf3fa;font:500 13px/1.3 system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:left;color-scheme:dark}
+  #mat{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none}
+  #mat:active{cursor:grabbing}
+  .bar,footer{position:absolute;left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 24px));background:linear-gradient(140deg,#132334f7,#09111ef7);border:1px solid #a9d6ff38;border-radius:16px;box-shadow:0 8px 28px #0006;backdrop-filter:blur(12px)}
+  .bar{top:max(14px,env(safe-area-inset-top));padding:7px 8px 7px 16px;display:flex;gap:8px;align-items:center}
+  footer{bottom:max(16px,env(safe-area-inset-bottom));padding:13px 15px}
+  b{font-weight:700;font-size:11px;color:var(--hot);letter-spacing:1.7px;display:flex;align-items:center;gap:8px}
+  #state{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#becddd;font-size:12px;margin-left:5px}
+  button,select{border-radius:8px;background:#ffffff09;border:1px solid var(--edge);font:inherit;color:inherit;min-height:36px;padding:0 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center;white-space:nowrap}
+  button:hover,select:hover{background:#ffffff18}
+  select option{background:#142336}
+  button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+  button:disabled{opacity:.45;cursor:default}
+  button.active,button[aria-pressed=true]{color:var(--hot);border-color:var(--hot);background:color-mix(in srgb,var(--hot) 10%,transparent)}
+  #go{color:#081725;background:var(--hot);font-weight:750;min-width:104px}
+  #go:hover{filter:brightness(1.08)}
+  #close,#hide{padding:0 9px}
+  .keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .cue{display:flex;gap:3px}
+  .cue button:first-child{flex:1;min-width:0;justify-content:flex-start;gap:9px}
+  .cue strong{font:700 12px ui-monospace,monospace;color:var(--hot)}
+  .cue span{overflow:hidden;text-overflow:ellipsis;font-size:12px}
+  .cue button:last-child{font-size:11px;padding:0 9px;color:#c4d6e9}
+  #rail{width:100%;margin:9px 0;display:block;height:18px;accent-color:var(--hot);cursor:ew-resize}
+  .row{display:flex;align-items:center;gap:7px}
+   #resetShots{font-size:18px;padding:0 8px}output{font:12px ui-monospace,monospace;color:var(--hot);margin-left:auto;font-variant-numeric:tabular-nums}
+  #tip{font-size:12px;color:#b4c6d9;display:block;text-align:center;margin:10px 0 0}
+  .bare .bar,.bare footer{display:none}
+  .bare #mat{cursor:none}
+  @media(max-width:630px){.keys{gap:5px}.cue{gap:2px}.cue button:first-child{padding:0 4px;gap:5px;justify-content:center}.cue button:last-child{padding:0 6px}.row{gap:5px}#go{min-width:68px}button,select{padding:0 7px;font-size:12px}footer{padding:10px}.bar{padding-left:10px;gap:6px}output{display:none}#take{margin-left:auto}#tip{font-size:11px}.cue span{display:none}#state{font-size:11px}b{letter-spacing:1px}b svg{display:none}}
+  @media(max-width:460px){.row{display:grid;grid-template-columns:1fr 1fr 1fr 36px}#take{grid-column:1/5;width:100%}#state{display:none}b{margin-right:auto}}
+  @media(max-height:500px){.bar{top:6px;padding:4px 8px}footer{bottom:6px;padding:7px 10px}#tip{display:none}#rail{margin:3px 0}button,select{min-height:30px}}
+  </style>
+  <div id="deck">
+    <div id="mat"></div>
+    <div class="bar">
+      <b>${movie} DIRECTOR</b><span id="state"></span>
+      <button id="sim" title="Play or pause the simulation (Space)"></button>
+      <button id="hide" aria-label="Hide controls" title="Hide controls (H). Tap to return.">${icon('M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5')}</button>
+      <button id="close" aria-label="Exit Director" title="Restore original camera (Esc)">${icon('M6 6l12 12M6 18L18 6')}</button>
+    </div>
+    <footer>
+      <div class="keys">${['A','B','C'].map((id,i)=>`<div class="cue"><button id="cue${i}" title="Go to shot ${id} (${i+1})"><strong>${id}</strong><span></span></button><button id="set${i}" aria-label="Set shot ${id}" title="Replace shot ${id} with this angle">Set</button></div>`).join('')}</div>
+      <input id="rail" type="range" min="0" max="1000" value="0" aria-label="Camera path position">
+      <div class="row">
+        <button id="go">Glide</button>
+        <select id="duration" aria-label="Full glide duration"><option value="4">4 sec</option><option value="8" selected>8 sec</option><option value="16">16 sec</option><option value="30">30 sec</option></select>
+        <button id="loop" aria-pressed="false" title="Glide back and forth">Loop</button>
+        <button id="resetShots" aria-label="Restore preset shots" title="Restore preset shots">↺</button>
+        <output id="elapsed"></output>
+        <button id="take" title="Start from A with controls hidden. Tap or press H to return.">${movie} Clean take</button>
+      </div>
+      <span id="tip" role="status"></span>
+    </footer>
+  </div>`;
+  const get=id=>ui.getElementById(id);
+  const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
+  const mat=get('mat'),rail=get('rail');
+  const tip=(a.orbit?'Drag to orbit':'Drag to pan')+' · Scroll or pinch to zoom · Set saves the view · Tap or H restores controls';
+  let shots,original,key,t=0,moving=false,sign=1,previous=0,loop=false,free=false,raf;
+  const fingers=new Map();
+  const label=i=>get('cue'+i).querySelector('span');
+  const bare=on=>{get('deck').classList.toggle('bare',on);if(on)dialog.focus()};
+  function refresh(){
+    for(let i=0;i<3;i++)get('cue'+i).classList.toggle('active',!free&&t===i/2);
+    get('go').textContent=moving?'Stop':(t===1||free?'Replay':'Glide');
+    get('tip').textContent=tip;
+    sync();
+  }
+  function sync(){
+    const len=+get('duration').value;
+    const str=(t*len).toFixed(1)+' / '+len+' s';
+    if(get('elapsed').textContent!==str)get('elapsed').textContent=str;
+    if(+rail.value!==Math.round(1000*t))rail.value=Math.round(1000*t);
+    const sim=a.playing()?'Pause sim':'Run sim';
+    if(get('sim').textContent!==sim)get('sim').textContent=sim;
+    const disabled=document.getElementById('play').disabled;
+    if(get('sim').disabled!==disabled)get('sim').disabled=disabled;
+  }
+  function drawPath(){
+    const i=t<.5?0:1, f=t*2-i, q=f*f*(3-2*f);
+    const p=a.resolve(shots[i]),end=a.resolve(shots[i+1]);
+    const delta=end[0]-p[0];
+    const dx=a.orbit?Math.atan2(Math.sin(delta),Math.cos(delta)):delta;
+    a.write([p[0]+dx*q,p[1]+(end[1]-p[1])*q,p[2]*Math.pow(end[2]/p[2],q)]);
+  }
+  function seek(value){
+    moving=false;sign=1;free=false;t=clamp(value,0,1);drawPath();refresh();
+  }
+  function run(restart){
+    if(!restart&&moving){moving=false;refresh();return}
+    if(restart||free||t===1)seek(0);
+    previous=performance.now();moving=true;refresh();
+    for(let i=0;i<3;i++)get('cue'+i).classList.remove('active');
+  }
+  function tick(now){
+    if(!dialog.open)return;
+    if(a.interrupted?.()||key!==a.key()){exit();return}
+    const travelling=moving;
+    if(moving){
+      t+=sign*Math.max(0,now-previous)/(1000*+get('duration').value);
+      if(t>=1||t<=0&&sign<0){
+        t=clamp(t,0,1);
+        if(loop)sign=-sign;else{moving=false;sign=1;refresh()}
+      }
+    }
+    if(travelling||!free&&a.track)drawPath();
+    sync();previous=now;
+    raf=requestAnimationFrame(tick);
+  }
+  function open(){
+    if(dialog.open||document.querySelector('dialog[open]')||!a.ready())return;
+    original=a.read();
+    const same=key===a.key()&&shots;
+    key=a.key();
+    shots=a.presets(original).map((shot,i)=>same&&shots[i].custom?shots[i]:shot);
+    root.setAttribute('data-director','');
+    dialog.showModal();
+    a.enter();
+    for(let i=0;i<3;i++)label(i).textContent=shots[i].name;
+    get('state').textContent=a.name;
+    seek(0);bare(false);get('go').focus({preventScroll:true});
+    raf=requestAnimationFrame(tick);
+  }
+  function exit(){
+    if(!dialog.open)return;
+    moving=false;fingers.clear();cancelAnimationFrame(raf);
+    root.removeAttribute('data-director');
+    dialog.close();
+    if(key===a.key())a.write(original);
+    a.leave();
+  }
+  button.onclick=open;
+  dialog.oncancel=e=>{e.preventDefault();exit()};
+  get('close').onclick=exit;
+  get('sim').onclick=()=>{document.getElementById('play').click();sync()};
+  get('loop').onclick=()=>{loop=!loop;get('loop').setAttribute('aria-pressed',String(loop));if(!loop)sign=1};
+  get('resetShots').onclick=()=>{
+    shots=a.presets(original);
+    for(let i=0;i<3;i++)label(i).textContent=shots[i].name;
+    seek(0);
+    get('tip').textContent='Preset shots restored.';
+  };
+  get('go').onclick=()=>run(false);
+  get('hide').onclick=()=>bare(true);
+  get('take').onclick=()=>{run(true);bare(true)};
+  rail.oninput=()=>seek(+rail.value/1000);
+  for(let i=0;i<3;i++){
+    get('cue'+i).onclick=()=>seek(i/2);
+    get('set'+i).onclick=()=>{
+      shots[i]={name:'Custom',pose:a.read(),custom:true};
+      label(i).textContent=shots[i].name;
+      seek(i/2);get('tip').textContent='Shot '+('ABC'[i])+' saved for this scene. Choose Clean take to play from A.';
+    };
+  }
+  function adjust(dx,dy,zoom){
+    free=true;moving=false;
+    a.adjust(dx,dy,zoom);refresh();
+  }
+  const span=()=>{const [p,q]=fingers.values();return q?Math.hypot(p.x-q.x,p.y-q.y):0};
+  mat.onpointerdown=e=>{
+    if(get('deck').classList.contains('bare')){bare(false);return}
+    mat.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  };
+  mat.onpointermove=e=>{
+    const p=fingers.get(e.pointerId);if(!p)return;
+    const old=span(),dx=e.clientX-p.x,dy=e.clientY-p.y;
+    p.x=e.clientX;p.y=e.clientY;
+    if(fingers.size===1)adjust(dx,dy,1);
+    else if(old>2&&span()>2)adjust(0,0,span()/old);
+  };
+  mat.onlostpointercapture=mat.onpointercancel=mat.onpointerup=e=>fingers.delete(e.pointerId);
+  mat.addEventListener('wheel',e=>{e.preventDefault();adjust(0,0,Math.exp(-clamp(e.deltaY,-200,200)*.0018))},{passive:false});
+  window.addEventListener('keydown',e=>{
+    if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
+    const k=e.key.toLowerCase();
+    if(!dialog.open){
+      if(k!=='c'||e.repeat||e.target.closest?.('input,select,textarea,[contenteditable]')||!a.ready()||document.querySelector('dialog[open]'))return;
+      e.preventDefault();e.stopImmediatePropagation();open();return;
+    }
+    if(!['escape','c','h',' ','1','2','3','g','+','-','=','home','r'].includes(k))return;
+    e.stopImmediatePropagation();
+    if(!['escape','c','h',' ','1','2','3','g'].includes(k))return;
+    e.preventDefault();if(e.repeat)return;
+    if(k==='escape'||k==='c')exit();
+    else if(k==='h')bare(!get('deck').classList.contains('bare'));
+    else if(k===' ')get('sim').click();
+    else if(k==='g')run(false);
+    else seek((Number(k)-1)/2);
+  },true);
+  document.addEventListener('visibilitychange',()=>{if(dialog.open&&document.hidden){moving=false;bare(false);refresh()}});
+}
+
+
+mountDirector({
+  at:'#showInspect',name:'Gravity Lab',color:'#94d9ff',orbit:true,
+  css:`
+    html[data-director] body>:not(#shotDeck,#view,#fortyWatermark){visibility:hidden!important}
+    @media(max-width:470px){#top #selectionBadge #openDirector{padding:0 5px;min-width:28px}#selectionBadge #selectedName{max-width:54px;overflow:hidden;text-overflow:ellipsis}}
+  `,
+  key:()=>cam,playing:()=>playing,ready:()=>$('meshStartup').hidden,
+  read:()=>[cam.yaw,cam.pitch,cam.dist],
+  write(p){[cam.yaw,cam.pitch,cam.dist]=p;lastFrameSignature=''},
+  enter:()=>{lastFrameSignature=''},leave:()=>{lastFrameSignature=''},
+  adjust(dx,dy,zoom){
+    cam.yaw-=dx*.007;cam.pitch=clamp(cam.pitch+dy*.007,-1.52,1.52);
+    cam.dist=clamp(cam.dist/zoom,minCam(),2e7);lastFrameSignature='';
+  },
+  presets:pose=>[{name:'System',pose},
+    {name:'Overhead',pose:[pose[0]-1.08,.82,Math.max(minCam(),pose[2]*.79)]},
+    {name:'Horizon',pose:[pose[0]-2.25,.08,Math.max(minCam(),pose[2]*.64)]}],
+  resolve:shot=>shot.pose
+});
 
 runStartupCalibration();

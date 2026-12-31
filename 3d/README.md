@@ -1,6 +1,14 @@
-# Aftermass 3D — Beta 0.47
+# Aftermass 3D — Beta 0.48
 
 [Play in your browser](https://forty-299.github.io/Aftermass/3d/) · [Aftermass 2D](https://forty-299.github.io/Aftermass/)
+
+## Beta 0.48 / Director
+
+Move from System to Overhead to Horizon. Choose the body or group to follow before you start the move.
+
+Press **C** or use the camera button to open Director. Drag to frame a view, scroll or pinch to zoom, then choose **Set** beside A, B or C. Drag the timeline to preview the move. **Glide** travels between the shots in 4, 8, 16 or 30 seconds. **Loop** plays the path back and forth.
+
+**Clean take** starts at A with the controls hidden. Tap or press **H** to show them again. **Space** runs or pauses the simulation independently of the camera. **Esc** returns to the original view without rewinding the simulation. Custom shots last for the current scene in this tab. Use a screen recorder to save a video.
 
 ## Beta 0.47 / Studio Cube
 
